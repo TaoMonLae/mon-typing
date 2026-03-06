@@ -43,6 +43,7 @@ let currentPosition=0;
 let totalTypedChars=0;
 let totalCorrectChars=0;
 let vkbShiftLatched=false;
+let typingListenersBound=false;
 
 let mistakeCharCounts=new Map();
 let mistakeWordCounts=new Map();
@@ -185,8 +186,11 @@ function startTyping(){
     document.getElementById('startBtn').classList.add('hidden');
     document.getElementById('pauseBtn').classList.remove('hidden');
     timer=setInterval(updateTimer,100);
-    input.addEventListener('input', handleTyping);
-    input.addEventListener('keydown', handleKeyDown);
+    if(!typingListenersBound){
+      input.addEventListener('input', handleTyping);
+      input.addEventListener('keydown', handleKeyDown);
+      typingListenersBound=true;
+    }
   }
 }
 document.addEventListener('keydown',()=>{
@@ -326,6 +330,14 @@ function updateStats(){
   document.getElementById('progressCircle').style.strokeDashoffset = circumference - (progress/100)*circumference;
 }
 function countCorrectSoFar(){ let c=0; for(let i=0;i<Math.min(typedText.length,currentText.length);i++){ if(typedText[i]===currentText[i]) c++; } return c; }
+function resetStats(){
+  document.getElementById('timeDisplay').textContent='0:00';
+  document.getElementById('wpmDisplay').textContent='0';
+  document.getElementById('accuracyDisplay').textContent='100%';
+  document.getElementById('progressText').textContent='0%';
+  document.getElementById('progressCircle').style.strokeDashoffset='175.929';
+  document.getElementById('keyboardHint').classList.add('hidden');
+}
 
 /* Results, History, Badges */
 const HISTORY_KEY='mnw_history'; const BADGES_KEY='mnw_badges';

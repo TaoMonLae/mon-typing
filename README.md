@@ -34,8 +34,10 @@ There are two versions, and both use the same lessons:
 
 ## Keyboards
 
-- **Mon Anonta:** the default. Type ေ before its consonant.
-- **Mon A1:** letters follow English sounds, so က is on K. Type ေ after its consonant.
+- **Mon Anonta:** the default. က is on U.
+- **Mon A1:** letters follow English sounds, so က is on K.
+
+On both, you type in Unicode order: the consonant first, then ေ. For တၟေၚ်, type တ ၟ ေ ၚ ်. The Mon Anonta keyboard for Keyman is different and needs ေ first.
 
 ## Run the web version
 

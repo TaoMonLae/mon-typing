@@ -92,7 +92,7 @@ export default {
   keyboard: "Keyboard",
   interfaceLanguage: "Interface language",
   whichKeyboard: "Which Mon keyboard do you use?",
-  anontaNote: "Type ေ before its consonant",
+  anontaNote: "Anonta key places, က is on U",
   a1Note: "Letters follow English sounds, က is on K",
   notSure: "Not sure? Choose Mon Anonta. You can change it later in Settings.",
   tryKey: (key) => `Try it: press ${key} on your keyboard`,

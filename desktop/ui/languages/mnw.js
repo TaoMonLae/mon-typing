@@ -49,7 +49,7 @@ export default {
   leftIndex: "လပုဟ်တဲ ပါဲ",
   rightIndex: "လပုဟ်တဲ ပုၚ်",
   fingerHint: ({ finger, key, shifted }) => {
-    if (finger === "TH") return ["တၞုၚ်တဲ", "ခြာ"];
+    if (finger === "TH") return ["ၝောံတဲ", "ခြာ"];
     return [`${finger[0] === "L" ? "ပါဲ" : "ပုၚ်"} · ${fingers[finger[1]]}`, keyName(key, shifted)];
   },
   wrongHint: ({ wanted, key, shifted }) => ["တက်ပၠန်", `${keyName(key, shifted)} → ${wanted}`],

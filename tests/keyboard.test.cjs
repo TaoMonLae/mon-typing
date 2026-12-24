@@ -185,6 +185,12 @@ test("every page works offline and has a link preview", () => {
     assert.ok(existsSync(join(ROOT, file)), file);
 });
 
+test("search engines are sent to every page", () => {
+  const listed = [...source("sitemap.xml").matchAll(/<loc>(.*?)<\/loc>/g)].map(([, address]) => address);
+  assert.deepEqual(listed.sort(), PAGES.map(addressOf).sort());
+  assert.ok(source("robots.txt").includes(`Sitemap: ${SITE}sitemap.xml`));
+});
+
 test("the landing page counts match the course", () => {
   const page = source("index.html");
   for (const stage of stages) {

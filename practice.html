@@ -38,10 +38,13 @@
     <script defer src="goals.js"></script>
     <script defer src="key-stats.js"></script>
     <script defer src="timed-test.js"></script>
+    <script defer src="mon-text.js"></script>
+    <script defer src="own-lessons.js"></script>
     <script defer src="course.js"></script>
     <script defer src="board.js"></script>
     <script defer src="backup.js"></script>
     <script defer src="keys-page.js"></script>
+    <script defer src="own-page.js"></script>
     <script defer src="app.js"></script>
   </head>
   <body>
@@ -225,6 +228,51 @@
           <thead><tr id="weakHead"></tr></thead>
           <tbody id="weakRows"></tbody>
         </table>
+      </main>
+
+      <main id="own" class="page" hidden>
+        <h1 id="ownPageTitle" tabindex="-1" data-text="myLessons"></h1>
+        <p class="soft own-note" data-text="myLessonsNote"></p>
+        <p id="ownStatus" class="own-status" role="status" hidden></p>
+        <div id="ownLinkBox" class="own-link" hidden>
+          <input id="ownLink" type="text" readonly data-label="copyLink" />
+        </div>
+        <section id="ownOffer" class="own-offer" aria-labelledby="offerTitle" hidden>
+          <p class="soft" data-text="offerNote"></p>
+          <h2 id="offerTitle" lang="mnw"></h2>
+          <p id="offerCount" class="soft"></p>
+          <ol id="offerLines" class="own-lines" lang="mnw"></ol>
+          <div class="own-buttons">
+            <button id="offerStart" class="button primary" type="button" data-text="saveAndStart"></button>
+            <button id="offerDecline" class="button" type="button" data-text="offerDecline"></button>
+          </div>
+        </section>
+        <ul id="ownList" class="own-list" data-label="myLessons"></ul>
+        <form id="ownEditor" class="own-editor" aria-labelledby="ownEditorTitle">
+          <div class="own-fields">
+            <h2 id="ownEditorTitle"></h2>
+            <label for="ownText" data-text="ownText"></label>
+            <textarea id="ownText" lang="mnw" rows="6" spellcheck="false" autocomplete="off"></textarea>
+            <div class="own-messages" role="status">
+              <p id="ownEmpty" class="problem" hidden></p>
+              <p id="ownLong" class="problem" hidden></p>
+              <p id="ownLeftOut" hidden></p>
+              <p id="ownDoubtful" hidden></p>
+            </div>
+            <label for="ownTitle"><span data-text="ownTitle"></span> <small data-text="ownTitleNote"></small></label>
+            <input id="ownTitle" type="text" maxlength="60" spellcheck="false" autocomplete="off" />
+            <div class="own-buttons">
+              <button id="ownStart" class="button primary" type="submit" data-text="saveAndStart"></button>
+              <button id="ownSave" class="button" type="button" data-text="save"></button>
+              <button id="ownCancel" class="button" type="button" data-text="cancel" hidden></button>
+            </div>
+          </div>
+          <section id="ownPreview" class="own-preview" aria-labelledby="ownPreviewTitle" hidden>
+            <h2 id="ownPreviewTitle" data-text="ownPreview"></h2>
+            <p id="ownCount" class="soft"></p>
+            <ol id="ownLines" class="own-lines" lang="mnw"></ol>
+          </section>
+        </form>
       </main>
     </div>
     <noscript>

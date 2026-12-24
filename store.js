@@ -6,6 +6,7 @@ const STORAGE = {
   badges: "mnw_badges",
   keys: "mon_keys",
   tests: "mon_tests",
+  own: "mon_own_lessons",
   backup: "mon_backup",
   oldSound: "soundOn",
   theme: THEME_KEY,

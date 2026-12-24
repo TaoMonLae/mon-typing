@@ -1,4 +1,4 @@
-MON WORDING FOR MON TYPING: 105 LABELS
+MON WORDING FOR MON TYPING: 134 LABELS
 
 Type the Mon after "Mon:" and save this file.
 Keep the words in { } as they are. The app puts a number or name there.
@@ -449,4 +449,123 @@ Mon:
 
 105. testStopped
 English: You stopped early, so this is not saved as a best.
+Mon: 
+
+
+=== Added later: My lessons on the website ===
+
+106. myLessons
+English: My lessons
+Mon: 
+
+107. myLessonsNote
+English: Paste Mon text and type it as a lesson. Lessons stay in this browser. To give one to someone else, copy its link.
+Mon: 
+
+108. newLesson
+English: New lesson
+Mon: 
+
+109. editLesson
+English: Change this lesson
+Mon: 
+
+110. ownTitle
+English: Title
+Mon: 
+
+111. ownTitleNote
+English: You can leave this empty.
+Mon: 
+
+112. ownText
+English: Mon text, in Unicode
+Mon: 
+
+113. ownPreview
+English: What learners will type
+Mon: 
+
+114. ownNoMon
+English: There is no Mon text here that the keyboards can type.
+Mon: 
+
+115. ownTooLong
+English: This text is too long: {size} characters. Keep it under {most}, or make two lessons.
+Mon: 
+
+116. ownLeftOut
+English: Left out, because a Mon keyboard can’t type them: {letters}
+Mon: 
+
+117. ownDoubtful
+English: {count} lines may have letters in the wrong order. They are marked.
+Mon: 
+
+118. saveAndStart
+English: Save and start
+Mon: 
+
+119. save
+English: Save
+Mon: 
+
+120. cancel
+English: Cancel
+Mon: 
+
+121. ownSaved
+English: Saved.
+Mon: 
+
+122. ownDeleted
+English: Deleted.
+Mon: 
+
+123. ownFull
+English: There is no room for more lessons. Delete one first.
+Mon: 
+
+124. copyLink
+English: Copy link
+Mon: 
+
+125. linkCopied
+English: Link copied. Anyone who has it can read and type this lesson.
+Mon: 
+
+126. linkReady
+English: Copy this link. Anyone who has it can read and type this lesson.
+Mon: 
+
+127. linkBroken
+English: This lesson link is damaged. Ask for it again.
+Mon: 
+
+128. edit
+English: Change
+Mon: 
+
+129. delete
+English: Delete
+Mon: 
+
+130. deleteForGood
+English: Delete lesson
+Mon: 
+
+131. keepIt
+English: Keep it
+Mon: 
+
+132. offerNote
+English: Someone shared this lesson with you
+Mon: 
+
+133. offerDecline
+English: Not now
+Mon: 
+
+134. fileOwn
+English: Added {own} lessons to My lessons, {lessons} finished lessons and {results} results.
 Mon: 

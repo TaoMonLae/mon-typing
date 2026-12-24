@@ -6,39 +6,19 @@ const root = join(__dirname, "..");
 const read = (path) => readFileSync(join(root, path), "utf8");
 const json = (path) => JSON.parse(read(path));
 
-const { layouts, codes } = runInNewContext(
-  read("keymaps.js") + "\n({ layouts, codes: window.ROWS.flat() })",
+const { tidy, typableGlyphs, wrap, MARKS_OUT_OF_ORDER } = runInNewContext(
+  `${read("keymaps.js")}\n${read("mon-text.js")}\n({ tidy, typableGlyphs, wrap, MARKS_OUT_OF_ORDER })`,
   { window: {} },
 );
-const typable = Object.values(layouts)
-  .map((map) => new Set(codes.flatMap((code) => map[code] || [])))
-  .reduce((a, b) => new Set([...a].filter((glyph) => b.has(glyph))));
-const canType = (text) => [...text].every((glyph) => typable.has(glyph));
+const canType = (text) => [...text].every((glyph) => typableGlyphs.has(glyph));
 
 const LETTERS = [..."ကခဂဃၚစဆဇၛညဋဌဍဎဏတထဒဓနပဖဗဘမယရလဝသဟဠၜအၝ"];
 const CLUSTER = /[က-ဪဿၐ-ၝ](?:္[က-အၐ-ၝ])*[ါ-း်-ှၞ-ၠ]*/gu;
 const MEDIALS = "ျ-ှၞ-ၠ";
-const BROKEN = /([ါ-း်-ှၞ-ၠ])\1|[ုူ][ိီ]|ေ(?!ုာံ)[ိီုူ]|[ဲးံ][ိီုူ]|[ါာ][ေိီုူ]|[ိ-ူ]်|(?<!ၚ)[ါ-း်-ှၞ-ၠ]္|(?<!ၚ)်္|(?:^|\s)[ါ-ှၞ-ၠ]/u;
 const CRUDE = /(?<![က-အၐ-ၝ])လိၚ်|ပထောၚ်သအိက်|မေထုန်/u;
 
-const tidy = (text) =>
-  text
-    .replace(/[\u200b-\u200f\u2060\ufeff]/g, "")
-    .replaceAll("င", "ၚ")
-    .replace(/(?<!္)ဇျှ?/gu, "ၛ")
-    .replaceAll("ေ်", "်ေ")
-    .replace(/ဥ(?=[်္ာ])/gu, "ဉ")
-    .replace(
-      /(?<![က-အၐ-ၝျ-ှၞ-ၠ]|[ျ-ှၞ-ၠ]်)ေ([က-အၐ-ၝ])/gu,
-      "$1ေ",
-    )
-    .replace(/([ဲံ])([ါာုူိီဳဵ])/gu, "$2$1")
-    .replace(/ံ(္[က-အၐ-ၝ])/gu, "$1ံ")
-    .replace(/([ိ-ူ])်(?=[က-အၐ-ၝ]်)/gu, "$1")
-    .replace(/\s+/g, " ")
-    .trim();
 const usable = (text) =>
-  canType(text) && !BROKEN.test(text) && !CRUDE.test(text);
+  canType(text) && !MARKS_OUT_OF_ORDER.test(text) && !CRUDE.test(text);
 const chunk = (items, size, least = 1) => {
   const out = [];
   for (let i = 0; i < items.length; i += size) out.push(items.slice(i, i + size));
@@ -368,19 +348,6 @@ for (const letter of LETTERS) {
     );
 }
 
-function wrap(text, limit = 60) {
-  const out = [""];
-  for (const word of text.split(" ")) {
-    const last = out.at(-1);
-    if (last && (last + " " + word).length > limit) out.push(word);
-    else out[out.length - 1] = last ? last + " " + word : word;
-  }
-  if (out.length > 1 && out.at(-1).length < 12) {
-    const tail = out.pop();
-    out[out.length - 1] += " " + tail;
-  }
-  return out;
-}
 const ARTICLES = json("tools/articles.json");
 const natural = new Set(
   ["beginner", "intermediate", "advanced"].flatMap((level) =>

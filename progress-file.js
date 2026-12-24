@@ -40,7 +40,7 @@ function writeProgressFile(parts) {
   });
 }
 
-function readProgressFile(contents, { course, isLesson }) {
+function readProgressFile(contents, { canBeFinished, isLesson }) {
   const file = JSON.parse(contents);
   const known =
     isRecord(file) &&
@@ -49,16 +49,17 @@ function readProgressFile(contents, { course, isLesson }) {
     file.version <= PROGRESS_VERSION;
   if (!known) throw new Error("Not a Mon Typing progress file");
   const finished = {};
-  for (const id of course) {
-    const score = scoreOf(recordOf(file.finished)[id]);
+  for (const [id, entry] of Object.entries(recordOf(file.finished))) {
+    const score = canBeFinished(id) && scoreOf(entry);
     if (score) finished[id] = score;
   }
   return {
-    lesson: course.includes(file.lesson) ? file.lesson : null,
+    lesson: canBeFinished(file.lesson) ? file.lesson : null,
     settings: recordOf(file.settings),
     finished,
     results: listOf(file.results).flatMap((row) => resultOf(row, isLesson)),
     badges: listOf(file.badges),
+    ownLessons: listOf(file.ownLessons),
     websiteSessions: recordOf(file.websiteSessions),
     appSessions: recordOf(file.appSessions),
     keys: recordOf(file.keys),

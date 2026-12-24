@@ -57,7 +57,7 @@ function usableSessions(sessions) {
 }
 
 export function unpackProgress(contents) {
-  const file = readProgressFile(contents, { course: order, isLesson });
+  const file = readProgressFile(contents, { canBeFinished: (id) => order.includes(id), isLesson });
   const fresh = !Object.keys(state.best).length && !state.history.length;
   const { best, history, keys, tests } = state;
   const nameOf = ({ at, lesson }) => `${at} ${lesson}`;

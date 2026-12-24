@@ -25,6 +25,7 @@ const tidy = (text) =>
   text
     .replace(/[\u200b-\u200f\u2060\ufeff]/g, "")
     .replaceAll("င", "ၚ")
+    .replace(/(?<!္)ဇျှ?/gu, "ၛ")
     .replaceAll("ေ်", "်ေ")
     .replace(/ဥ(?=[်္ာ])/gu, "ဉ")
     .replace(

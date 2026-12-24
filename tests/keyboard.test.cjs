@@ -91,6 +91,8 @@ test("lessons hold clean Mon text", () => {
     for (const line of lesson.lines) {
       assert.ok(line && line === line.trim(), id + " has loose spaces");
       assert.ok(!line.includes("\u1004"), id + " has Burmese nga");
+      assert.ok(!/(?<!္)ဇျ/u.test(line), id + " spells ၛ as ဇျ: " + line);
+      assert.ok(!line.includes("္ၛ"), id + " stacks ၛ instead of ဇျ: " + line);
       assert.ok(!MISPLACED_MARK.test(line), id + " has a mark out of order: " + line);
     }
   }

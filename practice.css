@@ -772,6 +772,45 @@ kbd.now {
   background: var(--tint);
   color: var(--on-tint);
 }
+.backup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 28px;
+  max-width: 960px;
+  margin: 18px 0 24px;
+  padding: 18px 20px 16px;
+  border-radius: 14px;
+  background: var(--wash);
+}
+.backup > div:first-child {
+  flex: 1 1 340px;
+}
+.backup h2 {
+  font-size: 19px;
+}
+.backup-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+#fileStatus {
+  flex-basis: 100%;
+}
+#fileStatus:empty {
+  display: none;
+}
+.reminder {
+  margin-top: 18px;
+  color: var(--muted);
+}
+.reminder button {
+  min-height: 32px;
+  padding: 0 4px;
+  color: var(--accent);
+  text-decoration: underline;
+}
 .charts {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));

@@ -13,6 +13,8 @@ const shortWindow = window.matchMedia("(max-height: 700px)");
 const DRILL_WORDS = 8;
 const DRILL_REPEATS = 5;
 const HISTORY_ROWS = 50;
+const REMIND_AFTER = 10;
+const LARGEST_FILE = 5_000_000;
 const VIEWS = ["practice", "lessons", "results", "history"];
 const BADGES = {
   first_complete: "firstLesson",
@@ -164,6 +166,7 @@ function show(name, focusHeading = name !== "practice") {
 
 function openView(name) {
   leaveSession();
+  $("fileStatus").textContent = "";
   show(name);
 }
 
@@ -561,6 +564,72 @@ function drawResults() {
   $("drill").hidden = !missedWords(session).length;
   say($("transcriptTitle"), errors.length ? "missed" : "noMistakes");
   $("transcript").replaceChildren(...order.map(transcriptLine));
+  drawReminder();
+}
+
+function unsavedResults() {
+  const saved = Date.parse(read(STORAGE.backup, null)) || 0;
+  return historyRows.filter(({ dt }) => Date.parse(dt) > saved).length;
+}
+
+function drawReminder() {
+  const count = unsavedResults();
+  $("reminder").hidden = count < REMIND_AFTER;
+  say($("reminderText"), "unsavedResults", num(t("unsavedResults")(count)));
+}
+
+function sayFileStatus(key, content) {
+  say($("fileStatus"), key, content);
+}
+
+async function saveProgressFile() {
+  const contents = packProgress({
+    prefs,
+    progress,
+    saves,
+    rows: historyRows,
+    badges: read(STORAGE.badges, {}),
+  });
+  if (!(await handOver(contents))) return;
+  write(STORAGE.backup, new Date().toISOString());
+  drawReminder();
+  sayFileStatus("fileSaved");
+}
+
+function addProgress(contents) {
+  const { added, ...merged } = unpackProgress(contents, {
+    prefs,
+    progress,
+    saves,
+    rows: historyRows,
+    badges: read(STORAGE.badges, {}),
+  });
+  Object.assign(prefs, merged.prefs);
+  replaceAll(progress, merged.progress);
+  replaceAll(saves, merged.saves);
+  historyRows = merged.rows;
+  saveSettings();
+  write(STORAGE.progress, progress);
+  write(STORAGE.sessions, saves);
+  write(STORAGE.history, historyRows);
+  write(STORAGE.badges, merged.badges);
+  session = null;
+  openLesson(prefs.lesson);
+  return added;
+}
+
+async function openProgressFile(file) {
+  leaveSession();
+  try {
+    if (file.size > LARGEST_FILE) throw new Error("Too large");
+    const added = addProgress(await file.text());
+    show("history");
+    if (added.lessons || added.results)
+      sayFileStatus("fileAdded", num(t("fileAdded")(added)));
+    else sayFileStatus("fileNothingNew");
+  } catch {
+    sayFileStatus("fileWrong");
+  }
 }
 
 function chart(key, values, limit) {
@@ -813,7 +882,10 @@ function followOtherTab({ key, newValue }) {
 
 function openHash() {
   const id = window.location.hash.slice(1);
-  if (course.includes(id)) openLesson(id);
+  if (id === "history") {
+    if (!session) openLesson(prefs.lesson);
+    openView(id);
+  } else if (course.includes(id)) openLesson(id);
   else if (stageById(id)) {
     if (!session) openLesson(prefs.lesson);
     openShelf(id);
@@ -919,6 +991,14 @@ $("next").onclick = () => openLesson(nextLesson(prefs.lesson));
 $("retry").onclick = () => openLesson(session.level, true);
 $("drill").onclick = startDrill;
 $("backToLesson").onclick = backToLesson;
+$("saveFile").onclick = saveProgressFile;
+$("reminderSave").onclick = saveProgressFile;
+$("openFile").onclick = () => $("progressFile").click();
+$("progressFile").onchange = ({ target }) => {
+  const [file] = target.files;
+  target.value = "";
+  if (file) openProgressFile(file);
+};
 $("resultTitle").onkeydown = (event) => {
   if (event.key === "Enter" && !event.repeat) $("next").click();
 };

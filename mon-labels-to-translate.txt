@@ -1,4 +1,4 @@
-MON WORDING FOR MON TYPING: 80 LABELS
+MON WORDING FOR MON TYPING: 97 LABELS
 
 Type the Mon after "Mon:" and save this file.
 Keep the words in { } as they are. The app puts a number or name there.
@@ -103,7 +103,7 @@ Mon: မၞးစိုပ်တိုၚ်ပ္ကဴ မဖျေံလဝ�
 
 23. keepGoing
 English: Try it again to reach the goal.
-Mon: ဆက်ဂ္စါန်မွဲဝါပၠန်ညိ၊ လ္ပ
+Mon: ဆက်ဂ္စါန်မွဲဝါပၠန်ညိ၊ လ္ပယှအ်ဇဲ။
 
 24. finishedIn
 English: {lines} lines in {time}.
@@ -327,7 +327,7 @@ Mon: နိဿဲ တမ်လိက်ကေုာံ ကဳဗုက်ဂမ�
 
 76. creditBook
 English: From the book ဗီုဂလာန်မန်, compiled by ရာမညသဳရိန္ဓရ, collected by Mon Thit Sa
-Mon: လကိ
+Mon: 
 
 77. creditWiki
 English: From Mon Wikipedia, CC BY-SA 4.0, edited for typing
@@ -343,4 +343,75 @@ Mon:
 
 80. saveFailed
 English: Your progress could not be saved. Check that the disk is not full.
+Mon: 
+
+
+=== Added later: progress file, working offline and credits ===
+
+81. progressFile
+English: Progress file
+Mon: 
+
+82. progressFileNote
+English: Keeps your progress safe, and moves it to another computer or to the website.
+Mon: 
+
+83. saveToFile
+English: Save to a file
+Mon: 
+
+84. openFile
+English: Open a file
+Mon: 
+
+85. fileSaved
+English: Saved. Keep the file where you can find it again.
+Mon: 
+
+86. fileNothingNew
+English: Everything in this file was already here.
+Mon: 
+
+87. fileWrong
+English: This is not a Mon Typing progress file, so nothing changed.
+Mon: 
+
+88. fileNotSaved
+English: The file could not be saved. Try another folder.
+Mon: 
+
+89. fileAdded
+English: Added {lessons} finished lessons and {results} results.
+Mon: 
+
+90. keepProgress
+English: Keep your progress
+Mon: 
+
+91. keepProgressNote
+English: Your progress is only in this browser. A file keeps it safe and lets you move it to another device.
+Mon: 
+
+92. unsavedResults
+English: {count} results are not in a file yet.
+Mon: 
+
+93. offlineReady
+English: Saved on this device. It works without internet.
+Mon: 
+
+94. started
+English: Started
+Mon: 
+
+95. creditFont
+English: MyanSans typeface by ZinBo, used with permission
+Mon: 
+
+96. creditMaker
+English: Made by Tao Mon Lae
+Mon: 
+
+97. restoreFailed
+English: Your saved progress could not be read, so the app started fresh. The old file was kept.
 Mon: 

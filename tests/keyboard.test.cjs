@@ -137,6 +137,7 @@ test("every link between pages leads somewhere", () => {
   const targets = new Set([
     ...stages.map((stage) => stage.id),
     ...Object.keys(lessons),
+    "history",
   ]);
   for (const page of PAGES) {
     const links = source(page).matchAll(/(?:href|src)="([^"]+)"/g);

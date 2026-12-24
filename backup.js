@@ -1,0 +1,118 @@
+const SHARED_SETTINGS = {
+  layout: "layout",
+  language: "language",
+  shuffle: "shuffle",
+  sounds: "audio",
+  hands: "guide",
+  shiftLetters: "upper",
+};
+const toSharedResult = ({ lesson, dt, wpm, acc }) => ({
+  lesson,
+  wpm,
+  accuracy: acc,
+  at: dt,
+});
+const toRow = ({ lesson, at, wpm, accuracy }) => ({
+  lesson,
+  dt: at,
+  wpm,
+  acc: accuracy,
+});
+const mapValues = (record, change) =>
+  Object.fromEntries(
+    Object.entries(record).map(([key, value]) => [key, change(value)]),
+  );
+const toSharedScore = (score) => ({
+  wpm: score.wpm || 0,
+  accuracy: score.acc || 0,
+});
+const toProgress = ({ wpm, accuracy }) => ({ wpm, acc: accuracy });
+
+function packProgress({ prefs, progress, saves, rows, badges }) {
+  return writeProgressFile({
+    lesson: prefs.lesson,
+    settings: mapValues(SHARED_SETTINGS, (name) => prefs[name]),
+    finished: mapValues(progress, toSharedScore),
+    results: rows.map(toSharedResult),
+    badges: Object.keys(badges).filter((id) => badges[id]),
+    websiteSessions: saves,
+  });
+}
+
+function knownSettings(settings, prefs) {
+  const known = {};
+  for (const [shared, name] of Object.entries(SHARED_SETTINGS)) {
+    const value = settings[shared];
+    if (typeof value === typeof prefs[name]) known[name] = value;
+  }
+  if (!Object.hasOwn(layouts, known.layout)) delete known.layout;
+  if (!Object.hasOwn(TEXT, known.language)) delete known.language;
+  return known;
+}
+
+function unpackProgress(contents, here) {
+  const file = readProgressFile(contents, { course, isLesson: isKnownLesson });
+  const { prefs, progress, saves, rows, badges } = here;
+  const fresh = !Object.keys(progress).length && !rows.length;
+  const finished = mergeFinished(
+    mapValues(progress, toSharedScore),
+    file.finished,
+  );
+  const results = mergeResults(
+    rows.map(toSharedResult),
+    file.results,
+    HISTORY_LIMIT,
+  );
+  const times = new Set(rows.map(({ dt, lesson }) => `${dt} ${lesson}`));
+  return {
+    prefs: fresh
+      ? {
+          ...prefs,
+          ...knownSettings(file.settings, prefs),
+          lesson: file.lesson ?? prefs.lesson,
+        }
+      : prefs,
+    progress: mapValues(finished, toProgress),
+    saves: mergeSessions(saves, usableSessions(file.websiteSessions)),
+    rows: results.map(toRow),
+    badges: {
+      ...badges,
+      ...Object.fromEntries(
+        file.badges
+          .filter((id) => Object.hasOwn(BADGES, id))
+          .map((id) => [id, true]),
+      ),
+    },
+    added: {
+      lessons: countNew(progress, finished),
+      results: results.filter(({ at, lesson }) => !times.has(`${at} ${lesson}`))
+        .length,
+    },
+  };
+}
+
+function download(file) {
+  const link = el("a", {
+    href: URL.createObjectURL(file),
+    download: file.name,
+  });
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 60000);
+}
+
+async function handOver(contents) {
+  const file = new File([contents], progressFileName(), {
+    type: "application/json",
+  });
+  const onTouch = window.matchMedia("(pointer: coarse)").matches;
+  if (onTouch && navigator.canShare?.({ files: [file] })) {
+    try {
+      await navigator.share({ files: [file] });
+      return true;
+    } catch (error) {
+      if (error.name === "AbortError") return false;
+    }
+  }
+  download(file);
+  return true;
+}

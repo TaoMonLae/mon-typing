@@ -34,8 +34,10 @@
     <script defer src="keyboard.js"></script>
     <script defer src="lessons.js"></script>
     <script defer src="text.js"></script>
+    <script defer src="progress-file.js"></script>
     <script defer src="course.js"></script>
     <script defer src="board.js"></script>
+    <script defer src="backup.js"></script>
     <script defer src="app.js"></script>
   </head>
   <body>
@@ -151,6 +153,10 @@
             <button id="drill" class="button" type="button" data-text="practiseMistakes"></button>
             <button id="retry" class="button" type="button" data-text="tryAgain"></button>
           </div>
+          <p id="reminder" class="reminder" hidden>
+            <span id="reminderText"></span>
+            <button id="reminderSave" type="button" data-text="saveToFile"></button>
+          </p>
         </div>
         <section class="transcript" aria-labelledby="transcriptTitle">
           <h2 id="transcriptTitle"></h2>
@@ -161,6 +167,18 @@
       <main id="history" class="page" hidden>
         <h1 id="historyTitle" tabindex="-1" data-text="history"></h1>
         <ul id="badges" class="badges" data-label="badges"></ul>
+        <section class="backup" aria-labelledby="backupTitle">
+          <div>
+            <h2 id="backupTitle" data-text="keepProgress"></h2>
+            <p class="soft" data-text="keepProgressNote"></p>
+          </div>
+          <div class="backup-actions">
+            <button id="saveFile" class="button" type="button" data-text="saveToFile"></button>
+            <button id="openFile" class="button" type="button" data-text="openFile"></button>
+            <input id="progressFile" type="file" accept=".json,application/json" hidden />
+          </div>
+          <p id="fileStatus" role="status"></p>
+        </section>
         <div id="entries"></div>
         <button id="backToLesson" class="button primary" type="button" data-text="backToLesson"></button>
       </main>

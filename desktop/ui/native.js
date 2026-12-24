@@ -16,6 +16,30 @@ export async function saveState(contents) {
   localStorage.setItem(BROWSER_KEY, contents);
 }
 
+function pickFile() {
+  return new Promise((resolve) => {
+    const input = document.createElement("input");
+    input.type = "file";
+    input.accept = ".json,application/json";
+    input.onchange = async () => resolve(await input.files[0]?.text());
+    input.oncancel = () => resolve(null);
+    input.click();
+  });
+}
+
+export async function saveProgressFile(name, contents) {
+  if (bridge) return bridge.core.invoke("save_progress_file", { name, contents });
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(new Blob([contents], { type: "application/json" }));
+  link.download = name;
+  link.click();
+  return true;
+}
+
+export async function openProgressFile() {
+  return bridge ? bridge.core.invoke("open_progress_file") : pickFile();
+}
+
 export async function setMenu(labels) {
   if (bridge) await bridge.core.invoke("set_menu", { labels });
 }

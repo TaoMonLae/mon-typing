@@ -15,3 +15,7 @@ writeFileSync(
   join(target, "lessons.js"),
   `${source("lessons.js")}\nexport { stages, lessons, pages };\n`,
 );
+writeFileSync(
+  join(target, "progress-file.js"),
+  `${source("progress-file.js")}\nexport { countNew, isRecord, listOf, mergeFinished, mergeResults, mergeSessions, progressFileName, readProgressFile, recordOf, writeProgressFile };\n`,
+);

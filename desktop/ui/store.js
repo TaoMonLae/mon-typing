@@ -2,7 +2,7 @@ import { layouts } from "./data/keymaps.js";
 import { loadState, saveState, setStateAside } from "./native.js";
 
 const RECENT = 20;
-const HISTORY = 200;
+export const HISTORY = 200;
 
 const defaults = () => ({
   settings: {

@@ -29,6 +29,17 @@ const TEXT = {
     shuffle: "Shuffle lines",
     shuffleNote:
       "Shuffle starts with your next lesson. Paragraphs and articles stay in order.",
+    keepProgress: "Keep your progress",
+    keepProgressNote:
+      "Your progress is only in this browser. A file keeps it safe and lets you move it to another device.",
+    saveToFile: "Save to a file",
+    openFile: "Open a file",
+    fileSaved: "Saved. Keep the file where you can find it again.",
+    fileNothingNew: "Everything in this file was already here.",
+    fileWrong: "This is not a Mon Typing progress file, so nothing changed.",
+    fileAdded: ({ lessons: finished, results }) =>
+      `Added ${finished} finished ${finished === 1 ? "lesson" : "lessons"} and ${results} ${results === 1 ? "result" : "results"}.`,
+    unsavedResults: (count) => `${count} results are not in a file yet.`,
     offlineReady: "Saved on this device. It works without internet.",
     space: "Space",
     lessonDone: "Lesson complete",

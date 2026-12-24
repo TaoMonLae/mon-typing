@@ -72,9 +72,12 @@ Learners can save their progress to a file and open it in another browser or in 
 1. Put the `.dmg` in a `downloads` folder beside the pages, with no spaces in its name, such as `downloads/Mon-Typing-1.0.dmg`. Git ignores this folder.
 2. Fill in the file, version and size in `release.js`.
 3. Update the sentences in `index.html` and `about.html` that say the app is still being built.
-4. Run `node tools/build-offline.cjs` and upload the website.
+4. Run `node tools/build-offline.cjs` and merge the changes into `main`.
+5. When the website is updated, put the `downloads` folder in `public_html` with Hostinger's File Manager.
 
-`download-count.php` adds one to the day's number each time someone presses Download on this website. It keeps `mon-typing-downloads.json` one folder above the website, so uploading the website again never resets the count and nobody can open the file. The file holds dates and numbers only. If the count can't be reached, the page hides the number and the download still works.
+Hostinger empties `public_html` each time it publishes `main`, so repeat step 5 after every merge.
+
+`download-count.php` adds one to the day's number each time someone presses Download on this website. It keeps `mon-typing-downloads.json` one folder above the website, so publishing the website again never resets the count and nobody can open the file. The file holds dates and numbers only. If the count can't be reached, the page hides the number and the download still works.
 
 To try it on your computer, run `php -S localhost:8000`.
 

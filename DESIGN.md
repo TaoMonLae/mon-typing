@@ -95,6 +95,20 @@ Ink carries primary text. Muted brown-gray supports labels. Pale stone holds the
 
 **The shared cue rule.** Update the active key and finger together without a color fade.
 
+### Dark
+
+Dark uses the same colours as the Mac app. The amber surfaces turn near-black, the side panel turns dark brown, and the ဟံသာ turns amber. The next key and finger swap to amber with an ink letter, and the finger colours deepen. All colours are tokens at the top of `styles.css`, once for light and once for dark, so never write a colour that must change straight into a rule.
+
+Follow the device until the visitor presses the switch, then remember the choice. Name the next key as "highlighted", not "black".
+
+## Motion
+
+**Scrolling types.** On the landing page, the Mon lines type themselves as the visitor scrolls, with the same highlight the tutor uses. "The consonant comes first" stays in place while its five keys go down one by one, so ေ is seen moving to the front. Everything follows the scroll position both ways, and nothing runs by itself.
+
+The bird sinks behind the page, the Mac window rises, and the last က lights up. The tutor and the text pages don't animate on scroll. The new theme spreads out from the switch.
+
+With reduced motion, show every line finished and change the theme at once. If the pinned section doesn't fit the window, show it finished too.
+
 ## Typography
 
 MyanSans Regular handles all English and Mon text, in one weight. Size and colour show what is important. Bold and Thin are not used, because only Regular has the corrected ၛ. Noto Sans Myanmar fills in letters MyanSans lacks, such as ၑ.

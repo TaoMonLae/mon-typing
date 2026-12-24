@@ -20,7 +20,7 @@ b {
   inset: auto 0 0;
   padding: 16px;
   background: var(--error);
-  color: #fff;
+  color: var(--on-error);
   text-align: center;
 }
 
@@ -33,22 +33,29 @@ b {
   height: 100dvh;
   padding: 14px 16px 0;
   overflow: hidden auto;
-  background: var(--amber);
+  background: var(--panel);
+  color: var(--on-panel);
 }
 .rail .home {
   display: block;
   padding-left: 10px;
-  color: var(--ink);
+  color: inherit;
   font-size: 22px;
   line-height: 44px;
   text-decoration: none;
 }
 .rail :focus-visible {
-  outline-color: var(--ink);
+  outline-color: var(--on-panel);
+}
+.rail-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
 }
 .rail .segmented {
   margin: 6px 0 20px;
-  background: #dd930f;
+  background: var(--panel-well);
 }
 .rail .segmented button {
   padding: 4px 12px 0;
@@ -70,14 +77,14 @@ b {
   text-align: left;
 }
 .rail-stages button:hover {
-  background: #ffc24a;
+  background: var(--panel-hover);
 }
 .rail-stages [aria-current="true"],
 .rail-stages [aria-current="true"]:hover {
-  background: var(--paper);
+  background: var(--raised);
 }
 .rail-stages .count {
-  color: var(--amber-ink);
+  color: var(--panel-soft);
   font-size: 14px;
   font-variant-numeric: tabular-nums;
 }
@@ -175,10 +182,10 @@ b {
   width: 100%;
   height: 6px;
   border-radius: 5px;
-  background: #ded4c1;
+  background: var(--track);
 }
 .track button:hover::before {
-  background: #c4b28f;
+  background: var(--track-hover);
 }
 .track .done::before,
 .track .done:hover::before {
@@ -197,10 +204,10 @@ progress {
   overflow: hidden;
   border: 0;
   border-radius: 5px;
-  background: #ded4c1;
+  background: var(--track);
 }
 progress::-webkit-progress-bar {
-  background: #ded4c1;
+  background: var(--track);
 }
 progress::-webkit-progress-value {
   background: var(--amber-deep);
@@ -246,7 +253,7 @@ progress::-moz-progress-bar {
   background: var(--paper);
   box-shadow:
     0 0 0 1px var(--line),
-    0 18px 50px rgb(30 26 22 / 0.18);
+    0 18px 50px var(--shadow);
 }
 .switch {
   display: flex;
@@ -266,7 +273,7 @@ progress::-moz-progress-bar {
   height: 24px;
   border-radius: 12px;
   background: radial-gradient(circle at 12px 12px, #fff 9px, transparent 9.5px)
-    #8a7e6d;
+    var(--off);
 }
 .switch[aria-pressed="true"]::after {
   background: radial-gradient(
@@ -338,26 +345,26 @@ progress::-moz-progress-bar {
 }
 .typed,
 .passage .done {
-  color: var(--accent);
+  color: var(--typed);
 }
 .passage .waiting,
 .ahead {
-  color: #655b4e;
+  color: var(--faint);
 }
 mark {
   display: inline-block;
   margin: 0 1px;
   padding: 0 5px;
   border-radius: 10px;
-  background: var(--amber-pale);
+  background: var(--tint);
   box-shadow: 0 4px 0 var(--cue);
-  color: #4a2c00;
+  color: var(--on-tint);
   line-height: 1.7;
 }
 .wrong mark {
   background: var(--error-pale);
   box-shadow: 0 4px 0 var(--error);
-  color: var(--error);
+  color: var(--on-error-pale);
 }
 .ahead {
   max-width: 100%;
@@ -388,7 +395,7 @@ kbd {
   gap: 10px;
   height: 46px;
   padding: 0 14px;
-  border: 1px solid #cfc4ae;
+  border: 1px solid var(--outline);
   border-radius: 10px;
   font: 15px var(--text);
   white-space: nowrap;
@@ -410,7 +417,7 @@ kbd.now {
 .wrong + .ahead + .guide kbd.now {
   border-color: var(--error);
   background: var(--error-pale);
-  color: var(--error);
+  color: var(--on-error-pale);
 }
 #hint {
   font-size: 18px;
@@ -421,7 +428,7 @@ kbd.now {
 }
 .credit {
   margin-top: 16px;
-  color: #655b4e;
+  color: var(--faint);
   font-size: 13px;
   line-height: 1.9;
   text-align: center;
@@ -480,12 +487,12 @@ kbd.now {
   transform: scaleX(-1);
 }
 .hand .edge {
-  stroke: #a39784;
+  stroke: var(--hand-edge);
   stroke-width: 27;
 }
 .hand .palm {
-  fill: #fff;
-  stroke: #fff;
+  fill: var(--hand);
+  stroke: var(--hand);
 }
 .hand [class^="finger"] {
   stroke: var(--face);
@@ -524,7 +531,7 @@ kbd.now {
   transform: translateY(2px);
 }
 .key-row .blank {
-  color: #655b4e;
+  color: var(--faint);
 }
 .key-row [data-code="Space"] {
   margin-left: calc((100% + var(--gap)) * 3.75 / 15);
@@ -540,7 +547,7 @@ kbd.now {
   position: absolute;
   top: 1px;
   right: 7px;
-  color: #4e463b;
+  color: var(--key-soft);
   font-size: 13px;
   line-height: 21px;
 }
@@ -633,7 +640,7 @@ kbd.now {
 }
 .lesson-key {
   --face: var(--stone);
-  --edge: #d8cebb;
+  --edge: var(--quiet-edge);
   min-width: 44px;
   min-height: 44px;
   padding: 3px 6px 2px;
@@ -646,19 +653,19 @@ kbd.now {
   --face: var(--stone-deep);
 }
 .lesson-key.started {
-  --face: #fff;
+  --face: var(--paper);
   box-shadow:
     inset 0 0 0 1.5px var(--amber-deep),
     inset 0 -3px 0 var(--amber-deep);
 }
 .lesson-key.done {
-  --face: var(--amber-pale);
-  --edge: #e3b65c;
-  color: #4a2c00;
+  --face: var(--tint);
+  --edge: var(--tint-edge);
+  color: var(--on-tint);
 }
 .lesson-key[aria-current] {
   --face: var(--cue);
-  --edge: #000;
+  --edge: var(--cue-edge);
   color: var(--on-cue);
 }
 .by-title .lesson-key {
@@ -748,8 +755,8 @@ kbd.now {
   display: inline-block;
   padding: 0 4px;
   border-radius: 6px;
-  background: #ffddd6;
-  color: var(--error);
+  background: var(--error-pale);
+  color: var(--on-error-pale);
   line-height: 1.75;
 }
 
@@ -762,8 +769,8 @@ kbd.now {
 .badges li {
   padding: 8px 16px 4px;
   border-radius: 10px;
-  background: var(--amber-pale);
-  color: #4a2c00;
+  background: var(--tint);
+  color: var(--on-tint);
 }
 .charts {
   display: grid;
@@ -948,5 +955,6 @@ kbd.now {
   }
   .chip-stages [aria-current="true"] {
     background: var(--amber);
+    color: var(--on-amber);
   }
 }

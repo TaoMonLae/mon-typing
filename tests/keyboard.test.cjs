@@ -139,3 +139,20 @@ test("Mon labels only use names that exist in English", () => {
   const text = runInNewContext(`${source("text.js")}; TEXT`, {});
   for (const key of Object.keys(text.mnw)) assert.ok(text.en[key], key);
 });
+
+test("every page can switch between light and dark", () => {
+  for (const page of PAGES) {
+    assert.ok(source(page).includes('<script src="theme.js">'), page);
+    assert.ok(source(page).includes("data-theme-switch"), page);
+  }
+});
+
+test("styles only use colours and sizes that are defined", () => {
+  const styles = filesEnding(".css").map(source).join("\n");
+  const pages = [...PAGES, ...SCRIPTS].map(source).join("\n");
+  const defined = new Set(
+    [...(styles + pages).matchAll(/(--[\w-]+)["`]?\s*[:,]/g)].map(([, name]) => name),
+  );
+  for (const [, name] of styles.matchAll(/var\((--[\w-]+)/g))
+    assert.ok(defined.has(name), name);
+});

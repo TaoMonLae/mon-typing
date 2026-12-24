@@ -10,6 +10,14 @@ RewriteRule ^mon-labels-to-translate\.txt$ - [R=404,L]
 RewriteCond %{HTTP_HOST} ^www\.montypingtutor\.com$ [NC]
 RewriteRule ^ https://montypingtutor.com%{REQUEST_URI} [R=301,L]
 
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css "access plus 0 seconds"
+  ExpiresByType text/javascript "access plus 0 seconds"
+  ExpiresByType application/javascript "access plus 0 seconds"
+  ExpiresByType application/x-javascript "access plus 0 seconds"
+</IfModule>
+
 <IfModule mod_headers.c>
   <FilesMatch "\.(html|css|js|webmanifest|xml|txt)$">
     Header set Cache-Control "no-cache"

@@ -25,10 +25,16 @@ const mapValues = (record, change) =>
 const toSharedScore = (score) => ({
   wpm: score.wpm || 0,
   accuracy: score.acc || 0,
+  ...(score.met && { met: true }),
 });
-const toProgress = ({ wpm, accuracy }) => ({ wpm, acc: accuracy });
+const toProgress = ({ wpm, accuracy, met }) => ({
+  wpm,
+  acc: accuracy,
+  ...(met && { met }),
+});
 
-function packProgress({ prefs, progress, saves, rows, badges }) {
+function packProgress(here) {
+  const { prefs, progress, saves, rows, badges, keys, tests } = here;
   return writeProgressFile({
     lesson: prefs.lesson,
     settings: mapValues(SHARED_SETTINGS, (name) => prefs[name]),
@@ -36,6 +42,8 @@ function packProgress({ prefs, progress, saves, rows, badges }) {
     results: rows.map(toSharedResult),
     badges: Object.keys(badges).filter((id) => badges[id]),
     websiteSessions: saves,
+    keys,
+    tests,
   });
 }
 
@@ -53,6 +61,8 @@ function knownSettings(settings, prefs) {
 function unpackProgress(contents, here) {
   const file = readProgressFile(contents, { course, isLesson: isKnownLesson });
   const { prefs, progress, saves, rows, badges } = here;
+  const keys = mergeKeys(here.keys, file.keys);
+  const tests = mergeTests(here.tests, file.tests);
   const fresh = !Object.keys(progress).length && !rows.length;
   const finished = mergeFinished(
     mapValues(progress, toSharedScore),
@@ -75,6 +85,8 @@ function unpackProgress(contents, here) {
     progress: mapValues(finished, toProgress),
     saves: mergeSessions(saves, usableSessions(file.websiteSessions)),
     rows: results.map(toRow),
+    keys,
+    tests,
     badges: {
       ...badges,
       ...Object.fromEntries(
@@ -87,6 +99,7 @@ function unpackProgress(contents, here) {
       lessons: countNew(progress, finished),
       results: results.filter(({ at, lesson }) => !times.has(`${at} ${lesson}`))
         .length,
+      scores: !isSame(keys, here.keys) || !isSame(tests, here.tests),
     },
   };
 }

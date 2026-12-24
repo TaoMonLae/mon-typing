@@ -11,11 +11,10 @@ writeFileSync(
   join(target, "keymaps.js"),
   `const window = {};\n${source("keymaps.js")}\nconst rows = window.ROWS;\nconst fingers = window.CODE_TO_FINGER;\nexport { layouts, clusters, keySteps, findKey, rows, fingers };\n`,
 );
-writeFileSync(
-  join(target, "lessons.js"),
-  `${source("lessons.js")}\nexport { stages, lessons, pages };\n`,
-);
-writeFileSync(
-  join(target, "progress-file.js"),
-  `${source("progress-file.js")}\nexport { countNew, isRecord, listOf, mergeFinished, mergeResults, mergeSessions, progressFileName, readProgressFile, recordOf, writeProgressFile };\n`,
-);
+const share = (name, exported, imports = "") =>
+  writeFileSync(join(target, name), `${imports}${source(name)}\nexport { ${exported} };\n`);
+share("lessons.js", "stages, lessons, pages");
+share("progress-file.js", "countNew, isRecord, isSame, listOf, mergeFinished, mergeResults, mergeSessions, progressFileName, readProgressFile, recordOf, writeProgressFile");
+share("goals.js", "GOALS, reachesGoal");
+share("timed-test.js", "FEWEST_TEST_KEYS, mergeTests, TEST_MINUTES, TEST_SOURCES, testLines");
+share("key-stats.js", "countKey, HEAT_LEVELS, heatOf, isKnownKey, keyDrill, mergeKeys, missRateOfKey, weakestKeys, weakKeysHeading", 'import { findKey, layouts } from "./keymaps.js";\nimport { isRecord, recordOf } from "./progress-file.js";\n');

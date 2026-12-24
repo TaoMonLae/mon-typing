@@ -31,6 +31,7 @@
   --on-amber: #1e1a16;
   --tint: #ffe3ab;
   --tint-edge: #e3b65c;
+  --goal-edge: #c17a08;
   --on-tint: #4a2c00;
   --stage: #f5a81c;
   --on-stage: #1e1a16;
@@ -69,6 +70,15 @@
   --right-index-edge: #c3b9e3;
   --hand: #fff;
   --hand-edge: #a39784;
+  --heat-low: #fff;
+  --heat-low-edge: #d8cebb;
+  --heat-some: #ffe6cc;
+  --heat-some-edge: #e8be92;
+  --heat-more: #ffc285;
+  --heat-more-edge: #dd9446;
+  --heat-most: #f3954a;
+  --heat-most-edge: #bf6419;
+  --on-heat: #1e1a16;
   --shadow: rgb(30 26 22 / 0.18);
   --text: MyanSans, MonFallback, sans-serif;
   color-scheme: light;
@@ -138,6 +148,15 @@
   --right-index-edge: #393066;
   --hand: #40372e;
   --hand-edge: #93846f;
+  --heat-low: #40372e;
+  --heat-low-edge: #28211a;
+  --heat-some: #5b4428;
+  --heat-some-edge: #3d2d19;
+  --heat-more: #8f5320;
+  --heat-more-edge: #5f3613;
+  --heat-most: #f3954a;
+  --heat-most-edge: #bf6419;
+  --on-heat: #fff;
   --shadow: rgb(0 0 0 / 0.5);
   color-scheme: dark;
 }

@@ -1,4 +1,5 @@
 const PRACTICE = "practice";
+const TEST = "test";
 const CONTINUOUS = ["paragraphs", "articles"];
 const HISTORY_LIMIT = 200;
 
@@ -117,6 +118,45 @@ function savedHistory() {
       )
     : [];
 }
+
+const goalOf = (id) => GOALS[lessons[id].stage];
+
+function creditOf({ level, order, index }) {
+  const { credit, pages: sources, credits } = lessons[level];
+  if (credits) return credits[order[index]];
+  const line = sources?.length > 1 ? order[index] : 0;
+  return { credit, page: sources?.[line] };
+}
+
+function prepareTest(source, minutes) {
+  const inOrder = CONTINUOUS.includes(source);
+  const lines = testLines(
+    lessonIds(stageById(source)).map((id) => lessons[id]),
+    minutes,
+    inOrder ? (all) => all : shuffled,
+  );
+  lessons[TEST] = {
+    stage: TEST,
+    title: "",
+    lines: lines.map(({ text }) => text),
+    credits: lines,
+  };
+}
+
+function prepareDrill(lines) {
+  lessons[PRACTICE] = { stage: PRACTICE, title: "", lines };
+}
+
+const vocabulary = () => [
+  ...new Set(
+    lessonIds(stageById("words")).flatMap((id) =>
+      lessons[id].lines.join(" ").split(" "),
+    ),
+  ),
+];
+
+const savedKeys = () => mergeKeys({}, read(STORAGE.keys, {}));
+const savedTests = () => mergeTests({}, read(STORAGE.tests, {}));
 
 function syllableAt(text, pos) {
   let from = 0;

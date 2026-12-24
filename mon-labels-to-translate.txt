@@ -1,4 +1,4 @@
-MON WORDING FOR MON TYPING: 97 LABELS
+MON WORDING FOR MON TYPING: 105 LABELS
 
 Type the Mon after "Mon:" and save this file.
 Keep the words in { } as they are. The app puts a number or name there.
@@ -414,4 +414,39 @@ Mon:
 
 97. restoreFailed
 English: Your saved progress could not be read, so the app started fresh. The old file was kept.
+Mon: 
+
+
+=== Added later: goals, weak keys and timed test on the website ===
+
+98. fileScores
+English: Added your key and test scores.
+Mon: 
+
+99. morePractice
+English: More practice
+Mon: 
+
+100. goalReached
+English: Goal met
+Mon: 
+
+101. textFrom
+English: Text from
+Mon: 
+
+102. clockStarts (website)
+English: The clock starts on your first key.
+Mon: 
+
+103. stopTest
+English: Stop the test
+Mon: 
+
+104. testBest
+English: Your best: {wpm} WPM
+Mon: 
+
+105. testStopped
+English: You stopped early, so this is not saved as a best.
 Mon: 

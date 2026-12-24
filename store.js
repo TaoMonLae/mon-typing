@@ -4,6 +4,8 @@ const STORAGE = {
   progress: "mon_progress",
   history: "mnw_history",
   badges: "mnw_badges",
+  keys: "mon_keys",
+  tests: "mon_tests",
   backup: "mon_backup",
   oldSound: "soundOn",
   theme: THEME_KEY,

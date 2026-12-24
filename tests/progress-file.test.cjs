@@ -4,7 +4,7 @@ const { readFileSync } = require("node:fs");
 const { join } = require("node:path");
 const { runInNewContext } = require("node:vm");
 
-const FILES = ["store.js", "keymaps.js", "lessons.js", "text.js", "progress-file.js", "course.js", "backup.js"];
+const FILES = ["store.js", "keymaps.js", "lessons.js", "text.js", "progress-file.js", "goals.js", "key-stats.js", "timed-test.js", "course.js", "backup.js"];
 const scripts = FILES.map((name) =>
   readFileSync(join(__dirname, "..", name), "utf8"),
 );
@@ -28,7 +28,7 @@ const prefs = {
   upper: true,
   lesson: course[0],
 };
-const empty = () => ({ prefs, progress: {}, saves: {}, rows: [], badges: {} });
+const empty = () => ({ prefs, progress: {}, saves: {}, rows: [], badges: {}, keys: {}, tests: {} });
 const row = (lesson, day, wpm = 20) => ({
   lesson,
   dt: `2026-12-${day}T10:00:00.000Z`,
@@ -37,18 +37,20 @@ const row = (lesson, day, wpm = 20) => ({
 });
 const learner = () => ({
   prefs: { ...prefs, layout: "a1", language: "mnw", lesson: "proverbs-3" },
-  progress: { "alphabet-1": { wpm: 20, acc: 95 }, "vowels-2": { wpm: 9, acc: 88 } },
+  progress: { "alphabet-1": { wpm: 20, acc: 95, met: true }, "vowels-2": { wpm: 9, acc: 88 } },
   saves: {
     "proverbs-3": { ...newSession("proverbs-3"), index: 2, finished: [0, 1], done: 40, ms: 9000, attempts: 44, errors: [{ line: 0, at: 2 }] },
   },
   rows: [row("alphabet-1", 20), row("vowels-2", 21, 9)],
   badges: { first_complete: true },
+  keys: { a1: { က: { hits: 9, misses: 1, recent: "1110", typed: { ခ: 1 } } } },
+  tests: { 1: { wpm: 22, accuracy: 96 } },
 });
 
 test("a progress file brings everything back to an empty browser", () => {
   const { added, ...restored } = plain(unpackProgress(packProgress(learner()), empty()));
   assert.deepEqual(restored, plain(learner()));
-  assert.deepEqual(added, { lessons: 2, results: 2 });
+  assert.deepEqual(added, { lessons: 2, results: 2, scores: true });
 });
 
 test("opening a file keeps better scores and adds nothing twice", () => {
@@ -59,12 +61,12 @@ test("opening a file keeps better scores and adds nothing twice", () => {
   };
   const file = packProgress(learner());
   const once = plain(unpackProgress(file, here));
-  assert.deepEqual(once.progress["alphabet-1"], { wpm: 20, acc: 99 });
+  assert.deepEqual(once.progress["alphabet-1"], { wpm: 20, acc: 99, met: true });
   assert.deepEqual(once.progress["words-1"], { wpm: 15, acc: 90 });
   assert.deepEqual(once.rows.map(({ lesson }) => lesson), ["alphabet-1", "vowels-2", "words-1"]);
   assert.equal(once.prefs.layout, "anonta");
   const twice = plain(unpackProgress(file, once));
-  assert.deepEqual(twice.added, { lessons: 0, results: 0 });
+  assert.deepEqual(twice.added, { lessons: 0, results: 0, scores: false });
   assert.deepEqual(twice.rows, once.rows);
 });
 
@@ -82,6 +84,8 @@ test("damaged parts of a file are left out", () => {
     settings: { layout: "toString", language: 5, sounds: "yes" },
     finished: { "alphabet-1": { wpm: 1e9, accuracy: -4 }, gone: { wpm: 1, accuracy: 1 }, "vowels-1": "x" },
     results: [null, {}, { lesson: "alphabet-1", wpm: 5, accuracy: 90, at: "soon" }, { lesson: "gone", wpm: 5, accuracy: 90, at: "2026-12-01" }],
+    keys: { anonta: { က: { hits: -1, misses: 0 }, x: { hits: 1, misses: 0 } }, gone: { က: { hits: 1, misses: 0 } } },
+    tests: { 1: { wpm: "fast", accuracy: 9 }, 9: { wpm: 90, accuracy: 9 } },
     badges: ["__proto__", "wpm_30", 7],
     websiteSessions: {
       "alphabet-1": { order: [0, 0, 1], index: 9 },
@@ -89,10 +93,10 @@ test("damaged parts of a file are left out", () => {
       "alphabet-3": { ...newSession("alphabet-3"), ms: -5 },
     },
   });
-  const { prefs: kept, progress, rows, badges, saves } = plain(unpackProgress(file, empty()));
+  const { prefs: kept, progress, rows, badges, saves, keys, tests } = plain(unpackProgress(file, empty()));
   assert.deepEqual(kept, prefs);
   assert.deepEqual(progress, { "alphabet-1": { wpm: 999, acc: 0 } });
-  assert.deepEqual(rows, []);
+  assert.deepEqual([rows, keys, tests], [[], {}, {}]);
   assert.deepEqual(badges, { wpm_30: true });
   assert.deepEqual(Object.keys(saves), ["alphabet-2"]);
   assert.deepEqual(saves["alphabet-2"].errors, [{ line: 0, at: 1 }]);

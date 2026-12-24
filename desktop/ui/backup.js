@@ -1,5 +1,7 @@
 import { lessons, order, PRACTICE } from "./course.js";
-import { countNew, isRecord, listOf, mergeFinished, mergeResults, mergeSessions, readProgressFile, recordOf, writeProgressFile } from "./data/progress-file.js";
+import { mergeKeys } from "./data/key-stats.js";
+import { countNew, isRecord, isSame, listOf, mergeFinished, mergeResults, mergeSessions, readProgressFile, recordOf, writeProgressFile } from "./data/progress-file.js";
+import { mergeTests } from "./data/timed-test.js";
 import { LANGUAGES } from "./i18n.js";
 import { HISTORY, state } from "./store.js";
 import { layouts } from "./typist.js";
@@ -54,36 +56,10 @@ function usableSessions(sessions) {
     .filter(([, session]) => session));
 }
 
-function usableKey(entry) {
-  if (!isRecord(entry) || !isCount(entry.hits) || !isCount(entry.misses)) return null;
-  const typed = Object.fromEntries(Object.entries(recordOf(entry.typed)).filter(([, count]) => isCount(count)));
-  const recent = /^[01]{0,20}$/.test(entry.recent) ? entry.recent : "";
-  return { hits: entry.hits, misses: entry.misses, recent, typed };
-}
-
-function mergeKeys(added) {
-  for (const [layout, map] of Object.entries(layouts)) {
-    const glyphs = new Set(Object.values(map).flat());
-    for (const [glyph, entry] of Object.entries(recordOf(added[layout]))) {
-      const key = glyphs.has(glyph) && usableKey(entry);
-      const here = state.keys[layout]?.[glyph];
-      const typedHere = here ? here.hits + here.misses : 0;
-      if (key && key.hits + key.misses > typedHere) (state.keys[layout] ??= {})[glyph] = key;
-    }
-  }
-}
-
-function mergeTests(added) {
-  for (const minutes of [1, 3, 5]) {
-    const { wpm, accuracy } = recordOf(added[minutes]);
-    if (isCount(wpm) && isCount(accuracy) && wpm > (state.tests[minutes]?.wpm || 0)) state.tests[minutes] = { wpm, accuracy };
-  }
-}
-
 export function unpackProgress(contents) {
   const file = readProgressFile(contents, { course: order, isLesson });
   const fresh = !Object.keys(state.best).length && !state.history.length;
-  const { best, history } = state;
+  const { best, history, keys, tests } = state;
   const nameOf = ({ at, lesson }) => `${at} ${lesson}`;
   const known = new Set(history.map(nameOf));
   if (fresh) {
@@ -93,10 +69,11 @@ export function unpackProgress(contents) {
   state.best = mergeFinished(best, file.finished);
   state.history = mergeResults(history, file.results, HISTORY);
   state.sessions = mergeSessions(state.sessions, usableSessions(file.appSessions));
-  mergeKeys(file.keys);
-  mergeTests(file.tests);
+  state.keys = mergeKeys(state.keys, file.keys);
+  state.tests = mergeTests(state.tests, file.tests);
   return {
     lessons: countNew(best, state.best),
     results: state.history.filter((row) => !known.has(nameOf(row))).length,
+    scores: !isSame(keys, state.keys) || !isSame(tests, state.tests),
   };
 }

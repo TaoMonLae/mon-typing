@@ -49,6 +49,10 @@ The website's address is [montypingtutor.com](https://montypingtutor.com/). The 
 
 To put it online, upload the `.html`, `.css`, `.js` and `.webmanifest` files in this folder, with `fonts` and `images`. The other folders are not part of the website.
 
+### Goals, weak keys and timed tests
+
+The website and the Mac app follow the same rules, kept in three shared files. `goals.js` holds the speed and accuracy goal for each stage. `key-stats.js` counts right and wrong keys, finds the weak ones and builds a drill for them. `timed-test.js` holds the lengths and texts of the timed test. On the website, `practice.html#keys` opens My keys and `practice.html#test` opens the timed test.
+
 ### Progress files
 
 Learners can save their progress to a file and open it in another browser or in the Mac app. On the website this is on the History page, and in the app it is in Settings. Opening a file only adds to what is there and keeps the better score. `progress-file.js` defines the format both versions share.
@@ -125,8 +129,9 @@ They are in `desktop/ui/languages/mnw.js`.
 | `dom.js`, `store.js`, `keyboard.js`, `theme.js`, `styles.css` | What the tutor and the other pages share, including the light and dark colours |
 | `desktop` | The Mac app, built with Tauri 2 |
 | `offline.js`, `sw.js`, `app.webmanifest` | Working without internet, and the home screen icon |
+| `keys-page.js` | The My keys page |
 | `backup.js` | Saving and opening progress files on the website |
-| `lessons.js`, `keymaps.js`, `progress-file.js` | The lessons, keyboard layouts and progress file format both versions share |
+| `lessons.js`, `keymaps.js`, `goals.js`, `key-stats.js`, `timed-test.js`, `progress-file.js` | The lessons, keyboard layouts, rules and progress file format both versions share |
 | `corpus` | The Mon texts the lessons are built from |
 | `tools`, `tests` | The lesson builder, the offline builder and the checks |
 | `brand` | Logo files. The one in use is in `brand/engraving` |

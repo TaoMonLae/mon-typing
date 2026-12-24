@@ -1,7 +1,7 @@
+import { countKey, isKnownKey } from "./data/key-stats.js";
 import { layouts } from "./data/keymaps.js";
 import { loadState, saveState, setStateAside } from "./native.js";
 
-const RECENT = 20;
 export const HISTORY = 200;
 
 const defaults = () => ({
@@ -61,28 +61,16 @@ export function save() {
   timer ??= setTimeout(saveNow, 400);
 }
 
-export function recordKey(layout, wanted, typed) {
-  const glyphs = (state.keys[layout] ??= {});
-  const entry = (glyphs[wanted] ??= { hits: 0, misses: 0, recent: "", typed: {} });
-  const right = typed === wanted;
-  if (right) entry.hits += 1;
-  else {
-    entry.misses += 1;
-    if (typed) entry.typed[typed] = (entry.typed[typed] || 0) + 1;
-  }
-  entry.recent = (entry.recent + (right ? "1" : "0")).slice(-RECENT);
-}
+export const recordKey = (layout, wanted, typed) => countKey((state.keys[layout] ??= {}), wanted, typed);
 
-export function isKnown(layout, glyph) {
-  const recent = state.keys[layout]?.[glyph]?.recent || "";
-  return recent.length === RECENT && [...recent].filter((mark) => mark === "1").length >= RECENT - 1;
-}
+export const isKnown = (layout, glyph) => isKnownKey(state.keys[layout]?.[glyph]);
 
-export function recordResult({ lesson, wpm, accuracy }) {
+export function recordResult({ lesson, wpm, accuracy, met }) {
   const best = state.best[lesson];
   state.best[lesson] = {
     wpm: Math.max(wpm, best?.wpm || 0),
     accuracy: Math.max(accuracy, best?.accuracy || 0),
+    ...((met || best?.met) && { met: true }),
   };
   state.history = [...state.history, { lesson, wpm, accuracy, at: new Date().toISOString() }].slice(-HISTORY);
 }

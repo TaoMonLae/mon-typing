@@ -20,12 +20,12 @@ There are two versions, and both use the same lessons:
 
 ## The course
 
-420 lessons in seven stages. Within a stage, lessons follow Mon alphabetical order where the text allows it.
+421 lessons in seven stages. Within a stage, lessons follow Mon alphabetical order where the text allows it.
 
 | Stage | Mon | Lessons |
 |---|---|---:|
 | Alphabet | ဗျည် | 14 |
-| Vowels | သွဵု | 25 |
+| Vowels | သွဵု | 26 |
 | Words | ဝေါဟာရ | 43 |
 | Proverbs | ဂလာန်မန် | 216 |
 | Sentences | ဝါကျ | 55 |

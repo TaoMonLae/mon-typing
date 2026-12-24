@@ -261,6 +261,19 @@ add("vowels", "", "ဣ ဥ ဨ ဩ", [
     row(wordsWith((w) => w[0] === v, 5)),
   ),
 ]);
+const INDEPENDENT = "အ အာ ဣ ဣဳ ဥ ဥူ ဨ အဲ ဩ အဴ အံ အး";
+const independent = INDEPENDENT.split(" ");
+const sameVowels = TWELVE.split(" ")
+  .flatMap((vowel, i) => [vowel, independent[i]])
+  .filter((vowel, i, all) => all.indexOf(vowel) === all.lastIndexOf(vowel));
+add("vowels", "", "အ အာ ဣ ဣဳ", [
+  INDEPENDENT,
+  ...chunk(independent, 4).map((four) => row([...four, ...four])),
+  row([...independent].reverse()),
+  row(spread(independent, 5)),
+  row(sameVowels),
+  "အာဟာရ ဣစဳ ဂဥုဲ ဥူမတ် ဨကန် ဩဇာ အံက်",
+]);
 
 add("words", "တမ်", "တမ် 1", [
   "ကၠဵု ကၠိက် ကာလ ကမၠောန် ခေတ် ခန္ဓကာယ",

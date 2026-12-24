@@ -1,5 +1,5 @@
 import { h, icon, logo } from "./dom.js";
-import { language, setLanguage, t } from "./i18n.js";
+import { setLanguage, t } from "./i18n.js";
 import { onMenu, setMenu } from "./native.js";
 import { reportSaveErrors, restore, saveNow, state } from "./store.js";
 import { homeView } from "./views/home.js";
@@ -16,6 +16,7 @@ const NAV = [["home", "course", "course"], ["keys", "myKeys", "keyboard"], ["tes
 const app = document.getElementById("app");
 let view = null;
 let route = { name: "home", params: {} };
+let menuLanguage = null;
 
 function navItem([name, label, image]) {
   return h("button", { class: "nav-item", "aria-current": view.nav === name ? "page" : null, onclick: () => go(name) }, icon(image), t(label));
@@ -29,12 +30,16 @@ function sidebar() {
     navItem(["settings", "settings", "settings"]));
 }
 
+const buttons = () => [...app.querySelectorAll("button")];
+
 function redraw() {
   const scrolled = app.querySelector(".scroll")?.scrollTop;
+  const focused = app.contains(document.activeElement) ? buttons().indexOf(document.activeElement) : -1;
   const content = view.draw ? view.draw() : view.node;
   app.replaceChildren(view.full ? content : h("div", { class: "shell" }, sidebar(), h("main", { class: "page" }, content)));
   const scroller = app.querySelector(".scroll");
   if (scroller && scrolled) scroller.scrollTop = scrolled;
+  if (focused >= 0) buttons()[focused]?.focus({ preventScroll: true });
 }
 
 function open() {
@@ -44,6 +49,8 @@ function open() {
 
 function go(name, params = {}) {
   view?.leave?.();
+  document.activeElement?.blur?.();
+  document.querySelector(".notice")?.remove();
   route = { name, params };
   open();
 }
@@ -57,7 +64,9 @@ function showSettings() {
   const { appearance, textSize } = state.settings;
   document.documentElement.dataset.appearance = appearance;
   document.documentElement.dataset.text = textSize;
-  if (language() !== state.settings.language) setLanguage(state.settings.language);
+  if (menuLanguage === state.settings.language) return;
+  menuLanguage = state.settings.language;
+  setLanguage(menuLanguage);
   setMenu(menuLabels()).catch(console.error);
 }
 
@@ -73,7 +82,7 @@ window.addEventListener("keydown", (event) => {
   if (event.code === "Tab" || (onControl && (event.code === "Space" || event.code === "Enter"))) return;
   if (!view.keydown?.(event)) return;
   event.preventDefault();
-  onControl?.blur();
+  document.activeElement?.blur?.();
 });
 window.addEventListener("keyup", (event) => view.keyup?.(event));
 window.addEventListener("click", (event) => { if (event.detail) document.activeElement?.blur?.(); });
@@ -81,12 +90,15 @@ window.addEventListener("blur", () => { view.blur?.(); saveNow(); });
 window.addEventListener("pagehide", () => { view.leave?.(); saveNow(); });
 setInterval(() => view.tick?.(), 250);
 
-reportSaveErrors(() => {
-  if (!document.querySelector(".notice")) document.body.append(h("p", { class: "notice", role: "alert" }, t("saveFailed")));
-});
+function notify(label) {
+  if (!document.querySelector(".notice")) document.body.append(h("p", { class: "notice", role: "alert" }, t(label)));
+}
 
-await restore();
+reportSaveErrors(() => notify("saveFailed"));
+
+const restored = await restore();
 state.settings.language ??= navigator.languages.some((tag) => tag.startsWith("mnw")) ? "mnw" : "en";
 showSettings();
-await onMenu((name) => { if (state.settings.welcomed) go(name); });
+await onMenu((name) => { if (state.settings.welcomed && name in views) go(name); });
 go(state.settings.welcomed ? "home" : "welcome");
+if (!restored) notify("restoreFailed");

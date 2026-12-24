@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Practice · Mon Typing</title>
+    <meta
+      name="description"
+      content="Practise typing Mon with a guided keyboard: Mon Anonta and Mon A1, 394 lessons, no account."
+    />
+    <meta name="theme-color" content="#f5a81c" />
+    <link rel="icon" type="image/png" href="images/favicon.png" />
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
+    <link rel="preload" href="fonts/MyanSans-Regular.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="practice.css" />
+    <script defer src="dom.js"></script>
+    <script defer src="store.js"></script>
+    <script defer src="keymaps.js"></script>
+    <script defer src="keyboard.js"></script>
+    <script defer src="lessons.js"></script>
+    <script defer src="text.js"></script>
+    <script defer src="course.js"></script>
+    <script defer src="board.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <aside class="rail">
+      <div class="rail-top">
+        <a class="home" href="index.html">Mon Typing</a>
+        <div id="languages" class="segmented" role="group" aria-label="Interface language">
+          <button type="button" value="en" lang="en">English</button>
+          <button type="button" value="mnw" lang="mnw">ဘာသာမန်</button>
+        </div>
+      </div>
+      <nav id="railStages" class="rail-stages"></nav>
+      <div class="rail-bird">
+        <img src="images/hongsa-rail.webp" width="308" height="308" alt="" loading="lazy" />
+      </div>
+    </aside>
+
+    <div class="work">
+      <header class="strip">
+        <button id="lesson" class="lesson-button" type="button">
+          <span id="stageName"></span>
+          <span id="lessonTitle" lang="mnw"></span>
+          <span data-icon="down"></span>
+        </button>
+        <div id="lineProgress" class="line-progress">
+          <div id="track" class="track" role="group"></div>
+          <progress id="bar"></progress>
+          <span id="linePosition"></span>
+        </div>
+        <div class="strip-tools">
+          <div id="stats" class="stats">
+            <span><b id="speed">0</b> WPM</span>
+            <span><b id="accuracy">100%</b> <span class="wide" data-text="right"></span></span>
+            <b id="time" class="wide">0:00</b>
+          </div>
+          <button id="openHistory" class="round" type="button" data-label="history" data-icon="history"></button>
+          <button id="openSettings" class="round" type="button" data-label="settings" data-icon="settings" aria-expanded="false" aria-controls="settings"></button>
+        </div>
+        <section id="settings" class="settings" data-label="settings" hidden>
+          <button class="switch" type="button" value="guide" data-text="hands"></button>
+          <button class="switch" type="button" value="upper" data-text="shiftLetters"></button>
+          <button class="switch" type="button" value="audio" data-text="sounds"></button>
+          <button class="switch" type="button" value="shuffle" data-text="shuffle"></button>
+          <p data-text="shuffleNote"></p>
+          <button id="closeSettings" class="button" type="button" data-text="done"></button>
+          <nav aria-label="Website">
+            <a href="about.html">About</a>
+            <a href="terms.html">Terms</a>
+            <a href="privacy.html">Privacy</a>
+          </nav>
+        </section>
+      </header>
+
+      <main id="practice" class="practice">
+        <h1 id="practiceTitle" class="unseen"></h1>
+        <div class="exercise">
+          <div id="prompt" lang="mnw"></div>
+          <div id="ahead" class="ahead" lang="mnw" aria-hidden="true"></div>
+          <div class="guide">
+            <div id="sequence" class="sequence"></div>
+            <p id="hint" role="status"></p>
+          </div>
+          <a id="credit" class="credit" target="_blank" rel="noopener"></a>
+        </div>
+        <section class="tray" data-label="keyboard">
+          <div class="tray-tools">
+            <div id="layouts" class="segmented" role="group" data-label="keyboard">
+              <button type="button" value="anonta">Mon Anonta</button>
+              <button type="button" value="a1">Mon A1</button>
+            </div>
+            <div class="tray-actions">
+              <button id="toggleKeyboard" type="button"></button>
+              <button id="restart" type="button" data-text="restartLine"></button>
+              <button id="pause" type="button"></button>
+            </div>
+          </div>
+          <div id="board" class="board">
+            <div id="leftHand" class="hand"></div>
+            <div id="keyboard" class="keyboard"></div>
+            <div id="rightHand" class="hand"></div>
+          </div>
+        </section>
+      </main>
+
+      <main id="lessons" class="page" hidden>
+        <nav id="chipStages" class="chip-stages"></nav>
+        <div class="shelf-heading">
+          <h1 id="shelfName" tabindex="-1"></h1>
+          <span id="shelfCount"></span>
+        </div>
+        <p id="shelfNote" class="soft"></p>
+        <div id="shelf"></div>
+      </main>
+
+      <main id="results" class="page results" hidden>
+        <div class="summary">
+          <h1 id="resultTitle" tabindex="-1" data-text="lessonDone"></h1>
+          <p id="resultSentence" class="soft"></p>
+          <div class="scores">
+            <span><b id="resultSpeed" class="score-main"></b> WPM</span>
+            <span><b id="resultAccuracy"></b> <span data-text="right"></span></span>
+          </div>
+          <p id="resultRecord" class="record"></p>
+          <div class="result-actions">
+            <button id="next" class="button primary" type="button"></button>
+            <button id="drill" class="button" type="button" data-text="practiseMistakes"></button>
+            <button id="retry" class="button" type="button" data-text="tryAgain"></button>
+          </div>
+        </div>
+        <section class="transcript" aria-labelledby="transcriptTitle">
+          <h2 id="transcriptTitle"></h2>
+          <ol id="transcript" lang="mnw"></ol>
+        </section>
+      </main>
+
+      <main id="history" class="page" hidden>
+        <h1 id="historyTitle" tabindex="-1" data-text="history"></h1>
+        <ul id="badges" class="badges" data-label="badges"></ul>
+        <div id="entries"></div>
+        <button id="backToLesson" class="button primary" type="button" data-text="backToLesson"></button>
+      </main>
+    </div>
+    <noscript>
+      <p class="noscript">Mon Typing needs JavaScript to read your keys. Please turn it on in your browser.</p>
+    </noscript>
+  </body>
+</html>

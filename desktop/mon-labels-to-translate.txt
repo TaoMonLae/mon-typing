@@ -1,0 +1,346 @@
+MON WORDING FOR MON TYPING: 80 LABELS
+
+Type the Mon after "Mon:" and save this file.
+Keep the words in { } as they are. The app puts a number or name there.
+You can move them to where they belong in the Mon sentence.
+
+
+=== Menu bar and buttons ===
+
+1. about
+English: About Mon Typing
+Mon: 
+
+2. hide
+English: Hide Mon Typing
+Mon: 
+
+3. quit
+English: Quit Mon Typing
+Mon: 
+
+4. go
+English: Go
+Mon: 
+
+5. window
+English: Window
+Mon: 
+
+6. minimise
+English: Minimise
+Mon: 
+
+7. fullScreen
+English: Full screen
+Mon: 
+
+8. start
+English: Start
+Mon: 
+
+9. done
+English: Done
+Mon: 
+
+10. showKeyboard
+English: Show keyboard
+Mon: 
+
+11. hideKeyboard
+English: Hide keyboard
+Mon: 
+
+
+=== Course page ===
+
+12. lesson
+English: Lesson
+Mon: 
+
+13. firstLine
+English: First line
+Mon: 
+
+14. sevenStages
+English: Stages
+Mon: 
+
+15. allDone
+English: All {count} done
+Mon: 
+
+16. soFar
+English: {wpm} WPM and {accuracy}% right so far
+Mon: 
+
+17. readyToStart
+English: Ready to start
+Mon: 
+
+18. knownLetters
+English: You know {known} of {count} letters
+Mon: 
+
+19. knownRule
+English: A letter fills in when you type it right 19 times out of 20.
+Mon: 
+
+20. lettersNote
+English: Lessons are grouped by first letter. The number is how many lessons each letter has.
+Mon: 
+
+21. goal
+English: Goal for each lesson: {wpm} WPM and {accuracy}% right
+Mon: 
+
+
+=== After a lesson ===
+
+22. goalMet
+English: You met the goal for {title}
+Mon: 
+
+23. keepGoing
+English: Try it again to reach the goal.
+Mon: 
+
+24. finishedIn
+English: {lines} lines in {time}.
+Mon: 
+
+25. firstTime
+English: This is your first result here.
+Mon: 
+
+26. newBest
+English: New best speed. It was {wpm} WPM.
+Mon: 
+
+27. previousBest
+English: Your best speed here is {wpm} WPM.
+Mon: 
+
+28. goalMark
+English: goal {value}
+Mon: 
+
+29. missedMost
+English: Missed most
+Mon: 
+
+30. noMistakes
+English: No mistakes in this lesson.
+Mon: 
+
+31. times
+English: {count} times
+Mon: 
+
+32. lineSpeeds
+English: Speed on each line
+Mon: 
+
+33. slowest
+English: slowest
+Mon: 
+
+
+=== My keys ===
+
+34. letter
+English: Letter
+Mon: 
+
+35. key
+English: Key
+Mon: 
+
+36. usuallyTyped
+English: You usually type
+Mon: 
+
+37. weakKeys
+English: Keys that need practice
+Mon: 
+
+38. shiftMistakes
+English: Most of your mistakes are missed Shift keys
+Mon: 
+
+39. strongKeys
+English: No weak keys yet
+Mon: 
+
+40. heatNote
+English: Darker keys go wrong more often.
+Mon: 
+
+41. noKeyData
+English: Finish a lesson and your weak keys will show here.
+Mon: 
+
+42. practiseThese
+English: Practise these keys
+Mon: 
+
+43. heatNone
+English: Not typed yet
+Mon: 
+
+44. heatLow
+English: Under 2% wrong
+Mon: 
+
+45. heatSome
+English: 2 to 4%
+Mon: 
+
+46. heatMore
+English: 5 to 9%
+Mon: 
+
+47. heatMost
+English: 10% or more
+Mon: 
+
+
+=== Timed test ===
+
+48. minutes
+English: {count} min
+Mon: 
+
+49. clockStarts
+English: The clock starts on your first key. Press Esc to stop.
+Mon: 
+
+50. clockRuns
+English: Press Esc to stop.
+Mon: 
+
+51. yourBest
+English: Your best
+Mon: 
+
+52. notTaken
+English: not taken yet
+Mon: 
+
+53. testResult
+English: {wpm} WPM, {accuracy}% right
+Mon: 
+
+54. testTooShort
+English: Type a little more to get a result.
+Mon: 
+
+55. newTest
+English: New test
+Mon: 
+
+
+=== First run ===
+
+56. whichKeyboard
+English: Which Mon keyboard do you use?
+Mon: 
+
+57. anontaNote
+English: Type ေ before its consonant
+Mon: 
+
+58. unicodeNote
+English: Same key places, ေ after its consonant
+Mon: 
+
+59. a1Note
+English: Letters follow English sounds, က is on K
+Mon: 
+
+60. notSure
+English: Not sure? Choose Mon Anonta. You can change it later in Settings.
+Mon: 
+
+61. tryKey
+English: Try it: press {key} on your keyboard
+Mon: 
+
+62. tryKeyNote
+English: You should see က. You don't need to install a Mon keyboard to use this app.
+Mon: 
+
+63. tryKeyRight
+English: That works. Your keyboard is ready.
+Mon: 
+
+64. useKeyboard
+English: Use {name}
+Mon: 
+
+
+=== Settings ===
+
+65. wrongKeyRule
+English: When a key is wrong
+Mon: 
+
+66. wrongKeyNote
+English: Wait keeps you on the letter. Backspace makes you delete the mistake.
+Mon: 
+
+67. wait
+English: Wait
+Mon: 
+
+68. backspace
+English: Backspace
+Mon: 
+
+69. shuffleNote
+English: Starts with your next lesson. Paragraphs and articles stay in order.
+Mon: 
+
+70. textSize
+English: Text size
+Mon: 
+
+71. small
+English: Small
+Mon: 
+
+72. medium
+English: Medium
+Mon: 
+
+73. large
+English: Large
+Mon: 
+
+74. appearance
+English: Appearance
+Mon: 
+
+75. credits
+English: Text and keyboard credits
+Mon: 
+
+76. creditBook
+English: From the book ဗီုဂလာန်မန်, compiled by ရာမညသဳရိန္ဓရ, collected by Mon Thit Sa
+Mon: 
+
+77. creditWiki
+English: From Mon Wikipedia, CC BY-SA 4.0, edited for typing
+Mon: 
+
+78. creditDictionary
+English: From Mon Wiktionary, CC BY-SA 4.0, edited for typing
+Mon: 
+
+79. creditKeyboard
+English: Mon Anonta keyboard © Anonta Mon
+Mon: 
+
+80. saveFailed
+English: Your progress could not be saved. Check that the disk is not full.
+Mon: 

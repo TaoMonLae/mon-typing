@@ -1,6 +1,7 @@
 import { isContinuous, lessonIds, lessons, stages } from "../course.js";
 import { duration, h, segments } from "../dom.js";
 import { digits, stageName, t } from "../i18n.js";
+import { shuffled } from "../shuffle.js";
 import { recordKey, save, state } from "../store.js";
 import { tick } from "../sound.js";
 import { accuracyOf, layouts, physicalCode, Typist, wordsPerMinute } from "../typist.js";
@@ -15,8 +16,7 @@ function testLines({ source, minutes }) {
   const ids = lessonIds(stages.find(({ id }) => id === source));
   const start = Math.floor(Math.random() * ids.length);
   const lines = [...ids.slice(start), ...ids.slice(0, start)].flatMap((id) => lessons[id].lines);
-  if (!isContinuous(ids[0])) lines.sort(() => Math.random() - 0.5);
-  return lines.slice(0, minutes * LINES_PER_MINUTE);
+  return (isContinuous(ids[0]) ? lines : shuffled(lines)).slice(0, minutes * LINES_PER_MINUTE);
 }
 
 export function testView({ go, redraw }) {
@@ -82,6 +82,7 @@ export function testView({ go, redraw }) {
       const code = physicalCode(event.code);
       if (!(code in layouts[typist.layout])) return false;
       if (event.repeat) return true;
+      if (started !== null && left() === 0) { finish(); return true; }
       const now = performance.now();
       const pressed = typist.press(code, event.shiftKey || shift, now);
       if (!pressed) return true;

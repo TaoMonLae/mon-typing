@@ -56,4 +56,4 @@ The `.dmg` is in `src-tauri/target/universal-apple-darwin/release/bundle/dmg`. I
 - `ui/views/`: one file for each screen
 - `src-tauri/src/`: the Mac menu and the saved progress file
 
-Progress is saved in `~/Library/Application Support/com.taomonlae.montyping/progress.json`.
+Progress is saved in `~/Library/Application Support/com.taomonlae.montyping/progress.json`. If that file is ever damaged, the app keeps it beside the new one as `progress-damaged-….json`.

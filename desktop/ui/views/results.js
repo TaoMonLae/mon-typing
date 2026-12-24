@@ -1,4 +1,4 @@
-import { goalOf, lessonName, lessonTitle, nextLesson, PRACTICE, practiceFromWords, stageOf } from "../course.js";
+import { goalOf, lessonName, lessonTitle, meetsGoal, nextLesson, PRACTICE, practiceFromWords, stageOf } from "../course.js";
 import { button, duration, h, icon, mon } from "../dom.js";
 import { digits, stageName, t } from "../i18n.js";
 import { state } from "../store.js";
@@ -35,7 +35,7 @@ export function resultsView({ go, params }) {
   const { id, wpm, accuracy, previous, time, missed, lines, lineStats } = params;
   const practice = id === PRACTICE;
   const goal = practice ? null : goalOf(stageOf(id).id);
-  const met = goal && wpm >= goal.wpm && accuracy >= goal.accuracy;
+  const met = goal && meetsGoal(id, { wpm, accuracy });
   const worst = Object.entries(missed).sort((a, b) => b[1].count - a[1].count);
   const record = practice ? "" : previous === undefined ? t("firstTime") : wpm > previous ? t("newBest", previous) : t("previousBest", previous);
   const again = () => go("practice", { id });

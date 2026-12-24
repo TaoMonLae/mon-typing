@@ -1,5 +1,5 @@
 import { layouts } from "./data/keymaps.js";
-import { loadState, saveState } from "./native.js";
+import { loadState, saveState, setStateAside } from "./native.js";
 
 const RECENT = 20;
 const HISTORY = 200;
@@ -31,18 +31,24 @@ let timer;
 let onSaveError = () => {};
 export const reportSaveErrors = (handler) => (onSaveError = handler);
 
+const isRecord = (value) => value !== null && typeof value === "object" && !Array.isArray(value);
+
 export async function restore() {
-  let saved = null;
+  let saved;
   try {
     saved = JSON.parse(await loadState());
   } catch {
-    saved = null;
+    await setStateAside().catch(onSaveError);
+    return false;
   }
-  if (!saved || typeof saved !== "object") return;
+  if (!isRecord(saved)) return true;
   const base = defaults();
-  for (const key of Object.keys(base)) if (saved[key] !== undefined) state[key] = saved[key];
+  for (const key of ["sessions", "best", "keys", "tests"]) if (isRecord(saved[key])) state[key] = saved[key];
+  if (Array.isArray(saved.history)) state.history = saved.history;
+  state.lastLesson = saved.lastLesson ?? null;
   state.settings = { ...base.settings, ...saved.settings };
   if (!Object.hasOwn(layouts, state.settings.layout)) state.settings.layout = base.settings.layout;
+  return true;
 }
 
 export function saveNow() {

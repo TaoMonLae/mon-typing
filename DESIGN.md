@@ -1,6 +1,6 @@
 ---
 name: Mon Typing Tutor
-description: Guided Mon keyboard practice with bilingual controls.
+description: Guided Mon keyboard practice in English or Mon.
 colors:
   amber: "#f5a81c"
   amber-pale: "#ffe3ab"
@@ -8,10 +8,12 @@ colors:
   cue: "#1e1a16"
   on-cue: "#ffc24a"
   ink: "#1e1a16"
-  muted: "#655b4e"
-  line: "#e8e0d0"
+  muted: "#5b5145"
+  line: "#e2d8c5"
   paper: "#ffffff"
   wash: "#faf6ee"
+  stone: "#f1ebde"
+  error: "#a73336"
   little: "#fce0e2"
   ring: "#ffedcb"
   middle: "#daf2df"
@@ -20,26 +22,26 @@ colors:
 typography:
   display:
     fontFamily: "MyanSans, MonFallback, sans-serif"
-    fontSize: "clamp(32px, 3.7vw, 48px)"
+    fontSize: "clamp(27px, min(4.4vw, 7.2vh), 64px)"
     fontWeight: 400
-    lineHeight: 2
+    lineHeight: 1.95
   headline:
     fontFamily: "MyanSans, MonFallback, sans-serif"
-    fontSize: "30px"
+    fontSize: "clamp(34px, 3.6vw, 52px)"
     fontWeight: 400
-    lineHeight: 1.35
+    lineHeight: 1.5
   body:
     fontFamily: "MyanSans, MonFallback, sans-serif"
-    fontSize: "15px"
+    fontSize: "16px"
     fontWeight: 400
   label:
     fontFamily: "MyanSans, MonFallback, sans-serif"
     fontSize: "13px"
     fontWeight: 400
 rounded:
-  control: "9px"
-  sheet: "19px"
-  dialog: "20px"
+  key: "9px"
+  control: "12px"
+  sheet: "18px"
 spacing:
   sm: "4px"
   md: "8px"
@@ -49,27 +51,20 @@ components:
     backgroundColor: "{colors.amber}"
     textColor: "{colors.ink}"
     rounded: "{rounded.control}"
-    padding: "8px"
+    padding: "4px 24px 0"
   button-secondary:
-    backgroundColor: "#f1ebde"
+    backgroundColor: "{colors.stone}"
     textColor: "{colors.ink}"
     rounded: "{rounded.control}"
-    padding: "8px"
-  level-selected:
+    padding: "4px 24px 0"
+  stage-selected:
     backgroundColor: "{colors.paper}"
-    textColor: "{colors.accent}"
-    rounded: "{rounded.control}"
-  exercise:
-    backgroundColor: "{colors.paper}"
-    rounded: "{rounded.sheet}"
-    padding: "18px 26px 12px"
-  layout-select:
-    padding: "8px 24px 8px 0"
     textColor: "{colors.ink}"
+    rounded: "10px"
   active-key:
     backgroundColor: "{colors.cue}"
     textColor: "{colors.on-cue}"
-    rounded: "{rounded.control}"
+    rounded: "{rounded.key}"
 ---
 
 # Design System: Mon Typing Tutor
@@ -80,12 +75,12 @@ components:
 
 The colours come from the logo: a black ink engraving of the ဟံသာ on flat amber. White paper and a warm background frame the Mon text. Pastel keys show where each finger belongs.
 
-A shared ink-black cue connects the current letter, its key and the finger to use. Bilingual labels keep the instructions close to the controls.
+A shared ink-black cue connects the current letter, its key and the finger to use. The interface speaks one language at a time, English or Mon.
 
 **Key Characteristics:**
 - Generous space for stacked Mon glyphs
 - Synchronized key and finger cues
-- Compact bilingual controls
+- One interface language at a time, with Mon digits in Mon
 
 ## Colors
 
@@ -96,7 +91,7 @@ Amber marks the primary action and progress. Ink black with an amber letter mark
 Rose, amber and green identify little, ring and middle fingers. Blue and lavender distinguish the left and right index fingers.
 
 ### Neutral
-Ink carries primary text. Muted brown-gray supports labels. Fine lines separate white sheets from the background wash.
+Ink carries primary text. Muted brown-gray supports labels. Pale stone holds the keyboard, and a lighter wash holds quiet panels.
 
 **The shared cue rule.** Update the active key and finger together without a color fade.
 
@@ -104,33 +99,38 @@ Ink carries primary text. Muted brown-gray supports labels. Fine lines separate 
 
 MyanSans Regular handles all English and Mon text, in one weight. Size and colour show what is important. Bold and Thin are not used, because only Regular has the corrected ၛ. Noto Sans Myanmar fills in letters MyanSans lacks, such as ၑ.
 
-The practice line takes the largest type with double line height. Shorter desktop windows use a smaller prompt (38px or 34px). Longer passages use tighter word spacing. Use tabular numerals for live statistics.
+The practice line takes the largest type with double line height. The line shrinks with the window and when the text is long. Mon lines wrap only at spaces. Use tabular numerals for live statistics.
 
 ## Layout
 
-Center the workspace at up to 1000px. In shorter desktop windows reduce its cap to 920px or 860px. At 760px and below, use 95% width, stack the stages four across under the heading and move progress to a separate row. Narrow the gaps between keys before reducing their height.
+The tutor fills the window. An amber side panel holds the language switch, the seven stages and the ဟံသာ. Beside it, the practice line has the top and the keyboard sits on a stone tray at the bottom, with a hand on each side. It fits 1280 x 720 without scrolling.
+
+At 760px and below, the side panel becomes a top bar, the stages move into the lesson list, and the hands, Shift letters and Tab, Caps and Return keys go away. Narrow the gaps between keys before reducing their height.
+
+The other pages open on amber. Text pages put section headings on the left and text on the right, and stack them on a phone.
 
 ## Elevation & Depth
 
-Fine borders define the sheet. A subtle shadow distinguishes the selected level. Dialogs use a soft shadow and dim backdrop.
+Surfaces are flat and separated by colour. Only keys have a lower edge, and only the settings panel casts a shadow.
 
 ## Shapes
 
-Rounded controls sit inside larger rounded sheets. On small screens the key corners tighten to 5px. Hand outlines and toolbar icons use rounded strokes.
+Rounded controls sit inside larger rounded sheets. On small screens the key corners tighten to 6px. Hand outlines and toolbar icons use rounded strokes.
 
 ## Components
 
 - **Actions.** Use amber with ink text for advancing, pale stone for retrying and transparent buttons for tools. Keyboard focus uses a dark amber outline with a 3px gap.
-- **Course stages.** Seven stages in learning order. Stack the Mon label below the English name. Set the selected option on white. Selecting the current stage opens its lesson list.
-- **Lesson list.** Number the lessons beside their Mon letter when a stage is arranged by letter, otherwise show titles with line counts. Done lessons use pale amber and a check, started lessons have an amber outline, the current lesson is solid ink.
-- **Reading ahead.** Paragraphs and articles show the next line in muted type below the current one.
+- **Course stages.** Seven stages in learning order, each with its count of finished lessons. The current one is white on the amber panel. Choosing a stage opens its lesson list.
+- **Lesson list.** Number the lessons beside their Mon letter when a stage is arranged by letter, otherwise show titles with line counts. Done lessons use pale amber, started lessons have an amber outline, the current lesson is solid ink.
+- **Reading.** Paragraphs and articles show up to seven lines as a page, with the keyboard hidden until asked for. With the keyboard, show three lines. On touch screens the keyboard starts open, because it is the only way to type.
 - **Text credit.** Name the source under the exercise for proverbs and Mon Wikipedia text.
 - **Line track.** Each segment is a button that opens its line. Finished lines are dark amber, the current one is taller and ink black.
 - **Key sequence.** Show every key of the current syllable in typing order. Highlight the current key and dim the typed ones. Keep the row one fixed height on phones.
-- **Wrong key.** Turn the pressed key red while the right key stays black.
-- **Layout selector.** Keep the current layout visible alongside a centered chevron.
+- **Wrong key.** Turn the pressed key red while the right key stays black. Say what was typed and which key to press.
+- **Layout switch.** Mon Anonta and Mon A1 sit side by side above the keyboard.
 - **Keyboard.** Pair the physical letter with the Mon glyph. The active key moves down slightly. Reduced motion removes transitions.
-- **Results.** Group speed, accuracy, time and errors in a two-column grid.
+- **Results.** Speed is the largest number, then accuracy. Show the lesson text beside them with the missed syllables marked.
+- **History.** Badges, one chart for speed and one for accuracy, then the last 50 results.
 
 ## Do's and Don'ts
 

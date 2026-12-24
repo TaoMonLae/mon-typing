@@ -18,7 +18,7 @@ function lessonRow(id, go) {
 
 const lessonTable = (ids, go) =>
   h("table", { class: "table lessons-table" },
-    h("thead", {}, h("tr", {}, ["lesson", "firstLine", "speed", "accuracy"].map((key) => h("th", { scope: "col" }, t(key))), h("th", { scope: "col" }))),
+    h("thead", {}, h("tr", {}, ["lesson", "firstLine", "speed", "accuracy"].map((key) => h("th", { scope: "col" }, t(key))), h("td"))),
     h("tbody", {}, ids.map((id) => lessonRow(id, go))));
 
 function letterChooser(stage, selected, choose) {

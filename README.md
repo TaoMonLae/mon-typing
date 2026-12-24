@@ -11,7 +11,7 @@ Mon Typing is a typing tutor for the Mon language (ဘာသာမန်). It sh
 
 There are two versions, and both use the same lessons:
 
-- **Web:** opens in a browser, with English and Mon labels side by side.
+- **Web:** opens in a browser, with an English or Mon interface.
 - **Mac:** a desktop app with an English or Mon interface. It is still in development and has no public download yet. Windows is planned next.
 
 ![The first screen of the Mac app, where you choose a keyboard](docs/first-run.webp)
@@ -41,7 +41,11 @@ On both, you type in Unicode order: the consonant first, then ေ. For တၟေ
 
 ## Run the web version
 
-Open `index.html` in a browser. There is nothing to install.
+Open `index.html` in a browser. There is nothing to install. **Start typing** opens `practice.html`, the tutor.
+
+To link to one stage or lesson, add its id: `practice.html#words` or `practice.html#proverbs-3`.
+
+To put it online, upload the `.html`, `.css` and `.js` files in this folder, with `fonts` and `images`. The other folders are not part of the website.
 
 ## Run the Mac app
 
@@ -79,19 +83,26 @@ cd desktop && npm test
 
 ## Help with the Mon wording
 
-The Mon interface of the Mac app is not finished. Labels without Mon wording show in English. To list them:
+The Mon interface is not finished. Labels without Mon wording show in English.
+
+For the website, the labels are in `text.js`: add the missing ones under `mnw`. The landing page, About, Terms and Privacy are in English only.
+
+For the Mac app, list the missing labels with:
 
 ```sh
 cd desktop && npm run untranslated
 ```
 
-The Mon labels are in `desktop/ui/languages/mnw.js`.
+They are in `desktop/ui/languages/mnw.js`.
 
 ## What's in the repository
 
 | Path | What it holds |
 |---|---|
-| `index.html`, `app.js`, `styles.css` | The web version |
+| `index.html`, `about.html`, `terms.html`, `privacy.html` | The website pages, styled by `site.css` |
+| `practice.html`, `practice.css` | The online tutor |
+| `app.js`, `board.js`, `course.js`, `text.js` | The tutor: screens, keyboard, saved progress and labels |
+| `dom.js`, `store.js`, `keyboard.js`, `styles.css` | What the tutor and the other pages share |
 | `desktop` | The Mac app, built with Tauri 2 |
 | `lessons.js`, `keymaps.js` | The lessons and keyboard layouts both versions share |
 | `corpus` | The Mon texts the lessons are built from |

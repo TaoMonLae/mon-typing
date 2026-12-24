@@ -115,35 +115,35 @@ Mon: ဣဏအ်ဂှ် စၟတ်မၞးကိုပ်ကၠာအ်�
 
 26. newBest
 English: New best speed. It was {wpm} WPM.
-Mon: 
+Mon: အသိၚ်တက်လိက်တၟိ။ ကၠာတေံဂှ် {wpm} WPM
 
 27. previousBest
 English: Your best speed here is {wpm} WPM.
-Mon: 
+Mon: အသိၚ်တက်လိက်ပရဟ်ဣဏအ်ဂှ် {wpm} WPM ရ။
 
 28. goalMark
 English: goal {value}
-Mon: 
+Mon: တိုၚ်ပ္ကဴ {value}
 
 29. missedMost
 English: Missed most
-Mon: 
+Mon: ဗၠေတ်ဂၠိုၚ်အိုတ်
 
 30. noMistakes
 English: No mistakes in this lesson.
-Mon: 
+Mon: ပ္ဍဲကဵုခန်လ္ၚတ်ဏအ်မအက္ခရ်ဟွံဗၠေတ်ရ။
 
 31. times
 English: {count} times
-Mon: 
+Mon: {count} လတုန်
 
 32. lineSpeeds
 English: Speed on each line
-Mon: 
+Mon: အသိၚ်လ္တူဇၟာပ်ပၞောန်
 
 33. slowest
 English: slowest
-Mon: 
+Mon: အိၚ်အိုတ်
 
 
 === My keys ===
@@ -158,23 +158,23 @@ Mon: ကောန်ဍေၚ်
 
 36. usuallyTyped
 English: You usually type
-Mon: 
+Mon: မၞးတက်ဒၟံၚ်တွဵု
 
 37. weakKeys
 English: Keys that need practice
-Mon: 
+Mon: ကောန်ဍေၚ်မၞး မဒးပ္ကတ်ပကေၚ်ဂမၠိုၚ်
 
 38. shiftMistakes
 English: Most of your mistakes are missed Shift keys
-Mon: 
+Mon: တက်ဗၠေတ်ဂၠိုၚ်အိုတ်ဂှ် Shift key ရ။
 
 39. strongKeys
 English: No weak keys yet
-Mon: 
+Mon: ကောန်ဍေၚ်ဍိန်လျအိုတ်ဟၟဲဏီ
 
 40. heatNote
 English: Darker keys go wrong more often.
-Mon: 
+Mon: ကောန်ဍေၚ် လမ္စံက်တအ်ဂှ် ဗၠေတ်စဂၠိုၚ်ဒှ်ရ။
 
 41. noKeyData
 English: Finish a lesson and your weak keys will show here.
@@ -244,11 +244,11 @@ Mon:
 
 56. whichKeyboard
 English: Which Mon keyboard do you use?
-Mon: 
+Mon: ကဳဗုက်ဗီုပြၚ်လဵုမၞးသုၚ်စောဲဒၟံၚ်ရော?
 
 57. anontaNote
-English: Type ေ before its consonant
-Mon: 
+English: Type ေ after its consonant
+Mon: ေ ကၠုၚ်လကြဴဗျည်
 
 58. unicodeNote
 English: Same key places, ေ after its consonant
@@ -256,11 +256,11 @@ Mon:
 
 59. a1Note
 English: Letters follow English sounds, က is on K
-Mon: 
+Mon: ကဳဗုက် ဗက်ရမျာၚ် ကဳဗုက် Eng၊ K = က
 
 60. notSure
 English: Not sure? Choose Mon Anonta. You can change it later in Settings.
-Mon: 
+Mon: ဣလဵုဂွံရုဲဟွံချိုတ်ပၠိုတ်ဟာ။ ရုဲ ကဳဗုက်မန်အနန္တညိ။ ကလေၚ်ပြံၚ်သၠာဲကေတ်ပ္ဍဲကဵု တၚ်ချိၚ်မာန်ပၠန်ရ။ 
 
 61. tryKey
 English: Try it: press {key} on your keyboard
@@ -319,15 +319,15 @@ Mon:
 
 74. appearance
 English: Appearance
-Mon: 
+Mon: ဗီုပြၚ်
 
 75. credits
 English: Text and keyboard credits
-Mon: 
+Mon: နိဿဲ တမ်လိက်ကေုာံ ကဳဗုက်ဂမၠိုၚ်
 
 76. creditBook
 English: From the book ဗီုဂလာန်မန်, compiled by ရာမညသဳရိန္ဓရ, collected by Mon Thit Sa
-Mon: 
+Mon: လကိ
 
 77. creditWiki
 English: From Mon Wikipedia, CC BY-SA 4.0, edited for typing

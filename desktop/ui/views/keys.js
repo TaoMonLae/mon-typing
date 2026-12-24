@@ -50,7 +50,7 @@ export function keysView({ go }) {
     node: h("div", { class: "keys-page" },
       h("header", { class: "page-head" },
         h("div", {}, h("h1", {}, heading), h("p", { class: "soft" }, t(known ? "heatNote" : "noKeyData"))),
-        weak.length > 0 && button(t("practiseThese"), () => { if (practiceFromGlyphs(weak.map(({ glyph }) => glyph))) go("practice", { id: PRACTICE }); })),
+        weak.length > 0 && button(t("practiseThese"), () => { practiceFromGlyphs(weak.map(({ glyph }) => glyph)); go("practice", { id: PRACTICE }); })),
       h("div", { class: "heat" },
         drawKeyboard({ layout, paint: paintWith(layout) }),
         h("div", { class: "legend" }, LEVELS.map(([name, label]) => h("span", {}, h("i", { class: `swatch ${name}` }), t(label))))),
@@ -64,7 +64,7 @@ export function keysView({ go }) {
             h("td", {}, typed && typed !== " " ? [mon(typed), " ", h("small", {}, keyLabel(keyFor(layout, typed)))] : typed ? t("space") : ""))))),
         recent.length
           ? h("table", { class: "table" },
-              h("thead", {}, h("tr", {}, h("th", { scope: "col" }, t("recentLessons")), h("th", { scope: "col" }), h("th", { scope: "col" }, "WPM"), h("th", { scope: "col" }, t("accuracy")))),
+              h("thead", {}, h("tr", {}, h("th", { scope: "col" }, t("recentLessons")), h("td"), h("th", { scope: "col" }, "WPM"), h("th", { scope: "col" }, t("accuracy")))),
               h("tbody", {}, recent.map(({ lesson, wpm, accuracy, at }) => h("tr", {},
                 h("th", { scope: "row" }, mon(lessonName(lesson))), h("td", {}, shortDate(at)), h("td", {}, digits(wpm)), h("td", {}, digits(`${accuracy}%`))))))
           : h("p", { class: "soft" }, t("noHistory")))),

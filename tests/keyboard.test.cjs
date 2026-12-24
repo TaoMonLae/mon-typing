@@ -1,10 +1,15 @@
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
-const { readFileSync } = require("node:fs");
+const { existsSync, readdirSync, readFileSync } = require("node:fs");
 const { join } = require("node:path");
 const { runInNewContext } = require("node:vm");
 
-const source = (name) => readFileSync(join(__dirname, "..", name), "utf8");
+const ROOT = join(__dirname, "..");
+const source = (name) => readFileSync(join(ROOT, name), "utf8");
+const filesEnding = (ending) =>
+  readdirSync(ROOT).filter((name) => name.endsWith(ending));
+const PAGES = filesEnding(".html");
+const SCRIPTS = filesEnding(".js");
 const { layouts, lessons, stages, pages, keySteps, clusters, findKey, codes } = runInNewContext(
   [
     source("keymaps.js"),
@@ -13,6 +18,8 @@ const { layouts, lessons, stages, pages, keySteps, clusters, findKey, codes } = 
   ].join("\n"),
   { window: {} },
 );
+
+const MISPLACED_MARK = /[ိ-ူ]်|[ါ-း]္|(?<!ၚ)်္|(?:^|\s)[ါ-ှၞ-ၠ]/u;
 
 for (const [name, map] of Object.entries(layouts)) {
   test(name + " covers every exercise on visible keys", () => {
@@ -64,7 +71,7 @@ test("syllables stay whole, including independent vowels", () => {
 });
 
 test("lessons and interface use Mon ၚ, never Burmese nga", () => {
-  for (const name of ["lessons.js", "index.html", "app.js", "keymaps.js"])
+  for (const name of [...PAGES, ...SCRIPTS])
     assert.ok(!source(name).includes("\u1004"), name);
 });
 
@@ -84,6 +91,7 @@ test("lessons hold clean Mon text", () => {
     for (const line of lesson.lines) {
       assert.ok(line && line === line.trim(), id + " has loose spaces");
       assert.ok(!line.includes("\u1004"), id + " has Burmese nga");
+      assert.ok(!MISPLACED_MARK.test(line), id + " has a mark out of order: " + line);
     }
   }
 });
@@ -95,4 +103,39 @@ test("alphabet lessons cover all 35 letters", () => {
     .join("");
   for (const letter of "ကခဂဃၚစဆဇၛညဋဌဍဎဏတထဒဓနပဖဗဘမယရလဝသဟဠၜအၝ")
     assert.ok(text.includes(letter), letter);
+});
+
+test("every link between pages leads somewhere", () => {
+  const targets = new Set([
+    ...stages.map((stage) => stage.id),
+    ...Object.keys(lessons),
+  ]);
+  for (const page of PAGES) {
+    const links = source(page).matchAll(/(?:href|src)="([^"]+)"/g);
+    for (const [, link] of links) {
+      if (/^(https?|mailto):/.test(link)) continue;
+      const [file = page, id] = link.split("#");
+      const target = file || page;
+      assert.ok(existsSync(join(ROOT, target)), `${page} links to ${link}`);
+      if (!id) continue;
+      const found =
+        target === "practice.html"
+          ? targets.has(id)
+          : source(target).includes(`id="${id}"`);
+      assert.ok(found, `${page} links to ${link}`);
+    }
+  }
+});
+
+test("the landing page counts match the course", () => {
+  const page = source("index.html");
+  for (const stage of stages) {
+    const count = stage.groups.flatMap((group) => group.lessons).length;
+    assert.ok(page.includes(`${count} lessons`), stage.id);
+  }
+});
+
+test("Mon labels only use names that exist in English", () => {
+  const text = runInNewContext(`${source("text.js")}; TEXT`, {});
+  for (const key of Object.keys(text.mnw)) assert.ok(text.en[key], key);
 });

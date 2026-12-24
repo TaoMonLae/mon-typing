@@ -18,6 +18,10 @@ const GOALS = {
 };
 
 export const goalOf = (stageId) => GOALS[stageId];
+export const meetsGoal = (id, { wpm, accuracy }) => {
+  const goal = GOALS[lessons[id].stage];
+  return wpm >= goal.wpm && accuracy >= goal.accuracy;
+};
 export const isContinuous = (id) => CONTINUOUS.has(lessons[id]?.stage);
 export const lessonIds = (stage) => stage.groups.flatMap((group) => group.lessons);
 export const order = stages.flatMap(lessonIds);
@@ -43,13 +47,8 @@ export function practiceFromWords(words) {
 
 export function practiceFromGlyphs(glyphs) {
   const vocabulary = [...new Set(lessonIds(stages.find((stage) => stage.id === "words")).flatMap((id) => lessons[id].lines.join(" ").split(" ")))];
-  const lines = glyphs.map((glyph) =>
-    vocabulary
-      .filter((word) => word.includes(glyph))
-      .sort((a, b) => a.length - b.length)
-      .slice(0, 8)
-      .join(" "),
-  );
-  setPractice(lines.filter(Boolean));
-  return lessons[PRACTICE].lines.length > 0;
+  setPractice(glyphs.map((glyph) => {
+    const words = vocabulary.filter((word) => word.includes(glyph)).sort((a, b) => a.length - b.length).slice(0, 8);
+    return (words.length ? words : Array(5).fill(glyph)).join(" ");
+  }));
 }

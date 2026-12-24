@@ -6,6 +6,11 @@ export async function loadState() {
   return localStorage.getItem(BROWSER_KEY);
 }
 
+export async function setStateAside() {
+  if (bridge) return bridge.core.invoke("set_state_aside");
+  localStorage.setItem(`${BROWSER_KEY}-damaged`, localStorage.getItem(BROWSER_KEY));
+}
+
 export async function saveState(contents) {
   if (bridge) return bridge.core.invoke("save_state", { contents });
   localStorage.setItem(BROWSER_KEY, contents);

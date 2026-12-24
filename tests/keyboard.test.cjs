@@ -116,12 +116,8 @@ test("vowels are practised before the words and texts that use them", () => {
       if (times >= 10) assert.ok(taught[vowel], stage + " uses က" + vowel + " with no vowel lesson");
 });
 
-test("a vowel lesson teaches all twelve independent vowels", () => {
-  const taught = Object.values(lessons).some(
-    ({ stage, lines }) =>
-      stage === "vowels" && lines.includes("အ အာ ဣ ဣဳ ဥ ဥူ ဨ အဲ ဩ အဴ အံ အး"),
-  );
-  assert.ok(taught);
+test("the vowels stage opens with the twelve Mon vowels", () => {
+  assert.equal(lessons["vowels-1"].lines[0], "အ အာ ဣ ဣဳ ဥ ဥူ ဨ အဲ ဩ အဴ အံ အး");
 });
 
 test("alphabet lessons cover all 35 letters", () => {

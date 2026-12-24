@@ -233,25 +233,7 @@ function clusters(text) {
   return text.match(/\P{M}(?:\u1039\P{M}|\p{M})*|\p{M}/gu) || [];
 }
 
-// The keystrokes for a line, in the order the keyboard needs them.
-// Mon Anonta takes ေ before its consonant. Mon A1 takes
-// characters in stored order. `at` is the position of the glyph in the text.
-function keySteps(text, layout) {
-  const steps = [];
-  let at = 0;
-  for (const cluster of clusters(text)) {
-    const part = [...cluster].map((glyph) => ({ glyph, at: at++ }));
-    const e = part.findIndex((step) => step.glyph === "ေ");
-    if (
-      layout === "anonta" &&
-      e > 0 &&
-      /^\P{M}(?:်?\u1039\P{M})*[်-ှၞ-ၠ]*ေ/u.test(cluster)
-    )
-      part.unshift(...part.splice(e, 1));
-    steps.push(...part);
-  }
-  return steps;
-}
+const keySteps = (text) => [...text].map((glyph, at) => ({ glyph, at }));
 
 function findKey(layout, glyph) {
   const map = layouts[layout];

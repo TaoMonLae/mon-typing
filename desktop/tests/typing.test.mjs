@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { lessons, stages } from "../ui/data/lessons.js";
-import { findKey, keySteps, layouts } from "../ui/data/keymaps.js";
+import { findKey, layouts } from "../ui/data/keymaps.js";
 import { Typist } from "../ui/typist.js";
 
 const everyLesson = stages.flatMap((stage) => stage.groups.flatMap((group) => group.lessons));
@@ -22,10 +22,12 @@ for (const layout of Object.keys(layouts))
     }
   });
 
-test("Anonta takes ေ before its consonant, A1 after it", () => {
-  const order = (layout) => keySteps("မေ", layout).map(({ glyph }) => glyph).join("");
-  assert.equal(order("anonta"), "ေမ");
-  assert.equal(order("a1"), "မေ");
+test("ေ is typed after its consonant on both keyboards", () => {
+  for (const layout of Object.keys(layouts)) {
+    const typist = new Typist({ lines: ["တၟေၚ်"], layout });
+    assert.equal(typist.steps.map(({ glyph }) => glyph).join("|"), "တ|ၟ|ေ|ၚ|်");
+    assert.equal(play(typist, "ေ", 0).right, false);
+  }
 });
 
 test("a missed Shift is reported and the letter stays", () => {

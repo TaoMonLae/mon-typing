@@ -185,10 +185,9 @@ function syllable(pos) {
   }
   return { from: 0, to: 0, cluster: "" };
 }
-// Layouts order keys differently inside a syllable, so restart the syllable.
 function loadLine() {
   text = lessons[session.level].lines[session.order[session.index]];
-  steps = keySteps(text, prefs.layout);
+  steps = keySteps(text);
   session.pos = syllable(session.pos).from;
   error = "";
 }

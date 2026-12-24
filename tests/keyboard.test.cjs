@@ -40,57 +40,23 @@ test("Anonta shifted shortcuts", () => {
   }
 });
 
-// The rules of mon_anonta.kmn (Keyman, 1.0.5) that these lessons can reach.
-// It types ေ after a zero-width space, which the next consonant replaces.
-function keyman(glyphs) {
-  const Z = "\u200b";
-  let out = "";
-  const before = (tail, glyph) => {
-    const end = out.match(tail)[0];
-    out = out.slice(0, -end.length) + glyph + end;
-  };
-  for (const g of glyphs) {
-    if (g === "ေ") out += Z + g;
-    else if (/^[က-ဪဿၐၑၚ-ၝ]$/.test(g)) {
-      if (out.endsWith(Z + "ေ")) out = out.slice(0, -2) + g + "ေ";
-      else if (out.endsWith("ေ္")) out = out.slice(0, -2) + "္" + g + "ေ";
-      else out += g;
-    } else if (/[ျ-ှၞ-ၠ်]/.test(g) && out.endsWith("ေ")) before(/ေ$/, g);
-    else if (out.endsWith("ဥ") && "်္ာ".includes(g))
-      out = out.slice(0, -1) + "ဉ" + g;
-    else if (/[ါာုူိီဳဵ]/.test(g) && /[ဲံ]$/.test(out)) before(/[ဲံ]$/, g);
-    else if (/[ိီဳဵ]/.test(g) && /[ုူ]$/.test(out)) before(/[ုူ]$/, g);
-    else if (g === "ဴ" && out.endsWith("း")) before(/း$/, g);
-    else out += g;
-  }
-  return out;
-}
-
 for (const layout of Object.keys(layouts)) {
   test(layout + " keystrokes produce every line exactly", () => {
     for (const line of Object.values(lessons).flatMap((l) => l.lines)) {
-      const typed = keySteps(line, layout).map(({ glyph }) => {
+      const typed = keySteps(line).map(({ glyph }) => {
         const { code, shifted } = findKey(layout, glyph);
         return layouts[layout][code][Number(shifted)];
       });
-      assert.equal(layout === "anonta" ? keyman(typed) : typed.join(""), line);
+      assert.equal(typed.join(""), line);
     }
   });
 }
 
-test("Anonta types ေ first, also before medials and stacks", () => {
-  const order = (text, layout = "anonta") =>
-    keySteps(text, layout)
-      .map((step) => step.glyph)
-      .join("|");
-  assert.equal(order("ကေ"), "ေ|က");
-  assert.equal(order("ကေုာံ"), "ေ|က|ု|ာ|ံ");
-  assert.equal(order("ကြွေ"), "ေ|က|ြ|ွ");
-  assert.equal(order("ဗ္တောန်"), "ေ|ဗ|္|တ|ာ|န|်");
-  assert.equal(order("ရှ်ေ"), "ေ|ရ|ှ|်");
-  assert.equal(order("ၚ်္ကေ"), "ေ|ၚ|်|္|က");
-  assert.equal(keyman(["ေ", "ရ", "ှ", "်"]), "ရှ်ေ");
-  assert.equal(order("ကေ", "a1"), "က|ေ");
+test("ေ is typed in its Unicode place, after the consonant", () => {
+  const order = (text) => keySteps(text).map((step) => step.glyph).join("|");
+  assert.equal(order("တၟေၚ်"), "တ|ၟ|ေ|ၚ|်");
+  assert.equal(order("ကြွေ"), "က|ြ|ွ|ေ");
+  assert.equal(order("ဗ္တောန်"), "ဗ|္|တ|ေ|ာ|န|်");
 });
 
 test("syllables stay whole, including independent vowels", () => {

@@ -15,7 +15,7 @@ export function keyFor(layout, glyph) {
   return { code, shifted, finger: fingers[code], name: keyName(code), glyph };
 }
 
-export const keysFor = (layout, text) => keySteps(text, layout).map(({ glyph }) => keyFor(layout, glyph));
+export const keysFor = (layout, text) => keySteps(text).map(({ glyph }) => keyFor(layout, glyph));
 
 export function wordsPerMinute(keys, milliseconds) {
   return keys ? Math.round((keys * 12000) / Math.max(1000, milliseconds)) : 0;
@@ -44,7 +44,7 @@ export class Typist {
 
   loadLine() {
     this.text = this.lines[this.line];
-    this.steps = keySteps(this.text, this.layout);
+    this.steps = keySteps(this.text);
     this.position = 0;
     this.error = null;
   }

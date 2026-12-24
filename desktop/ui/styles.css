@@ -1,6 +1,5 @@
-@font-face { font-family: MyanSans; src: url(fonts/MyanSans-Regular.woff2) format("woff2"); font-weight: 400; }
-@font-face { font-family: MyanSans; src: url(fonts/MyanSans-Bold.woff2) format("woff2"); font-weight: 700; }
-@font-face { font-family: MonFallback; src: url(fonts/NotoSansMyanmar.woff2) format("woff2"); font-weight: 100 900; }
+@font-face { font-family: MyanSans; src: url(fonts/MyanSans-Regular.woff2) format("woff2"); }
+@font-face { font-family: MonFallback; src: url(fonts/NotoSansMyanmar.woff2) format("woff2"); }
 
 :root {
   color-scheme: light;
@@ -67,13 +66,13 @@
 html, body, #app { height: 100%; }
 body {
   margin: 0; overflow: hidden; background: var(--ground); color: var(--ink);
-  font: 15px/1.5 MyanSans, MonFallback, sans-serif; cursor: default; user-select: none; -webkit-user-select: none;
+  font: 15px/1.5 MyanSans, MonFallback, sans-serif; font-synthesis: none; cursor: default; user-select: none; -webkit-user-select: none;
 }
 :root[lang="mnw"] body { line-height: 1.75; }
 h1, h2, p { margin: 0; }
 h1 { font-size: 28px; line-height: 1.5; }
 h2 { font-size: 20px; line-height: 1.6; }
-b, strong, h1, h2, th { font-weight: 700; }
+b, strong, h1, h2, th { font-weight: 400; }
 small { font-size: 13px; color: var(--soft); }
 .soft { color: var(--soft); }
 .mon { font-family: MyanSans, MonFallback, sans-serif; }
@@ -83,7 +82,7 @@ button:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
 .icon * { pointer-events: none; }
 .scroll { overflow-y: auto; min-height: 0; }
 
-.button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 4px 22px; border-radius: 10px; font-weight: 700; background: var(--amber); color: var(--on-amber); }
+.button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 4px 22px; border-radius: 10px; background: var(--amber); color: var(--on-amber); }
 .button:hover { filter: brightness(0.93); }
 .button:active { transform: translateY(1px); }
 .button.plain { background: var(--tray); color: var(--ink); }
@@ -94,11 +93,11 @@ button:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
 
 .shell { height: 100%; display: flex; }
 .sidebar { width: 236px; flex: none; padding: 64px 14px 16px; display: flex; flex-direction: column; gap: 4px; background: var(--wash); border-right: 1px solid var(--line); }
-.app-name { padding: 0 12px 16px; font-size: 20px; font-weight: 700; }
+.app-name { padding: 0 12px 16px; font-size: 20px; }
 :root[lang="mnw"] .app-name { font-size: 17px; }
 .gap { flex: 1; }
 .logo { display: block; width: 60px; height: 60px; margin-bottom: 10px; border-radius: 14px; pointer-events: none; }
-.nav-item { display: flex; align-items: center; gap: 11px; min-height: 46px; padding: 0 12px; border-radius: 10px; font-weight: 700; }
+.nav-item { display: flex; align-items: center; gap: 11px; min-height: 46px; padding: 0 12px; border-radius: 10px; }
 .nav-item:hover { background: var(--tray); }
 .nav-item[aria-current] { background: var(--tint); color: var(--on-tint); }
 .page { flex: 1; min-width: 0; padding: 32px 40px 0; }
@@ -155,11 +154,11 @@ button:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
 .lessons-table tbody tr:hover { background: var(--wash); }
 .lessons-table .current { background: var(--tint) !important; }
 .lessons-table th, .first-line { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.row-action { min-height: 44px; display: flex; align-items: center; gap: 6px; font-weight: 700; color: var(--link); }
+.row-action { min-height: 44px; display: flex; align-items: center; gap: 6px; color: var(--link); }
 
 .practice, .results { height: 100%; display: flex; flex-direction: column; }
 .bar-top { height: 60px; flex: none; display: flex; align-items: center; gap: 20px; padding: 0 16px 0 88px; border-bottom: 1px solid var(--line); }
-.back { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px 0 6px; border-radius: 10px; font-weight: 700; white-space: nowrap; max-width: 30%; overflow: hidden; }
+.back { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px 0 6px; border-radius: 10px; white-space: nowrap; max-width: 30%; overflow: hidden; }
 .position { flex: 1; display: flex; align-items: center; justify-content: center; gap: 14px; color: var(--soft); white-space: nowrap; }
 .bar.wide { width: min(260px, 20vw); height: 6px; background: var(--track); }
 .track { display: flex; gap: 4px; }
@@ -181,8 +180,8 @@ mark.wrong { background: var(--bad-tint); color: var(--on-bad-tint); box-shadow:
 .guide { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 22px; min-height: 48px; font-size: 17px; }
 .guide p.wrong { color: var(--on-bad-tint); }
 .sequence { display: flex; gap: 6px; }
-kbd { display: inline-flex; align-items: center; gap: 9px; height: 44px; padding: 0 13px; border-radius: 10px; font: 700 15px MyanSans, sans-serif; box-shadow: inset 0 0 0 1px var(--outline); }
-kbd .mon { font-size: 20px; font-weight: 400; line-height: 1; }
+kbd { display: inline-flex; align-items: center; gap: 9px; height: 44px; padding: 0 13px; border-radius: 10px; font: 15px MyanSans, sans-serif; box-shadow: inset 0 0 0 1px var(--outline); }
+kbd .mon { font-size: 20px; line-height: 1; }
 kbd.typed { background: var(--tray); color: var(--soft); box-shadow: none; }
 kbd.now { background: var(--cue); color: var(--on-cue); box-shadow: none; }
 kbd.wrong { background: var(--bad-tint); color: var(--on-bad-tint); box-shadow: inset 0 0 0 1px var(--bad); }
@@ -215,7 +214,7 @@ button.credit:hover { color: var(--link); text-decoration: underline; }
 .finger-RI { --face: var(--ri); --edge: var(--ri-edge); }
 .finger-quiet { --face: var(--quiet); --edge: var(--quiet-edge); }
 .finger-space { --face: var(--blank); --edge: var(--blank-edge); }
-.key-name { position: absolute; left: 13%; top: 4px; font-size: 12px; line-height: 1.4; font-weight: 700; }
+.key-name { position: absolute; left: 13%; top: 4px; font-size: 12px; line-height: 1.4; }
 .key[style*="--units: 1.5"] .key-name, .key[style*="--units: 1.75"] .key-name, .key[style*="--units: 2"] .key-name, .key[style*="--units: 6"] .key-name { left: 9px; }
 .finger-quiet .key-name { color: var(--soft); }
 .key-shift { position: absolute; right: 7px; top: 2px; font-size: clamp(12px, calc(var(--unit) * 0.2), 15px); line-height: 1.6; }
@@ -256,7 +255,6 @@ button.credit:hover { color: var(--link); text-decoration: underline; }
 .missed kbd { height: 34px; padding: 0 9px; font-size: 13px; }
 .missed kbd .mon { font-size: 17px; }
 .missed > small { margin-left: auto; white-space: nowrap; }
-.speeds th { font-weight: 400; }
 .speeds td { width: 42%; }
 .speeds td div { display: flex; align-items: center; gap: 10px; }
 .speeds i { height: 14px; border-radius: 0 4px 4px 0; background: var(--fill); }
@@ -282,7 +280,7 @@ button.credit:hover { color: var(--link); text-decoration: underline; }
 .test .page-head h1 { margin-right: auto; }
 
 .segments { display: inline-flex; gap: 4px; padding: 4px; border-radius: 12px; background: var(--tray); }
-.segments button { min-height: 42px; min-width: 76px; padding: 0 14px; border-radius: 9px; font-weight: 700; text-align: center; white-space: nowrap; }
+.segments button { min-height: 42px; min-width: 76px; padding: 0 14px; border-radius: 9px; text-align: center; white-space: nowrap; }
 .segments button[aria-pressed="true"] { background: var(--raised); color: var(--link); box-shadow: 0 1px 3px rgb(30 26 22 / 0.22); }
 .settings { max-width: 860px; padding-bottom: 40px; }
 .settings h1 { margin-bottom: 12px; }
@@ -298,7 +296,7 @@ button.credit:hover { color: var(--link); text-decoration: underline; }
 
 .welcome { height: 100%; display: flex; }
 .welcome aside { width: 460px; flex: none; display: flex; flex-direction: column; position: relative; padding: 64px 44px 36px; background: #f5a81c; color: #1e1a16; }
-.welcome-name { font-size: 20px; font-weight: 700; }
+.welcome-name { font-size: 20px; }
 .welcome-choice { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 22px; }
 .welcome-choice h1 { font-size: 38px; line-height: 1.3; }
 .welcome aside .segments { background: rgb(30 26 22 / 0.14); }

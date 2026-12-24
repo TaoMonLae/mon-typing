@@ -19,24 +19,23 @@ colors:
   right-index: "#e6e1ff"
 typography:
   display:
-    fontFamily: "Mon"
+    fontFamily: "MyanSans, MonFallback, sans-serif"
     fontSize: "clamp(32px, 3.7vw, 48px)"
-    fontWeight: 500
+    fontWeight: 400
     lineHeight: 2
   headline:
-    fontFamily: "DM, Mon, sans-serif"
+    fontFamily: "MyanSans, MonFallback, sans-serif"
     fontSize: "30px"
-    fontWeight: 700
+    fontWeight: 400
     lineHeight: 1.35
-    letterSpacing: "-1.1px"
   body:
-    fontFamily: "DM, Mon, sans-serif"
+    fontFamily: "MyanSans, MonFallback, sans-serif"
     fontSize: "15px"
     fontWeight: 400
   label:
-    fontFamily: "DM, Mon, sans-serif"
+    fontFamily: "MyanSans, MonFallback, sans-serif"
     fontSize: "13px"
-    fontWeight: 500
+    fontWeight: 400
 rounded:
   control: "9px"
   sheet: "19px"
@@ -103,7 +102,7 @@ Ink carries primary text. Muted brown-gray supports labels. Fine lines separate 
 
 ## Typography
 
-DM Sans handles English controls. Noto Sans Myanmar handles Mon content. The local family names are DM and Mon.
+MyanSans Regular handles all English and Mon text, in one weight. Size and colour show what is important. Bold and Thin are not used, because only Regular has the corrected ၛ. Noto Sans Myanmar fills in letters MyanSans lacks, such as ၑ.
 
 The practice line takes the largest type with double line height. Shorter desktop windows use a smaller prompt (38px or 34px). Longer passages use tighter word spacing. Use tabular numerals for live statistics.
 

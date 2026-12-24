@@ -1,4 +1,4 @@
-MON WORDING FOR MON TYPING: 134 LABELS
+MON WORDING FOR MON TYPING: 142 LABELS
 
 Type the Mon after "Mon:" and save this file.
 Keep the words in { } as they are. The app puts a number or name there.
@@ -178,66 +178,66 @@ Mon: ကောန်ဍေၚ် လမ္စံက်တအ်ဂှ် ဗၠ�
 
 41. noKeyData
 English: Finish a lesson and your weak keys will show here.
-Mon: 
+Mon: ခန်လ္ၚတ်တုဲအာမွဲမ္ဂး မအက္ခရ်ဍိုန်လျမံၚ်တအ်ဂှ် မံက်ကဵုဒၞါဲဏအ်ရ။
 
 42. practiseThese
 English: Practise these keys
-Mon: 
+Mon: ပကတ်ပကေၚ် မအက္ခရ်တအ်ဏအ်ညိ
 
 43. heatNone
 English: Not typed yet
-Mon: 
+Mon: ဟွံဂွံတက်ဏီ
 
 44. heatLow
 English: Under 2% wrong
-Mon: 
+Mon: ဗၠေတ်သၟဝ် ၂ % 
 
 45. heatSome
 English: 2 to 4%
-Mon: 
+Mon: အကြာ ၂ ကဵု ၄ %
 
 46. heatMore
 English: 5 to 9%
-Mon: 
+Mon: အကြာ ၅ ကဵု ၉ %
 
 47. heatMost
 English: 10% or more
-Mon: 
+Mon: ၁၀% လ္ပါ်လ္တူ
 
 
 === Timed test ===
 
 48. minutes
 English: {count} min
-Mon: 
+Mon: {count} မိနေတ်
 
 49. clockStarts
 English: The clock starts on your first key. Press Esc to stop.
-Mon: 
+Mon: မၞးစတက်မအက္ခရ်မွဲမမ္ဂး အခိၚ်ဂှ်စရိုဟ်စရ။ မိက်ဂွံဒေါံမ္ဂး ဍဵု Esc ညိ။ 
 
 50. clockRuns
 English: Press Esc to stop.
-Mon: 
+Mon: မိက်ဂွံဒေါံမ္ဂး ဍဵု Esc ညိ။ 
 
 51. yourBest
 English: Your best
-Mon: 
+Mon: ခိုဟ်အိုတ်
 
 52. notTaken
 English: not taken yet
-Mon: 
+Mon: ဟွံဂွံစၟတ်လဝ်ဏီ
 
 53. testResult
 English: {wpm} WPM, {accuracy}% right
-Mon: 
+Mon: {wpm} WPM, ဒး {accuracy}% 
 
 54. testTooShort
 English: Type a little more to get a result.
-Mon: 
+Mon: သ္ဂောံဂွံ စၟတ်ဂှ် တက်ညိပၠန်။
 
 55. newTest
 English: New test
-Mon: 
+Mon: စမ်ၜတ်တၟိ
 
 
 === First run ===
@@ -264,58 +264,58 @@ Mon: ဣလဵုဂွံရုဲဟွံချိုတ်ပၠိုတ်
 
 61. tryKey
 English: Try it: press {key} on your keyboard
-Mon: 
+Mon: စမ်ရံၚ်: ဍဵု {key} လ္တူကဳဗုက်မၞးညိ
 
 62. tryKeyNote
 English: You should see က. You don't need to install a Mon keyboard to use this app.
-Mon: 
+Mon: ဒးဆဵု အက္ခရ် က ရောၚ်။ သ္ဂောံသုၚ်စောဲအေပ်ဏအ်ဂှ် မၞးဟွံဒးစုတ်လဝ် (ဝါ) ဟွံဒးဂြဲဖျေံလဝ် ကဳဗုက်ရ။ 
 
 63. tryKeyRight
 English: That works. Your keyboard is ready.
-Mon: 
+Mon: ဒးရ။ ကဳဗုက်မၞးပြေပြံၚ်ယျ
 
 64. useKeyboard
 English: Use {name}
-Mon: 
+Mon: သုၚ်စောဲ {name}
 
 
 === Settings ===
 
 65. wrongKeyRule
 English: When a key is wrong
-Mon: 
+Mon: ကာလ ကဳ ဗၠေတ်မ္ဂး
 
 66. wrongKeyNote
 English: Wait keeps you on the letter. Backspace makes you delete the mistake.
-Mon: 
+Mon: မၞးညိၚ်မံၚ်မ္ဂးနွံမံၚ်လ္တူ မအက္ခရ်ဂှ်ရ။ ဍဵု Backspace မ္ဂးဍေံပလီုကဵု မလိက်ဗၠေတ်တအ်ရ။
 
 67. wait
 English: Wait
-Mon: 
+Mon: မၚ်
 
 68. backspace
 English: Backspace
-Mon: 
+Mon: Backspace
 
 69. shuffleNote
 English: Starts with your next lesson. Paragraphs and articles stay in order.
-Mon: 
+Mon: စခန်လ္ၚတ်တၞဟ်။ ပိုဒ်လိက် ကေုာံ လိက်ပရေၚ် နွံအတိုၚ်လၟေၚ်ရောၚ်။
 
 70. textSize
 English: Text size
-Mon: 
+Mon: အဝဲမလိက်
 
 71. small
 English: Small
-Mon: 
+Mon: ဍောတ်
 
 72. medium
 English: Medium
-Mon: 
+Mon: လ္ဒေါဝ်
 
 73. large
 English: Large
-Mon: 
+Mon: ဇၞော်
 
 74. appearance
 English: Appearance
@@ -323,249 +323,284 @@ Mon: ဗီုပြၚ်
 
 75. credits
 English: Text and keyboard credits
-Mon: နိဿဲ တမ်လိက်ကေုာံ ကဳဗုက်ဂမၠိုၚ်
+Mon: တမ်လိက် ကေုာံ ကဳဗုက် နိဿဲလဝ်ဂမၠိုၚ်
 
 76. creditBook
 English: From the book ဗီုဂလာန်မန်, compiled by ရာမညသဳရိန္ဓရ, collected by Mon Thit Sa
-Mon: 
+Mon: နူကဵုလိက် ဗီုဂလာန်မန် ရာမညသဳရိန္ဓရ။ ညးပကောံပကေဝ် Mon Thit Sa
 
 77. creditWiki
 English: From Mon Wikipedia, CC BY-SA 4.0, edited for typing
-Mon: 
+Mon: နူကဵုဝဳကဳပဳဒဳယျာမန် CC BY-SA 4.0
 
 78. creditDictionary
 English: From Mon Wiktionary, CC BY-SA 4.0, edited for typing
-Mon: 
+Mon: နူကဵုဝဳကဳပဳဒဳယျာမန် CC BY-SA 4.0
 
 79. creditKeyboard
 English: Mon Anonta keyboard © Anonta Mon
-Mon: 
+Mon: ကဳဗုက် ဂုဏ်အနန္တ 
 
 80. saveFailed
 English: Your progress could not be saved. Check that the disk is not full.
-Mon: 
+Mon: စၟတ်မၞးဂှ်ဂိုၚ်စွံလဝ်ဟွံဂွံရ။ ကလေၚ်စၟဳစၟတ်က္ဍဟ် ကောန်ပျူတာညိ။
 
 
 === Added later: progress file, working offline and credits ===
 
 81. progressFile
 English: Progress file
-Mon: 
+Mon: ဝှါၚ်စၟတ်တက်လိက်
 
 82. progressFileNote
 English: Keeps your progress safe, and moves it to another computer or to the website.
-Mon: 
+Mon: ဂိုၚ်စွံလဝ်စၟတ်မၞးခိုၚ်ၚ်ကၠိုက်က်တုဲ ဆုဲပြံၚ်စွံပ္ဍဲစက်ကောန်ပျူတာတၞဟ်ဟ်ဟွံသေၚ်မ္ဂး လ္တူဝေက်သိုက်ညိ။
 
 83. saveToFile
 English: Save to a file
-Mon: 
+Mon: ဂိုၚ်စွံဝှါၚ်
 
 84. openFile
 English: Open a file
-Mon: 
+Mon: ပံက်ဝှါၚ်မွဲမွဲ
 
 85. fileSaved
 English: Saved. Keep the file where you can find it again.
-Mon: 
+Mon: ဂိုၚ်စွံတုဲ။ ဂိုၚ်စွံဝှါၚ်ဒၞါဲမၞးဂၠါဲလောဲဂှ်ညိ။
 
 86. fileNothingNew
 English: Everything in this file was already here.
-Mon: 
+Mon: တၚ်နၚ်ပ္ဍဲဝှါၚ်ဏအ်ဂှ် နွံမံၚ်တုဲတုဲရ။
 
 87. fileWrong
 English: This is not a Mon Typing progress file, so nothing changed.
-Mon: 
+Mon: ဣဏအ်ဂှ် ဝှါၚ် စၟတ်မတက်လဝ် လိက်မန်ဟွံသေၚ်တုဲ မုပရေၚ်ပြံၚ်သၠာဲဟွံသ္ပလဝ်ရ။
 
 88. fileNotSaved
 English: The file could not be saved. Try another folder.
-Mon: 
+Mon: ဝှါၚ်ဂှ် ဂိုၚ်စွံဟွံဂွံရ။ သုၚ်စောဲ ကဠာ တၞဟ်ဟ်ညိ။
 
 89. fileAdded
 English: Added {lessons} finished lessons and {results} results.
-Mon: 
+Mon: ခန်လ္ၚတ် မစုတ်လဝ် {lessons} တုဲဒှ် တုဲ စၟတ် {results} မဒှ်ရ။
 
 90. keepProgress
 English: Keep your progress
-Mon: 
+Mon: ဂိုၚ်စွံလဝ်ပရေၚ်မချဳဒရာၚ်မၞးညိ
 
 91. keepProgressNote
 English: Your progress is only in this browser. A file keeps it safe and lets you move it to another device.
-Mon: 
+Mon: စၟတ်မၞးဂှ် နွံမံၚ်လ္တူ Browser ဏအ်ဟေၚ်။ ဝှါၚ်တအ်ဂှ်ဒှ် အထံက်အရီု ပွမဆုဲပြံၚ်စုတ်ပ္ဍဲ ကောန်ပျူတာတၞဟ်ဟ်ရ။
 
 92. unsavedResults
 English: {count} results are not in a file yet.
-Mon: 
+Mon: စၟတ် {count} ဂှ် ဟွံမွဲပ္ဍဲဝှါၚ်ဏီရ။
 
 93. offlineReady
 English: Saved on this device. It works without internet.
-Mon: 
+Mon: ဂိုၚ်စွံပ္ဍဲစက်ဏအ်။ အေန်တာနိတ်ဟွံမွဲလေဝ် ဍေံကၠောန်မံၚ်ကမၠောန်ရ။
 
 94. started
 English: Started
-Mon: 
+Mon: စလဝ်တုဲ
 
 95. creditFont
 English: MyanSans typeface by ZinBo, used with permission
-Mon: 
+Mon: မအက္ခရ် ဗီုပြၚ်သုၚ်စောဲလဝ် MyanSans typeface ဂှ် အာတ်ဂွံလဝ်အခေါၚ်နူကဵု ZinBo တုဲသုၚ်စောဲလဝ်လ္တူဏအ်ရ။
 
 96. creditMaker
 English: Made by Tao Mon Lae
-Mon: 
+Mon: တုမန်လဴ ကၠောန်ဗဒှ်လဝ်ရောၚ်။
 
 97. restoreFailed
 English: Your saved progress could not be read, so the app started fresh. The old file was kept.
-Mon: 
+Mon: စၟတ်မၞးမဂိုၚ်စွံလဝ်ဂှ် ဗှ်ဟွံဂွံရ။ ဟိုတ်ဂှ်ရ အေပ်ကလေၚ်စလဝ် တၟိရ။ ဝှါၚ်တြေံတအ်ဂှ် ဂိုၚ်စွံလဝ်ကဵုရ။
 
 
 === Added later: goals, weak keys and timed test on the website ===
 
 98. fileScores
 English: Added your key and test scores.
-Mon: 
+Mon: စုတ်လဝ် မအက္ခရ်မၞး ကေုာံ စၟတ်စမ်ၜတ်ရ။
 
 99. morePractice
 English: More practice
-Mon: 
+Mon: ပရေၚ်ပကတ်ပကေၚ်တၞဟ်နူဏအ်
 
 100. goalReached
 English: Goal met
-Mon: 
+Mon: စိုပ်တိုၚ်ပ္ကဴ
 
 101. textFrom
 English: Text from
-Mon: 
+Mon: တမ်လိက်နူ
 
 102. clockStarts (website)
 English: The clock starts on your first key.
-Mon: 
+Mon: ကာလမၞးစတက်အက္ခရ်မွဲမ မ္ဂး စရိုဟ်အခိၚ်ရ။
 
 103. stopTest
 English: Stop the test
-Mon: 
+Mon: ပဒေါံတၚ်စမ်ၜတ်
 
 104. testBest
 English: Your best: {wpm} WPM
-Mon: 
+Mon: ခိုဟ်အိုတ်: {wpm} WPM
 
 105. testStopped
 English: You stopped early, so this is not saved as a best.
-Mon: 
+Mon: မၞးဒေါံလဝ်ပြဟ်အာ။ ဟိုတ်ဂှ်ရဣဏအ်ဂှ် ဟွံရိုဟ်စရ။
 
 
 === Added later: My lessons on the website ===
 
 106. myLessons
 English: My lessons
-Mon: 
+Mon: ခန်လ္ၚတ်အဲဂမၠိုၚ်
 
 107. myLessonsNote
 English: Paste Mon text and type it as a lesson. Lessons stay in this browser. To give one to someone else, copy its link.
-Mon: 
+Mon: ကူဆာဲစုတ် လိက်မန်တုဲ တက်နကဵု ခန်လ္ၚတ်တက်လိက်မာန်ရ။ ခန်လ္ၚတ်တအ်ဂှ် နွံလ္တူ browser ဏအ်ဟေၚ်။ မိက်ဂွံပါ်ပရအ်ကဵု ညးတၞဟ်မွဲမ္ဂး ကူစၠောံဏာ link ညိ။
 
 108. newLesson
 English: New lesson
-Mon: 
+Mon: ခန်လ္ၚတ်တၟိ
 
 109. editLesson
 English: Change this lesson
-Mon: 
+Mon: ပြံၚ်ခန်လ္ၚတ်
 
 110. ownTitle
 English: Title
-Mon: 
+Mon: က္ဍိုပ်လိက်
 
 111. ownTitleNote
 English: You can leave this empty.
-Mon: 
+Mon: ဟွံစုတ်လေဝ်ဂွံ
 
 112. ownText
 English: Mon text, in Unicode
-Mon: 
+Mon: လိက်မန် နကဵု ယူနဳကုက်
 
 113. ownPreview
 English: What learners will type
-Mon: 
+Mon: မုညးလ္ၚတ်တအ်တက်
 
 114. ownNoMon
 English: There is no Mon text here that the keyboards can type.
-Mon: 
+Mon: ကဳဗုက်ဂွံတက်ဂှ် လိက်မန်မွဲမရောဟွံမွဲရ။
 
 115. ownTooLong
 English: This text is too long: {size} characters. Keep it under {most}, or make two lessons.
-Mon: 
+Mon: လိက်တအ်ဂှ် ဂၠိၚ်လောန်ရ : {size} မ။ ဂိုၚ်စွံသၟဝ် {most} မ ညိ။ ဟွံသေၚ်မ္ဂး ပါ်ထောံၜါ ခန်လ္ၚတ်ညိ။
 
 116. ownLeftOut
 English: Left out, because a Mon keyboard can’t type them: {letters}
-Mon: 
+Mon: သှ်ေၜက်လဝ် ဟိုတ်နူကဵု ကဳဗုက်မန်တက်ဟွံဂွံ: {letters}
 
 117. ownDoubtful
 English: {count} lines may have letters in the wrong order. They are marked.
-Mon: 
+Mon: ပၞောန် {count} ဂှ် မလိက် အက္ခရ်ဗၠေတ်မံၚ်ဒှ်မာန်ရ။ စၟတ်လဝ်ဍေံတအ်ရ။ 
 
 118. saveAndStart
 English: Save and start
-Mon: 
+Mon: ဂိုၚ်စွံတုဲ စ
 
 119. save
 English: Save
-Mon: 
+Mon: ဂိုၚ်
 
 120. cancel
 English: Cancel
-Mon: 
+Mon: တးပါဲ
 
 121. ownSaved
 English: Saved.
-Mon: 
+Mon: ဂိုၚ်တုဲ
 
 122. ownDeleted
 English: Deleted.
-Mon: 
+Mon: ပလီုတုဲ
 
 123. ownFull
 English: There is no room for more lessons. Delete one first.
-Mon: 
+Mon: သွက်ခန်လ္ၚတ်တၞဟ်ပၠန်ဂှ် အခန်ဟွံမွဲရ။ ပလီုထောံမွဲကၠာ။
 
 124. copyLink
 English: Copy link
-Mon: 
+Mon: ကူဆာဲ Link
 
 125. linkCopied
 English: Link copied. Anyone who has it can read and type this lesson.
-Mon: 
+Mon: ကူဆာဲ Link တုဲ။ ညးဂွံလဝ် link ဏအ်သီုဖအိုတ်ဗှ် ကေုာံ တက်ဗက် ခန်လ္ၚတ်တအ်မာန်ရ။
 
 126. linkReady
 English: Copy this link. Anyone who has it can read and type this lesson.
-Mon: 
+Mon: ကူဆာဲ link ဏအ်ညိ။ ညးဂွံလဝ် link ဏအ်သီုဖအိုတ်ဗှ် ကေုာံ တက်ဗက် ခန်လ္ၚတ်တအ်မာန်ရ။
 
 127. linkBroken
 English: This lesson link is damaged. Ask for it again.
-Mon: 
+Mon: Link သွက်ခန်လ္ၚတ်ဏအ်ဂှ်လီုအာယျ။ ကလေၚ်သၟာန် ကလေၚ်အာတ်မွဲဝါပၠန်ညိ။
 
 128. edit
 English: Change
-Mon: 
+Mon: ပြံၚ်
 
 129. delete
 English: Delete
-Mon: 
+Mon: ပလီု
 
 130. deleteForGood
 English: Delete lesson
-Mon: 
+Mon: ပလီုခန်လ္ၚတ်
 
 131. keepIt
 English: Keep it
-Mon: 
+Mon: ဂိုၚ်လဝ်
 
 132. offerNote
 English: Someone shared this lesson with you
-Mon: 
+Mon: ညးမွဲမွဲဂှ် ပါ်ပရအ်နၚ်လဝ် ခန်လ္ၚတ်ဏအ်ကဵုမၞးရ။
 
 133. offerDecline
 English: Not now
-Mon: 
+Mon: ဟွံတက်ဏီပုဟ်
 
 134. fileOwn
 English: Added {own} lessons to My lessons, {lessons} finished lessons and {results} results.
+Mon: စုတ်လဝ် ခန်လ္ၚတ် {own} ပ္ဍဲကဵု ခန်လ္ၚတ်အဲဂမၠိုၚ်ရ။ ခန်လ္ၚတ် {lessons} တအ်တုဲအာတုဲ စၟတ်တအ်ဂှ် {results} မဒှ်ရ။
+
+
+=== The last ones on the website ===
+
+135. byOrder
+English: Work through them in order, or open any one.
+Mon: 
+
+136. badges
+English: Badges
+Mon: 
+
+137. date
+English: Date
+Mon: 
+
+138. firstLesson
+English: First lesson
+Mon: 
+
+139. perfect
+English: Perfect accuracy
+Mon: 
+
+140. fiveSessions
+English: 5 sessions
+Mon: 
+
+141. chooseLesson
+English: Choose a lesson. Now: {name}
+Mon: 
+
+142. lineLabel
+English: Line {line}, done
 Mon: 

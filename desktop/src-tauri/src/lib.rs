@@ -8,6 +8,7 @@ pub fn run() {
         .invoke_handler(tauri::generate_handler![
             storage::load_state,
             storage::save_state,
+            storage::set_state_aside,
             menu::set_menu
         ])
         .on_menu_event(menu::forward)

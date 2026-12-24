@@ -1,22 +1,14 @@
-import { currentLesson, isContinuous, lessons, lessonTitle, PRACTICE, pages, stageOf } from "../course.js";
+import { currentLesson, isContinuous, lessonName, lessons, lessonTitle, meetsGoal, nextLesson, PRACTICE, pages, stageOf } from "../course.js";
 import { duration, h, icon, mon } from "../dom.js";
 import { digits, stageName, t } from "../i18n.js";
 import { activeFingers, activeKeys, drawHand, drawKeyboard } from "../keyboard.js";
 import { openLink } from "../native.js";
+import { shuffled } from "../shuffle.js";
 import { tick } from "../sound.js";
 import { recordKey, recordResult, save, saveNow, state } from "../store.js";
 import { IDLE, keyFor, layouts, physicalCode, Typist } from "../typist.js";
 
 const CREDITS = { book: "creditBook", wiki: "creditWiki", dictionary: "creditDictionary" };
-
-function shuffled(items) {
-  const copy = [...items];
-  for (let i = copy.length - 1; i > 0; i -= 1) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [copy[i], copy[j]] = [copy[j], copy[i]];
-  }
-  return copy;
-}
 
 function openSession(id) {
   const { lines } = lessons[id];
@@ -78,7 +70,7 @@ export function board(typist, { shift, press }) {
   const { wanted, error } = typist;
   const deleting = error && typist.wrongKey === "backspace";
   const lit = deleting ? [] : activeFingers(wanted);
-  return h("section", { class: `tray${settings.hands ? "" : " no-hands"}` },
+  return h("section", { class: `tray${settings.hands ? "" : " no-hands"}`, "aria-label": t("hands") },
     settings.hands && drawHand("L", lit),
     drawKeyboard({
       layout: typist.layout,
@@ -114,6 +106,7 @@ export function practiceView({ go, params, redraw }) {
     if (id !== PRACTICE) {
       delete state.sessions[id];
       recordResult({ lesson: id, wpm, accuracy });
+      if (meetsGoal(id, { wpm, accuracy })) state.lastLesson = nextLesson(id);
     }
     saveNow();
     go("results", { id, wpm, accuracy, previous, time: typist.time, missed: typist.missed, lines: typist.lines, lineStats: typist.lineStats });
@@ -195,7 +188,7 @@ export function practiceView({ go, params, redraw }) {
           h("button", { class: "round", "aria-label": t("toggleHands"), title: t("toggleHands"), "aria-pressed": String(state.settings.hands), onclick: () => { state.settings.hands = !state.settings.hands; save(); redraw(); } }, icon("hand")),
           h("button", { class: "round", "aria-label": t("pause"), title: t("pause"), onclick: pause }, icon("pause")),
           h("button", { class: "round", "aria-label": t("restartLine"), title: t("restartLine"), onclick: () => { typist.restartLine(performance.now()); redraw(); } }, icon("restart")))),
-      h("main", { class: `exercise${reading ? " reading" : ""}${paused ? " paused" : ""}` }, text(), guide(typist, paused), credit(),
+      h("main", { class: `exercise${reading ? " reading" : ""}${paused ? " paused" : ""}` }, h("h1", { class: "unseen" }, lessonName(id)), text(), guide(typist, paused), credit(),
         reading && h("button", { class: "button plain keyboard-toggle", onclick: () => { keyboardShown = !keyboardShown; redraw(); } }, icon("keyboard"), t(keyboardShown ? "hideKeyboard" : "showKeyboard"))),
       keyboardShown && board(typist, { shift: shift || latched, press }));
   };

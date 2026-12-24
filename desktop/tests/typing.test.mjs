@@ -52,7 +52,16 @@ test("a break longer than ten seconds does not lower the speed", () => {
   const typist = new Typist({ lines: ["ကခဂ ကခဂ"], layout: "anonta" });
   play(typist, "က", 0);
   play(typist, "ခ", 600000);
-  assert.equal(typist.time, 10000);
+  play(typist, "ဂ", 600200);
+  assert.equal(typist.time, 200);
+});
+
+test("a letter that is deleted and typed again counts once", () => {
+  const typist = new Typist({ lines: ["ကခ"], layout: "anonta" });
+  play(typist, "က", 0);
+  typist.erase();
+  play(typist, "က", 200);
+  assert.deepEqual([typist.keys, typist.stats().keys], [1, 1]);
 });
 
 test("a saved lesson carries on at the same line", () => {

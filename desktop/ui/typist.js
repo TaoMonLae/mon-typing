@@ -83,7 +83,8 @@ export class Typist {
   }
 
   elapsed(now) {
-    return this.lastKey === null ? this.time : this.time + Math.min(now - this.lastKey, IDLE);
+    const gap = this.lastKey === null ? 0 : now - this.lastKey;
+    return gap < IDLE ? this.time + gap : this.time;
   }
 
   pause(now) {
@@ -115,8 +116,14 @@ export class Typist {
   }
 
   erase() {
-    if (this.error) this.error = null;
-    else if (this.position) this.position -= 1;
+    if (this.error) {
+      this.error = null;
+      return;
+    }
+    if (!this.position) return;
+    this.position -= 1;
+    this.keys -= 1;
+    this.stats().keys -= 1;
   }
 
   press(code, shifted, now) {

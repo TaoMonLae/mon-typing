@@ -126,6 +126,7 @@ export default {
   creditWiki: "From Mon Wikipedia, CC BY-SA 4.0, edited for typing",
   creditDictionary: "From Mon Wiktionary, CC BY-SA 4.0, edited for typing",
   creditKeyboard: "Mon Anonta keyboard © Anonta Mon",
+  restoreFailed: "Your saved progress could not be read, so the app started fresh. The old file was kept.",
   saveFailed: "Your progress could not be saved. Check that the disk is not full.",
   fingerHint: ({ finger, key, shifted }) => {
     if (finger === "TH") return ["Either thumb", "on Space"];

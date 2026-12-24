@@ -1,6 +1,6 @@
 import { CONSONANTS, currentLesson, doneCount, lessonIds, lessons, lessonName, stages } from "../course.js";
 import { h, icon, mon } from "../dom.js";
-import { digits, stageName, t } from "../i18n.js";
+import { stageName, t } from "../i18n.js";
 import { fingerClass, fingerLegend } from "../keyboard.js";
 import { isKnown, state } from "../store.js";
 import { accuracyOf, keyFor, wordsPerMinute } from "../typist.js";
@@ -50,6 +50,5 @@ export function homeView({ go }) {
         h("p", { class: "soft" }, t("knownRule")),
         h("div", { class: "letters" }, CONSONANTS.map(letterTile)),
         fingerLegend())),
-    title: digits(t("course")),
   };
 }

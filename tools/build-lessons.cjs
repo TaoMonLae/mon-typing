@@ -18,7 +18,7 @@ const canType = (text) => [...text].every((glyph) => typable.has(glyph));
 const LETTERS = [..."ကခဂဃၚစဆဇၛညဋဌဍဎဏတထဒဓနပဖဗဘမယရလဝသဟဠၜအၝ"];
 const CLUSTER = /[က-ဪဿၐ-ၝ](?:္[က-အၐ-ၝ])*[ါ-း်-ှၞ-ၠ]*/gu;
 const MEDIALS = "ျ-ှၞ-ၠ";
-const BROKEN = /([ါ-း်-ှၞ-ၠ])\1|[ုူ][ိီ]|[ေဲးံ][ိီုူ]|[ါာ][ေိီုူ]/u;
+const BROKEN = /([ါ-း်-ှၞ-ၠ])\1|[ုူ][ိီ]|[ေဲးံ][ိီုူ]|[ါာ][ေိီုူ]|[ိ-ူ]်|(?<!ၚ)[ါ-း်-ှၞ-ၠ]္|(?<!ၚ)်္|(?:^|\s)[ါ-ှၞ-ၠ]/u;
 const CRUDE = /(?<![က-အၐ-ၝ])လိၚ်|ပထောၚ်သအိက်|မေထုန်/u;
 
 const tidy = (text) =>
@@ -32,6 +32,8 @@ const tidy = (text) =>
       "$1ေ",
     )
     .replace(/([ဲံ])([ါာုူိီဳဵ])/gu, "$2$1")
+    .replace(/ံ(္[က-အၐ-ၝ])/gu, "$1ံ")
+    .replace(/([ိ-ူ])်(?=[က-အၐ-ၝ]်)/gu, "$1")
     .replace(/\s+/g, " ")
     .trim();
 const usable = (text) =>

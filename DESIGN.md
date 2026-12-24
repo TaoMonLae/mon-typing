@@ -145,6 +145,7 @@ Rounded controls sit inside larger rounded sheets. On small screens the key corn
 - **Keyboard.** Pair the physical letter with the Mon glyph. The active key moves down slightly. Reduced motion removes transitions.
 - **Results.** Speed is the largest number, then accuracy. Show the lesson text beside them with the missed syllables marked.
 - **History.** Badges, one chart for speed and one for accuracy, then the last 50 results.
+- **Download count.** Show the total as keys, one for each digit, in the colour of the finger that types it and with the Mon digit in the corner. The keys go down one by one when they come into view, and the last one goes down again after a download. Never show a made-up number.
 
 ## Do's and Don'ts
 

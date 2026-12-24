@@ -1,7 +1,15 @@
 const IDLE = 10000;
 const TRACK_LIMIT = 16;
+const PROMPT_SIZES = [
+  { name: "roomy", length: 40 },
+  { name: "long", length: 64 },
+  { name: "dense", length: Infinity },
+];
 const PASSAGE_LINES = 7;
 const PASSAGE_LINES_WITH_KEYBOARD = 3;
+const PASSAGE_LINES_ON_SMALL_PHONE = 2;
+const phone = window.matchMedia("(max-width: 760px)");
+const shortWindow = window.matchMedia("(max-height: 700px)");
 const DRILL_WORDS = 8;
 const DRILL_REPEATS = 5;
 const HISTORY_ROWS = 50;
@@ -91,7 +99,8 @@ function saveSettings() {
 }
 
 function saveSession() {
-  if (session.level === PRACTICE) return;
+  const untouched = !session.attempts && !session.index;
+  if (session.level === PRACTICE || untouched) return;
   if (session.finished.length === session.order.length)
     delete saves[session.level];
   else saves[session.level] = { ...session, ms: elapsed() };
@@ -121,9 +130,11 @@ function openLesson(id, fresh = false) {
   if (fresh) delete saves[id];
   session = saves[id] || newSession(id, prefs.shuffle);
   if (id !== PRACTICE) {
-    prefs.lesson = id;
     shelfId = lessons[id].stage;
-    saveSettings();
+    if (prefs.lesson !== id) {
+      prefs.lesson = id;
+      saveSettings();
+    }
   }
   paused = false;
   loadLine();
@@ -162,9 +173,7 @@ function openShelf(id) {
 }
 
 function backToLesson() {
-  if (session.finished.length === session.order.length)
-    openLesson(session.level, true);
-  else show("practice");
+  show(session.result ? "results" : "practice");
 }
 
 function countDone(stage) {
@@ -281,11 +290,16 @@ function currentLine() {
   });
 }
 
+function passageSize() {
+  if (!prefs.passageKeyboard) return PASSAGE_LINES;
+  return phone.matches && shortWindow.matches
+    ? PASSAGE_LINES_ON_SMALL_PHONE
+    : PASSAGE_LINES_WITH_KEYBOARD;
+}
+
 function drawPassage() {
   const { index, order, finished } = session;
-  const size = prefs.passageKeyboard
-    ? PASSAGE_LINES_WITH_KEYBOARD
-    : PASSAGE_LINES;
+  const size = passageSize();
   const above = Math.floor((size - 1) / 3);
   const last = Math.max(0, order.length - size);
   const first = Math.min(Math.max(0, index - above), last);
@@ -304,8 +318,6 @@ function drawPrompt() {
   const passage = isContinuous(session.level);
   const prompt = $("prompt");
   prompt.classList.toggle("passage", passage);
-  prompt.classList.toggle("long", text.length > 40 && text.length <= 64);
-  prompt.classList.toggle("dense", text.length > 64);
   prompt.classList.toggle("wrong", !!wrong);
   if (passage) drawPassage();
   else prompt.replaceChildren(...currentLine());
@@ -377,6 +389,7 @@ function drawTray() {
   $("board").hidden = !shown;
   $("leftHand").hidden = $("rightHand").hidden = !prefs.guide;
   say($("toggleKeyboard"), shown ? "hideKeyboard" : "showKeyboard");
+  $("toggleKeyboard").setAttribute("aria-expanded", shown);
   say($("pause"), paused ? "resume" : "pause");
   drawBoard({
     layout: prefs.layout,
@@ -389,6 +402,20 @@ function drawTray() {
   });
 }
 
+function fitPrompt() {
+  const { classList } = $("prompt");
+  let size = PROMPT_SIZES.findIndex(({ length }) => text.length <= length);
+  const apply = () =>
+    PROMPT_SIZES.forEach(({ name }, i) => classList.toggle(name, i === size));
+  apply();
+  if (phone.matches) return;
+  const tooTall = () => page.scrollHeight > window.innerHeight;
+  while (size < PROMPT_SIZES.length - 1 && tooTall()) {
+    size++;
+    apply();
+  }
+}
+
 function drawPractice() {
   $("practiceTitle").textContent = lessonName(session.level);
   drawStrip();
@@ -398,6 +425,7 @@ function drawPractice() {
   drawCredit();
   drawTray();
   drawStats();
+  if (view === "practice") fitPrompt();
 }
 
 function lessonButton(id, label, detail) {
@@ -409,7 +437,7 @@ function lessonButton(id, label, detail) {
     {
       type: "button",
       class: `lesson-key ${state}`,
-      "aria-label": [title, count, state].filter(Boolean).join(", "),
+      "aria-label": [title, count, state && t(state)].filter(Boolean).join(", "),
       "aria-current": id === prefs.lesson && "true",
       onclick: () => openLesson(id),
     },
@@ -761,6 +789,28 @@ function startDrill() {
   openLesson(PRACTICE, true);
 }
 
+function startOver() {
+  window.removeEventListener("pagehide", leaveSession);
+  window.location.reload();
+}
+
+function replaceAll(target, source) {
+  for (const key of Object.keys(target)) delete target[key];
+  Object.assign(target, source);
+}
+
+function followOtherTab({ key, newValue }) {
+  if (key === STORAGE.theme || key === STORAGE.oldSound) return;
+  if (newValue === null) startOver();
+  else if (key === STORAGE.sessions) replaceAll(saves, savedSessions());
+  else if (key === STORAGE.history) historyRows = savedHistory();
+  else if (key === STORAGE.progress) {
+    replaceAll(progress, read(STORAGE.progress, {}));
+    drawStages($("railStages"));
+    drawStages($("chipStages"));
+  }
+}
+
 function openHash() {
   const id = window.location.hash.slice(1);
   if (course.includes(id)) openLesson(id);
@@ -813,6 +863,10 @@ window.addEventListener("blur", () => {
   else if (isTyping()) drawTray();
 });
 window.addEventListener("pagehide", leaveSession);
+window.addEventListener("pageshow", ({ persisted }) => {
+  if (persisted && !read(STORAGE.sessions, null)) startOver();
+});
+window.addEventListener("storage", followOtherTab);
 window.addEventListener("hashchange", openHash);
 setInterval(() => {
   if (started === null) return;

@@ -854,14 +854,18 @@ kbd.now {
     padding-bottom: 12px;
   }
   .rail-top {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 6px 12px;
+    gap: 6px 8px;
+  }
+  .rail .home {
+    padding-left: 4px;
+    font-size: 20px;
   }
   .rail .segmented {
     margin: 0;
+  }
+  .rail .segmented button {
+    padding: 4px 9px 0;
+    font-size: 13px;
   }
   .rail-stages,
   .rail-bird,
@@ -904,11 +908,69 @@ kbd.now {
     width: calc(100% - 24px);
   }
   .exercise {
+    justify-content: flex-start;
     min-height: 0;
-    padding: 10px 16px 12px;
+    padding: 6px 16px 12px;
+  }
+  #prompt.passage {
+    line-height: 1.9;
+  }
+  .ahead {
+    margin-top: 0;
+  }
+  .guide {
+    gap: 4px 16px;
+    margin-top: 6px;
+  }
+  #hint {
+    font-size: 16px;
   }
   .tray {
-    padding: 8px 6px 14px;
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+    padding: 4px 6px 10px;
+  }
+  .tray-tools {
+    flex-wrap: nowrap;
+    gap: 6px;
+  }
+  .tray-tools:has(#toggleKeyboard[aria-expanded="false"]) {
+    flex-wrap: wrap;
+  }
+  .tray-tools .segmented button,
+  .tray-actions button {
+    padding: 4px 6px 0;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  .tray-actions {
+    flex-wrap: nowrap;
+    gap: 0;
+    min-width: 0;
+  }
+  #pause {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  #toggleKeyboard[aria-expanded="true"] {
+    flex: none;
+    width: 44px;
+    padding: 0;
+    font-size: 0;
+  }
+  #toggleKeyboard[aria-expanded="true"]::before {
+    display: block;
+    width: 9px;
+    height: 9px;
+    margin: -5px auto 0;
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    content: "";
+    rotate: 45deg;
+  }
+  .board {
+    margin-top: 4px;
   }
   .keyboard {
     --gap: 3px;
@@ -916,7 +978,7 @@ kbd.now {
   .key-row .key {
     flex: var(--phone, 1) 1 0;
     width: auto;
-    height: 46px;
+    height: clamp(40px, 6.4dvh, 46px);
     border-radius: 6px;
   }
   .key-row [data-code="Backspace"],

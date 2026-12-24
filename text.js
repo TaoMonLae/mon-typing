@@ -29,6 +29,7 @@ const TEXT = {
     shuffle: "Shuffle lines",
     shuffleNote:
       "Shuffle starts with your next lesson. Paragraphs and articles stay in order.",
+    offlineReady: "Saved on this device. It works without internet.",
     space: "Space",
     lessonDone: "Lesson complete",
     nextLesson: "Next lesson",

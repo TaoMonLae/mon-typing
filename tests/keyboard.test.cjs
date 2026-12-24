@@ -9,6 +9,8 @@ const source = (name) => readFileSync(join(ROOT, name), "utf8");
 const filesEnding = (ending) =>
   readdirSync(ROOT).filter((name) => name.endsWith(ending));
 const PAGES = filesEnding(".html");
+const SITE = "https://montypingtutor.com/";
+const addressOf = (page) => SITE + (page === "index.html" ? "" : page);
 const SCRIPTS = filesEnding(".js");
 const { layouts, lessons, stages, pages, keySteps, clusters, findKey, codes } = runInNewContext(
   [
@@ -151,6 +153,32 @@ test("every link between pages leads somewhere", () => {
       assert.ok(found, `${page} links to ${link}`);
     }
   }
+});
+
+test("the offline copy is up to date", () => {
+  const { currentBuild, describeBuild } = require("../tools/build-offline.cjs");
+  assert.deepEqual(
+    currentBuild(),
+    describeBuild(),
+    "Run node tools/build-offline.cjs",
+  );
+});
+
+test("every page works offline and has a link preview", () => {
+  for (const page of PAGES)
+    for (const part of [
+      'src="offline.js"',
+      'href="app.webmanifest"',
+      'property="og:title"',
+      'property="og:description"',
+      `property="og:image" content="${SITE}images/share.jpg"`,
+      `property="og:url" content="${addressOf(page)}"`,
+      `rel="canonical" href="${addressOf(page)}"`,
+    ])
+      assert.ok(source(page).includes(part), `${page} has no ${part}`);
+  const { icons, start_url } = JSON.parse(source("app.webmanifest"));
+  for (const file of [start_url, "images/share.jpg", ...icons.map(({ src }) => src)])
+    assert.ok(existsSync(join(ROOT, file)), file);
 });
 
 test("the landing page counts match the course", () => {

@@ -1,0 +1,15 @@
+{
+  "name": "Mon Typing",
+  "short_name": "Mon Typing",
+  "description": "Learn to type Mon with the Mon Anonta and Mon A1 keyboards.",
+  "start_url": "practice.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5a81c",
+  "theme_color": "#f5a81c",
+  "icons": [
+    { "src": "images/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "images/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "images/icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

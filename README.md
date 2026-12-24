@@ -45,7 +45,21 @@ Open `index.html` in a browser. There is nothing to install. **Start typing** op
 
 To link to one stage or lesson, add its id: `practice.html#words` or `practice.html#proverbs-3`.
 
-To put it online, upload the `.html`, `.css` and `.js` files in this folder, with `fonts` and `images`. The other folders are not part of the website.
+The website's address is [montypingtutor.com](https://montypingtutor.com/). The pages name it in their link preview tags, so change them if it ever moves.
+
+To put it online, upload the `.html`, `.css`, `.js` and `.webmanifest` files in this folder, with `fonts` and `images`. The other folders are not part of the website.
+
+### Working without internet
+
+After the first visit, `sw.js` keeps a copy of the website in the browser. It checks for a new version on every visit, saves all of it, then uses it from the next page on.
+
+After you change any file of the website, run this before you upload it. If you skip it, returning visitors keep the old version. The checks fail when it is out of date.
+
+```sh
+node tools/build-offline.cjs
+```
+
+This needs `https`. It stays off when you open the files yourself or use `localhost`, so you always see your latest changes.
 
 ## Run the Mac app
 
@@ -70,7 +84,8 @@ The fonts are included, in `fonts` for the web version and `desktop/ui/fonts` fo
 
 1. Edit the text in `corpus`, or the drills in `tools/build-lessons.cjs`.
 2. Run `node tools/build-lessons.cjs`. This rebuilds `lessons.js`, so don't edit that file by hand.
-3. Run the checks.
+3. Run `node tools/build-offline.cjs`.
+4. Run the checks.
 
 Always use Mon ၚ, never Burmese nga, and write ၛ as one letter, never ဇျ, except under a stacked letter as in မဇ္ဇျိမ. The builder corrects both. The checks fail if a lesson contains Burmese nga or misspells ၛ, or if a line can't be typed on both keyboards.
 
@@ -105,9 +120,10 @@ They are in `desktop/ui/languages/mnw.js`.
 | `scroll.js` | The scrolling animations on the landing page |
 | `dom.js`, `store.js`, `keyboard.js`, `theme.js`, `styles.css` | What the tutor and the other pages share, including the light and dark colours |
 | `desktop` | The Mac app, built with Tauri 2 |
+| `offline.js`, `sw.js`, `app.webmanifest` | Working without internet, and the home screen icon |
 | `lessons.js`, `keymaps.js` | The lessons and keyboard layouts both versions share |
 | `corpus` | The Mon texts the lessons are built from |
-| `tools`, `tests` | The lesson builder and the checks |
+| `tools`, `tests` | The lesson builder, the offline builder and the checks |
 | `brand` | Logo files. The one in use is in `brand/engraving` |
 | `DESIGN.md` | Colours, type and layout rules |
 

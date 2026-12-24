@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Download Mon Typing</title>
+    <meta name="description" content="Mon Typing for Mac, with the same lessons as the website in a window of its own." />
+    <meta name="theme-color" content="#f5a81c" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Mon Typing" />
+    <meta property="og:title" content="Download Mon Typing" />
+    <meta property="og:description" content="Mon Typing for Mac, with the same lessons as the website in a window of its own." />
+    <meta property="og:url" content="https://montypingtutor.com/download.html" />
+    <meta property="og:image" content="https://montypingtutor.com/images/share.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Learn to type Mon. Engraving of a ဟံသာ at a keyboard." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script src="theme.js"></script>
+    <script src="release.js"></script>
+    <script defer src="offline.js"></script>
+    <script defer src="dom.js"></script>
+    <script defer src="keymaps.js"></script>
+    <script defer src="download-page.js"></script>
+    <link rel="icon" type="image/png" href="images/favicon.png" />
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
+    <link rel="canonical" href="https://montypingtutor.com/download.html" />
+    <link rel="manifest" href="app.webmanifest" />
+    <link rel="preload" href="fonts/MyanSans-Regular.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="site.css" />
+    <link rel="stylesheet" href="download.css" />
+  </head>
+  <body>
+    <main>
+      <div class="app-hero">
+        <header class="site-header">
+          <a class="home" href="index.html">Mon Typing</a>
+          <nav aria-label="Page">
+            <a href="index.html#course">Course</a>
+            <a href="index.html#order">How Mon is typed</a>
+            <a href="download.html" aria-current="page">Download</a>
+            <a href="about.html">About</a>
+          </nav>
+            <button class="theme-switch" type="button" data-theme-switch aria-label="Dark mode" title="Dark mode" aria-pressed="false">
+              <svg class="icon moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" /></svg>
+              <svg class="icon sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 12a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4" /></svg>
+            </button>
+        </header>
+        <div class="app-hero-row">
+          <div class="app-hero-text">
+            <h1><span class="if-soon">The Mac app is on the way</span><span class="if-out">Mon Typing for Mac</span></h1>
+            <div class="if-soon">
+              <p class="app-lead">It is still being built, so there is no download yet. The same lessons are ready in your browser.</p>
+              <div class="app-actions">
+                <a class="button dark" href="practice.html">Practise in your browser</a>
+              </div>
+            </div>
+            <div class="if-out">
+              <p class="app-lead">All 421 lessons in a window of their own, in English or in Mon. It works without internet.</p>
+              <div class="app-actions">
+                <a class="button dark on-computer" data-download download>Download for Mac</a>
+                <div class="on-touch">
+                  <a class="button dark" href="practice.html">Practise on this phone</a>
+                  <p>The app needs a Mac. Open this page on your computer to download it.</p>
+                </div>
+              </div>
+              <p id="downloadStatus" class="app-status" role="status">Version <span data-fill="version"></span>, <span data-fill="size"></span>. Needs macOS 12 or later, on an Apple or Intel chip.</p>
+            </div>
+          </div>
+          <div class="app-shot">
+            <img class="in-light" src="images/mac-app.webp" width="1440" height="900" alt="A proverb lesson in the Mac app, with the next key and finger marked" />
+            <img class="in-dark" src="images/mac-app-dark.webp" width="1440" height="900" alt="A proverb lesson in the Mac app, with the next key and finger marked" />
+          </div>
+        </div>
+      </div>
+      <section class="count if-soon" aria-labelledby="no-count-title">
+        <div class="wrap">
+          <div class="count-keys" role="img" aria-label="0 downloads">
+            <span class="key count-key finger-RP"><span class="count-digit">0</span><span lang="mnw">၀</span></span>
+          </div>
+          <div class="count-text">
+            <h2 id="no-count-title">No downloads yet</h2>
+            <p>This key goes down when the first person downloads the app.</p>
+          </div>
+        </div>
+      </section>
+      <section id="count" class="count if-out" aria-labelledby="count-title" data-needs-count hidden>
+        <div class="wrap">
+          <div id="countKeys" class="count-keys" role="img"></div>
+          <div class="count-text">
+            <h2 id="count-title" data-fill="heading"></h2>
+            <p data-fill="recent"></p>
+          </div>
+        </div>
+      </section>
+      <section class="choose" aria-labelledby="choose-title">
+        <div class="wrap">
+          <h2 id="choose-title">Choose your computer</h2>
+          <ul class="computers">
+            <li>
+              <div class="computer">
+                <h3>Mac</h3>
+                <p class="if-soon">Being built now. It will need macOS 12 or later, on an Apple or Intel chip.</p>
+                <p class="if-out">Version <span data-fill="version"></span>. Needs macOS 12 or later, on an Apple or Intel chip.</p>
+              </div>
+              <div class="figure if-soon"><strong>Not out yet</strong> the count starts at release</div>
+              <div class="figure if-out"><div data-needs-count hidden><strong data-fill="total"></strong> <span data-fill="noun"></span></div></div>
+              <div class="computer-action if-out on-computer"><a class="button dark" data-download download>Download</a></div>
+              <div class="computer-action if-soon"></div>
+            </li>
+            <li>
+              <div class="computer">
+                <h3>Windows</h3>
+                <p>Comes after the Mac app.</p>
+              </div>
+              <div class="figure"><strong>Not out yet</strong> the count starts at release</div>
+              <div class="computer-action if-out"><a href="practice.html">Use the browser for now</a></div>
+              <div class="computer-action if-soon"></div>
+            </li>
+            <li>
+              <div class="computer">
+                <h3>Any browser</h3>
+                <p>The online tutor, with the same lessons. Nothing to install.</p>
+              </div>
+              <div class="figure"><strong>Not counted</strong> we don’t count visitors</div>
+              <div class="computer-action"><a class="button practise" href="practice.html">Start typing</a></div>
+            </li>
+          </ul>
+        </div>
+      </section>
+      <section class="install if-out" aria-labelledby="install-title">
+        <div class="wrap">
+          <div class="install-text">
+            <h2 id="install-title">Put it on your Mac</h2>
+            <ol>
+              <li><span class="step-key" lang="mnw" aria-hidden="true">၁</span><span>Open the file you downloaded.</span></li>
+              <li><span class="step-key" lang="mnw" aria-hidden="true">၂</span><span>Drag Mon Typing onto the Applications folder.</span></li>
+              <li><span class="step-key" lang="mnw" aria-hidden="true">၃</span><span>Open it, then choose English or Mon and your keyboard.</span></li>
+            </ol>
+          </div>
+          <div class="install-window" role="img" aria-label="The Mon Typing icon being dragged onto the Applications folder">
+            <div class="window-bar">Mon Typing</div>
+            <div class="window-icons">
+              <div><img src="images/app-icon.webp" width="296" height="296" loading="lazy" alt="" />Mon Typing</div>
+              <svg class="window-arrow" viewBox="0 0 120 40" aria-hidden="true"><path d="M8 26C36 8 76 8 106 22M92 10l15 12-18 8" /></svg>
+              <div>
+                <svg viewBox="0 0 148 148" aria-hidden="true"><path class="folder-back" d="M14 40a10 10 0 0 1 10-10h32l12 14h56a10 10 0 0 1 10 10v66a10 10 0 0 1-10 10H24a10 10 0 0 1-10-10Z" /><path class="folder-front" d="M14 60h120v60a10 10 0 0 1-10 10H24a10 10 0 0 1-10-10Z" /><path class="folder-letter" d="M56 114 74 78l18 36M62 102h24" /></svg>Applications
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <div class="document">
+        <div class="wrap">
+          <section class="if-out" aria-labelledby="bring-title">
+            <h2 id="bring-title">Bring your progress</h2>
+            <div>
+              <p>
+                Already practising in the browser? <a href="practice.html#history">Save your progress to a file</a> from History, then open that file in the app’s Settings. Your best scores come with you.
+              </p>
+            </div>
+          </section>
+          <section aria-labelledby="number-title">
+            <h2 id="number-title">What the number means</h2>
+            <div>
+              <p>
+                It goes up by one each time someone starts a download from this page. The same person can be counted twice.
+              </p>
+              <p>
+                Only how many downloads there were each day is kept, and nothing about who downloaded it. <a href="privacy.html#privacy-5">Read about it on the privacy page</a>.
+              </p>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <strong>Mon Typing <span lang="mnw">ဗ္တောန်တက်လိက်မန်စိုအ်</span></strong>
+        <nav aria-label="Website">
+          <a href="practice.html">Practice</a>
+          <a href="download.html">Download</a>
+          <a href="about.html">About</a>
+          <a href="terms.html">Terms and conditions</a>
+          <a href="privacy.html">Privacy</a>
+        </nav>
+        <p>
+          Lesson texts are adapted from
+          <a href="https://mnw.wikipedia.org/">Mon Wikipedia</a> and Mon
+          Wiktionary, CC BY-SA 4.0.
+          <a href="https://keyman.com/en/keyboards/mon_anonta">Mon Anonta keyboard</a>
+          © Anonta Mon. The typeface is MyanSans by
+          <a href="https://www.facebook.com/zinbo.design">ZinBo</a>, used with
+          permission. Made by <a href="https://taomonlae.dev/">Tao Mon Lae</a>.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

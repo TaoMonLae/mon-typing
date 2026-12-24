@@ -660,6 +660,8 @@ body {
   .site-header nav {
     flex-basis: 100%;
     order: 1;
+    column-gap: clamp(10px, 3vw, 24px);
+    font-size: 16px;
   }
   .hero-art {
     position: static;

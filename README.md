@@ -72,7 +72,7 @@ The fonts are included, in `fonts` for the web version and `desktop/ui/fonts` fo
 2. Run `node tools/build-lessons.cjs`. This rebuilds `lessons.js`, so don't edit that file by hand.
 3. Run the checks.
 
-Always use Mon ၚ, never Burmese nga. The checks fail if a lesson contains Burmese nga, or if a line can't be typed on both keyboards.
+Always use Mon ၚ, never Burmese nga, and write ၛ as one letter, never ဇျ, except under a stacked letter as in မဇ္ဇျိမ. The builder corrects both. The checks fail if a lesson contains Burmese nga or misspells ၛ, or if a line can't be typed on both keyboards.
 
 ## Run the checks
 

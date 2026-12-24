@@ -339,8 +339,10 @@ button.credit:hover { color: var(--link); text-decoration: underline; }
 @media (max-width: 1240px) {
   .welcome aside { width: 330px; padding: 56px 26px 28px; }
   .heat .key-shift, .heat .key:has(.key-badge) .key-name { display: none; }
-  .heat .key-badge { left: 0; right: 0; top: 2px; text-align: center; }
-  .heat .key:has(.key-badge) .key-letter { right: 0; }
+  .heat .key-letter { bottom: 2px; left: 7px; }
+  .heat .key:has(.key-letter) .key-name { top: 2px; left: 5px; font-size: 11px; }
+  .heat .key-badge { left: 0; right: 0; top: 2px; font-size: 11px; text-align: center; }
+  .heat .key:has(.key-badge) .key-letter { right: 0; left: 0; }
   .welcome-choice h1 { font-size: 30px; }
   .welcome .heat { --unit: clamp(38px, calc((100vw - 430px) / 15), 56px); }
 }

@@ -335,8 +335,8 @@ function drawStrip() {
       return el("button", {
         type: "button",
         class: done && "done",
-        title: t("lineLabel")(i + 1, done),
-        "aria-label": t("lineLabel")(i + 1, done),
+        title: num(t("lineLabel")(i + 1, done)),
+        "aria-label": num(t("lineLabel")(i + 1, done)),
         "aria-current": i === index && "step",
         onclick: (event) => {
           goToLine(i);
@@ -929,15 +929,19 @@ function chart(key, values, limit) {
   );
 }
 
+function shortDate(value) {
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "";
+  if (prefs.language === "mnw") return `${date.getDate()} · ${date.getMonth() + 1}`;
+  return new Intl.DateTimeFormat("en-GB", {
+    day: "numeric",
+    month: "short",
+  }).format(date);
+}
+
 function historyTable(rows) {
   const heading = (key) =>
     el("th", { scope: "col", lang: languageOf(key) }, t(key));
-  const date = new Intl.DateTimeFormat("en-GB", {
-    day: "numeric",
-    month: "short",
-  });
-  const day = (value) =>
-    Number.isNaN(Date.parse(value)) ? "" : date.format(new Date(value));
   return el(
     "table",
     {},
@@ -956,7 +960,7 @@ function historyTable(rows) {
           el("th", { scope: "row" }, lessonName(row.lesson)),
           el("td", {}, num(row.wpm)),
           el("td", {}, num(row.acc)),
-          el("td", {}, num(day(row.dt))),
+          el("td", {}, num(shortDate(row.dt))),
         ),
       ),
     ),

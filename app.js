@@ -429,7 +429,7 @@ function drawKeyboard() {
       : (side ? "Left " : "Right ") + fingers[finger[1]] + " finger";
   const mon =
     finger === "TH"
-      ? "တၞုၚ်တဲ"
+      ? "ၝောံတဲ"
       : (side ? "ပါဲ" : "ပုၚ်") + " · " + fingerNames[finger[1]];
   $("hint").innerHTML =
     "<b>" + english + '</b><small lang="mnw">' + mon + "</small>";

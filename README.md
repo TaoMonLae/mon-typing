@@ -116,7 +116,8 @@ They are in `desktop/ui/languages/mnw.js`.
 - **Proverbs:** the book ဗီုဂလာန်မန်, compiled by ရာမညသဳရိန္ဓရ (ဘဒ္ဒန္တဝေဒဂူ), collected earlier in the Mon Proverb app by Mon Thit Sa.
 - **Words, sentences, paragraphs and articles:** Mon Wikipedia and Mon Wiktionary contributors, adapted. See [corpus/SOURCES.md](corpus/SOURCES.md).
 - **Mon Anonta keyboard:** © Anonta Mon.
-- **MyanSans:** ZinBo, with Mon fixes. Used with his permission.
+- **MyanSans:** [ZinBo](https://www.facebook.com/zinbo.design), with Mon fixes. Used with his permission.
+- **Made by:** [Tao Mon Lae](https://taomonlae.dev/).
 
 ## Licences
 

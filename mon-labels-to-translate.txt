@@ -575,32 +575,32 @@ Mon: စုတ်လဝ် ခန်လ္ၚတ် {own} ပ္ဍဲကဵု 
 
 135. byOrder
 English: Work through them in order, or open any one.
-Mon: 
+Mon: တက်ဏာအတိုၚ်လၟေၚ်လေဝ်ဂွဴဟွံသေၚ်မ္ဂး ပံက်ကေတ်အရာမဒးဂၞပ်စိုတ်ညိ။
 
 136. badges
 English: Badges
-Mon: 
+Mon: တဆိပ်ဂမၠိုၚ်
 
 137. date
 English: Date
-Mon: 
+Mon: စၟတ်တ္ၚဲ
 
 138. firstLesson
 English: First lesson
-Mon: 
+Mon: ခန်လ္ၚတ်ကၠာအိုတ်
 
 139. perfect
 English: Perfect accuracy
-Mon: 
+Mon: ဒးခိုဟ်ကွေံ
 
 140. fiveSessions
 English: 5 sessions
-Mon: 
+Mon: ၅ အလန်
 
 141. chooseLesson
 English: Choose a lesson. Now: {name}
-Mon: 
+Mon: ရုဲခန်လ္ၚတ်မွဲ။ လၟုဟ် : {name}
 
 142. lineLabel
 English: Line {line}, done
-Mon: 
+Mon: တုဲဒှ် {line} ပၞောန်

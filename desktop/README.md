@@ -20,10 +20,10 @@ Labels are in `ui/languages/en.js` and `ui/languages/mnw.js`. A label without a 
 
 ## Fonts
 
-- Z11 MyanSans Regular and Bold, by ZinBo, with Mon fixes. Used for all text.
+- Z11 MyanSans Regular, by ZinBo, with Mon fixes. Used for all text. Bold and Thin are not used, because only Regular has the corrected ၛ.
 - Noto Sans Myanmar, used only for letters MyanSans does not have, such as ၑ.
 
-ZinBo allows this app to use MyanSans. The font is still all rights reserved, and no font files are kept in git. Before building from a fresh clone, copy `MyanSans-Regular.woff2`, `MyanSans-Bold.woff2` and `NotoSansMyanmar.woff2` into `desktop/ui/fonts`. Both weights are version 1.003. Regular has the corrected ၛ. Bold does not yet.
+ZinBo allows this app to use MyanSans. The font is still all rights reserved, so ask him before using it elsewhere. Both files are in `ui/fonts`. MyanSans is version 1.003.
 
 ## Build for other people
 

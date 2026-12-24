@@ -3,4 +3,3 @@ ui/data/
 src-tauri/target/
 src-tauri/gen/
 .env*
-ui/fonts/MyanSans-*.woff2

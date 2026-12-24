@@ -3,6 +3,5 @@
 *.otf
 *.ttc
 *.woff
-*.woff2
 Claude outputs/
 backup-before-*/

@@ -55,16 +55,12 @@ npm run dev
 
 `npm run preview` opens the same screens in a browser, without Rust. [desktop/README.md](desktop/README.md) explains how to build, sign and notarize the app.
 
-## Add the fonts
+## Fonts
 
-Font files are not kept in this repository. After a fresh clone, copy them in:
+The fonts are included, in `fonts` for the web version and `desktop/ui/fonts` for the Mac app:
 
-| Folder | Files |
-|---|---|
-| `fonts` | `DM.woff2`, `DM.ttf`, `Mon.woff2`, `Mon.ttf` |
-| `desktop/ui/fonts` | `MyanSans-Regular.woff2`, `MyanSans-Bold.woff2`, `NotoSansMyanmar.woff2` |
-
-Without them, both versions use the fonts on the computer, and Mon text may not display correctly.
+- `MyanSans-Regular.woff2`: all text
+- `NotoSansMyanmar.woff2`: only the letters MyanSans does not have, such as ၑ
 
 ## Change a lesson
 
@@ -108,10 +104,12 @@ The Mon labels are in `desktop/ui/languages/mnw.js`.
 - **Proverbs:** the book ဗီုဂလာန်မန်, compiled by ရာမညသဳရိန္ဓရ (ဘဒ္ဒန္တဝေဒဂူ), collected earlier in the Mon Proverb app by Mon Thit Sa.
 - **Words, sentences, paragraphs and articles:** Mon Wikipedia and Mon Wiktionary contributors, adapted. See [corpus/SOURCES.md](corpus/SOURCES.md).
 - **Mon Anonta keyboard:** © Anonta Mon.
-- **MyanSans:** ZinBo, with Mon fixes. Used in the Mac app with his permission.
+- **MyanSans:** ZinBo, with Mon fixes. Used with his permission.
 
 ## Licences
 
 - **Code:** GNU General Public License v3. See [LICENSE](LICENSE).
 - **Lesson texts from Mon Wikipedia and Mon Wiktionary:** CC BY-SA 4.0.
 - **Mon Anonta layout:** MIT. See [LICENSE-Anonta.txt](LICENSE-Anonta.txt).
+- **MyanSans:** © ZinBo, all rights reserved. It is not covered by the GPL, so ask him before using it elsewhere.
+- **Noto Sans Myanmar:** SIL Open Font License 1.1. See [fonts/notosansmyanmar.txt](fonts/notosansmyanmar.txt).

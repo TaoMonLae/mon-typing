@@ -1,17 +1,11 @@
 @font-face {
-  font-family: DM;
-  src:
-    url(fonts/DM.woff2) format("woff2"),
-    url(fonts/DM.ttf);
-  font-weight: 100 1000;
+  font-family: MyanSans;
+  src: url(fonts/MyanSans-Regular.woff2) format("woff2");
   font-display: swap;
 }
 @font-face {
-  font-family: Mon;
-  src:
-    url(fonts/Mon.woff2) format("woff2"),
-    url(fonts/Mon.ttf);
-  font-weight: 100 900;
+  font-family: MonFallback;
+  src: url(fonts/NotoSansMyanmar.woff2) format("woff2");
   font-display: swap;
 }
 :root {
@@ -26,10 +20,9 @@
   --line: #e8e0d0;
   --paper: #fff;
   --wash: #faf6ee;
-  font:
-    15px DM,
-    Mon,
-    sans-serif;
+  --text: MyanSans, MonFallback, sans-serif;
+  font: 15px var(--text);
+  font-synthesis: none;
   color: var(--ink);
   background: var(--wash);
 }
@@ -43,6 +36,14 @@ body,
 h1,
 h2 {
   margin: 0;
+}
+b,
+strong,
+th,
+h1,
+h2,
+h3 {
+  font-weight: 400;
 }
 button,
 select,
@@ -71,7 +72,6 @@ button,
 select {
   border: none;
   background: none;
-  font-weight: 600;
 }
 button {
   justify-content: center;
@@ -103,7 +103,6 @@ svg {
 }
 small {
   color: var(--muted);
-  font-weight: 500;
   font-size: 13px;
 }
 header {
@@ -119,8 +118,6 @@ nav {
 }
 .brand {
   font-size: 22px;
-  font-weight: 800;
-  letter-spacing: -0.9px;
   gap: 11px;
   margin-right: auto;
 }
@@ -157,13 +154,11 @@ main {
 }
 h1 {
   font-size: 30px;
-  letter-spacing: -1.1px;
   line-height: 1.35;
 }
 h1 small {
   display: block;
   font-size: 15px;
-  letter-spacing: 0;
   line-height: 1.9;
 }
 #stages {
@@ -284,7 +279,7 @@ h1 small {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   padding: 24px 0;
-  font: 500 clamp(32px, 3.7vw, 48px)/2 Mon;
+  font: clamp(32px, 3.7vw, 48px)/2 var(--text);
   color: #3a332b;
   word-spacing: 0.26em;
 }
@@ -338,13 +333,12 @@ mark {
 #status {
   margin-right: auto;
   gap: 8px;
-  font-weight: 500;
 }
 #status.error {
   color: #ad3235;
 }
 kbd {
-  font: 700 14px DM;
+  font: 14px var(--text);
   color: var(--on-cue);
   background: var(--cue);
   border: 1px solid var(--cue);
@@ -358,7 +352,7 @@ kbd {
   gap: 5px;
 }
 kbd i {
-  font: 500 15px/1 Mon;
+  font: 15px/1 var(--text);
   margin-left: 6px;
 }
 kbd:not(.now) {
@@ -462,16 +456,15 @@ select {
   top: 4px;
   font-size: 11px;
   opacity: 0.8;
-  font-weight: 650;
 }
 .key small {
   left: auto;
   right: 5px;
-  font: 12px Mon;
+  font: 12px var(--text);
   top: 0;
 }
 .key strong {
-  font: 550 clamp(18px, 2.55cqw, 26px)/1 Mon;
+  font: clamp(18px, 2.55cqw, 26px)/1 var(--text);
   margin-top: 8px;
 }
 .LP,
@@ -1089,7 +1082,7 @@ td:last-child {
 }
 #ahead {
   text-align: center;
-  font: 500 18px/2 Mon;
+  font: 18px/2 var(--text);
   color: var(--muted);
   margin-top: -8px;
   padding-bottom: 12px;
@@ -1220,7 +1213,6 @@ td:last-child {
 }
 #next span {
   font-size: 13px;
-  font-weight: 500;
   line-height: 1.9;
 }
 @media (max-height: 990px) and (min-width: 761px) {

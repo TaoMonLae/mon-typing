@@ -33,7 +33,8 @@ async function openFile(applySettings) {
   }
   saveNow();
   applySettings();
-  sayFileStatus(added.lessons || added.results ? t("fileAdded", added) : t("fileNothingNew"));
+  if (added.lessons || added.results) sayFileStatus(t("fileAdded", added));
+  else sayFileStatus(t(added.scores ? "fileScores" : "fileNothingNew"));
 }
 
 export function settingsView({ applySettings }) {

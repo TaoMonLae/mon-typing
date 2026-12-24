@@ -35,9 +35,13 @@
     <script defer src="lessons.js"></script>
     <script defer src="text.js"></script>
     <script defer src="progress-file.js"></script>
+    <script defer src="goals.js"></script>
+    <script defer src="key-stats.js"></script>
+    <script defer src="timed-test.js"></script>
     <script defer src="course.js"></script>
     <script defer src="board.js"></script>
     <script defer src="backup.js"></script>
+    <script defer src="keys-page.js"></script>
     <script defer src="app.js"></script>
   </head>
   <body>
@@ -53,7 +57,8 @@
           <button type="button" value="mnw" lang="mnw">ဘာသာမန်</button>
         </div>
       </div>
-      <nav id="railStages" class="rail-stages"></nav>
+      <nav id="railStages" class="rail-stages" data-label="course"></nav>
+      <nav id="railTools" class="rail-stages rail-tools" data-label="morePractice"></nav>
       <div class="rail-bird">
         <img class="in-light" src="images/hongsa-rail.webp" width="308" height="308" alt="" loading="lazy" />
         <img class="in-dark" src="images/hongsa-rail-dark.webp" width="308" height="308" alt="" loading="lazy" />
@@ -100,6 +105,17 @@
 
       <main id="practice" class="practice">
         <h1 id="practiceTitle" class="unseen"></h1>
+        <div id="testBar" class="test-bar" hidden>
+          <b id="clock" class="clock" role="timer"></b>
+          <div class="test-choices">
+            <div id="testMinutes" class="segmented" role="group" data-label="timedTest"></div>
+            <div id="testSource" class="segmented" role="group" data-label="textFrom"></div>
+          </div>
+          <p class="test-notes">
+            <span data-text="clockStarts"></span>
+            <span id="testBest"></span>
+          </p>
+        </div>
         <div class="exercise">
           <div id="prompt" lang="mnw"></div>
           <div id="ahead" class="ahead" lang="mnw" aria-hidden="true"></div>
@@ -111,7 +127,7 @@
         </div>
         <section class="tray" data-label="keyboard">
           <div class="tray-tools">
-            <div id="layouts" class="segmented" role="group" data-label="keyboard">
+            <div class="segmented layouts" role="group" data-label="keyboard">
               <button type="button" value="anonta">Mon Anonta</button>
               <button type="button" value="a1">Mon A1</button>
             </div>
@@ -130,25 +146,31 @@
       </main>
 
       <main id="lessons" class="page" hidden>
-        <nav id="chipStages" class="chip-stages"></nav>
+        <nav id="chipStages" class="chip-stages" data-label="course"></nav>
+        <nav id="chipTools" class="chip-stages" data-label="morePractice"></nav>
         <div class="shelf-heading">
           <h1 id="shelfName" tabindex="-1"></h1>
           <span id="shelfCount"></span>
         </div>
         <p id="shelfNote" class="soft"></p>
+        <div class="shelf-goal">
+          <p id="shelfGoal"></p>
+          <ul id="shelfLegend" class="legend"></ul>
+        </div>
         <div id="shelf"></div>
       </main>
 
       <main id="results" class="page results" hidden>
         <div class="summary">
-          <h1 id="resultTitle" tabindex="-1" data-text="lessonDone"></h1>
+          <h1 id="resultTitle" tabindex="-1"></h1>
           <p id="resultSentence" class="soft"></p>
           <div class="scores">
-            <span><b id="resultSpeed" class="score-main"></b> WPM</span>
-            <span><b id="resultAccuracy"></b> <span data-text="right"></span></span>
+            <span><b id="resultSpeed" class="score-main"></b> WPM <small id="speedGoal"></small></span>
+            <span><b id="resultAccuracy"></b> <span data-text="right"></span> <small id="accuracyGoal"></small></span>
           </div>
           <p id="resultRecord" class="record"></p>
-          <div class="result-actions">
+          <p id="resultAdvice" data-text="keepGoing"></p>
+          <div id="resultActions" class="result-actions">
             <button id="next" class="button primary" type="button"></button>
             <button id="drill" class="button" type="button" data-text="practiseMistakes"></button>
             <button id="retry" class="button" type="button" data-text="tryAgain"></button>
@@ -181,6 +203,28 @@
         </section>
         <div id="entries"></div>
         <button id="backToLesson" class="button primary" type="button" data-text="backToLesson"></button>
+      </main>
+
+      <main id="keys" class="page" hidden>
+        <div class="keys-heading">
+          <div>
+            <h1 id="keysTitle" tabindex="-1"></h1>
+            <p id="keysNote" class="soft"></p>
+          </div>
+          <button id="drillKeys" class="button primary" type="button" data-text="practiseThese"></button>
+        </div>
+        <section class="heat" data-label="myKeys">
+          <div class="segmented layouts" role="group" data-label="keyboard">
+            <button type="button" value="anonta">Mon Anonta</button>
+            <button type="button" value="a1">Mon A1</button>
+          </div>
+          <div id="heat" class="keyboard" aria-hidden="true"></div>
+          <ul id="heatLegend" class="legend"></ul>
+        </section>
+        <table id="weakTable" class="weak-table">
+          <thead><tr id="weakHead"></tr></thead>
+          <tbody id="weakRows"></tbody>
+        </table>
       </main>
     </div>
     <noscript>

@@ -15,7 +15,7 @@ const DRILL_REPEATS = 5;
 const HISTORY_ROWS = 50;
 const REMIND_AFTER = 10;
 const LARGEST_FILE = 5_000_000;
-const VIEWS = ["practice", "lessons", "results", "history"];
+const VIEWS = ["practice", "lessons", "results", "history", "keys"];
 const BADGES = {
   first_complete: "firstLesson",
   acc_100: "perfect",
@@ -31,15 +31,23 @@ const prefs = {
   shuffle: false,
   upper: true,
   lineKeyboard: true,
+  testMinutes: TEST_MINUTES[0],
+  testSource: TEST_SOURCES[0],
   passageKeyboard: window.matchMedia("(pointer: coarse)").matches,
   ...read(STORAGE.settings, {}),
 };
 if (!Object.hasOwn(layouts, prefs.layout)) prefs.layout = "anonta";
 if (!Object.hasOwn(TEXT, prefs.language)) prefs.language = "en";
 if (!course.includes(prefs.lesson)) prefs.lesson = course[0];
+if (!TEST_MINUTES.includes(prefs.testMinutes))
+  prefs.testMinutes = TEST_MINUTES[0];
+if (!TEST_SOURCES.includes(prefs.testSource))
+  prefs.testSource = TEST_SOURCES[0];
 
 const progress = read(STORAGE.progress, {});
 const saves = savedSessions();
+const keyTallies = savedKeys();
+const testBests = savedTests();
 let historyRows = savedHistory();
 
 let session;
@@ -53,6 +61,7 @@ let paused = false;
 let shift = false;
 let latched = false;
 let wrong = null;
+let keysChanged = false;
 
 const t = (key) => TEXT[prefs.language][key] ?? TEXT.en[key];
 const languageOf = (key) => (TEXT[prefs.language][key] ? prefs.language : "en");
@@ -61,17 +70,25 @@ const num = (value) =>
     ? String(value).replace(/\d/g, (digit) => "၀၁၂၃၄၅၆၇၈၉"[digit])
     : String(value);
 
+const wholeWords = (content) =>
+  content
+    .split(/( )/)
+    .map((word) => (word === " " ? word : el("span", { class: "word" }, word)));
+
 function say(node, key, content = t(key)) {
   node.lang = languageOf(key);
-  node.textContent = content;
+  if (node.lang === "mnw" && node.matches("h1, h2, p"))
+    node.replaceChildren(...wholeWords(content));
+  else node.textContent = content;
 }
 
 const stageName = (stage) =>
   prefs.language === "mnw" ? stage.mon : stage.name;
-const lessonTitle = (id) => (id === PRACTICE ? "" : num(lessons[id].title));
+const lessonTitle = (id) => num(lessons[id].title);
 
 function lessonName(id) {
   if (id === PRACTICE) return t("practiseMistakes");
+  if (id === TEST) return t("timedTest");
   if (Object.hasOwn(OLD_LEVELS, id)) return OLD_LEVELS[id];
   return `${stageName(stageOf(id))} · ${lessonTitle(id)}`;
 }
@@ -92,6 +109,10 @@ const speed = () =>
     ((session.done + session.pos) * 12000) / Math.max(1000, elapsed()),
   );
 const upperCase = () => shift || latched;
+const isTest = () => session?.level === TEST;
+const isRunningTest = () => isTest() && started !== null;
+const timeLeft = () => Math.max(0, session.limit - elapsed());
+const layoutTallies = () => (keyTallies[prefs.layout] ??= {});
 const settingsOpen = () => !$("settings").hidden;
 const isTyping = () => view === "practice" && !settingsOpen();
 const lineAt = (index) => lessons[session.level].lines[session.order[index]];
@@ -102,11 +123,16 @@ function saveSettings() {
 
 function saveSession() {
   const untouched = !session.attempts && !session.index;
-  if (session.level === PRACTICE || untouched) return;
+  if (!course.includes(session.level) || untouched) return;
   if (session.finished.length === session.order.length)
     delete saves[session.level];
   else saves[session.level] = { ...session, ms: elapsed() };
   write(STORAGE.sessions, saves);
+}
+
+function saveKeys() {
+  if (keysChanged) write(STORAGE.keys, keyTallies);
+  keysChanged = false;
 }
 
 function stopClock() {
@@ -117,6 +143,7 @@ function stopClock() {
 function leaveSession() {
   stopClock();
   saveSession();
+  saveKeys();
   shift = latched = false;
 }
 
@@ -131,13 +158,22 @@ function openLesson(id, fresh = false) {
   if (session) leaveSession();
   if (fresh) delete saves[id];
   session = saves[id] || newSession(id, prefs.shuffle);
-  if (id !== PRACTICE) {
+  if (course.includes(id)) {
     shelfId = lessons[id].stage;
     if (prefs.lesson !== id) {
       prefs.lesson = id;
       saveSettings();
     }
   }
+  paused = false;
+  loadLine();
+  show("practice");
+}
+
+function openTest() {
+  if (session) leaveSession();
+  prepareTest(prefs.testSource, prefs.testMinutes);
+  session = { ...newSession(TEST), limit: prefs.testMinutes * 60000 };
   paused = false;
   loadLine();
   show("practice");
@@ -176,6 +212,10 @@ function openShelf(id) {
 }
 
 function backToLesson() {
+  if (isTest() && !session.result) {
+    openTest();
+    return;
+  }
   show(session.result ? "results" : "practice");
 }
 
@@ -183,8 +223,32 @@ function countDone(stage) {
   return lessonIds(stage).filter((id) => progress[id]).length;
 }
 
+function activePlace() {
+  if (view === "keys") return "keys";
+  if (view === "lessons") return shelfId;
+  return isTest() && view !== "history" ? TEST : lessons[prefs.lesson].stage;
+}
+
+function drawTools(container) {
+  const tool = (id, key, open) =>
+    el(
+      "button",
+      {
+        type: "button",
+        lang: languageOf(key),
+        "aria-current": id === activePlace() && "true",
+        onclick: open,
+      },
+      t(key),
+    );
+  container.replaceChildren(
+    tool("keys", "myKeys", () => openView("keys")),
+    tool(TEST, "timedTest", openTest),
+  );
+}
+
 function drawStages(container) {
-  const active = view === "lessons" ? shelfId : lessons[prefs.lesson].stage;
+  const active = activePlace();
   container.replaceChildren(
     ...stages.map((stage) =>
       el(
@@ -224,7 +288,7 @@ function drawLabels() {
     );
   for (const button of $("languages").children)
     button.setAttribute("aria-pressed", button.value === prefs.language);
-  for (const button of $("layouts").children)
+  for (const button of document.querySelectorAll(".layouts button"))
     button.setAttribute("aria-pressed", button.value === prefs.layout);
 }
 
@@ -232,13 +296,16 @@ function drawStrip() {
   const { level, order, index, finished } = session;
   const practising = view === "practice";
   if (level === PRACTICE) say($("stageName"), "practiseMistakes");
+  else if (level === TEST) say($("stageName"), "timedTest");
   else {
     $("stageName").lang = prefs.language;
     $("stageName").textContent = stageName(stageOf(level));
   }
   $("lessonTitle").textContent = lessonTitle(level);
   $("lesson").setAttribute("aria-label", t("chooseLesson")(lessonName(level)));
-  $("lineProgress").hidden = $("stats").hidden = !practising;
+  $("lineProgress").hidden = !practising || isTest();
+  $("stats").hidden = !practising;
+  $("time").hidden = isTest();
   $("openHistory").setAttribute("aria-pressed", view === "history");
   const long = order.length > TRACK_LIMIT;
   $("track").hidden = long;
@@ -272,6 +339,48 @@ function drawStats() {
   $("speed").textContent = num(fresh ? 0 : speed());
   $("accuracy").textContent = `${num(accuracy())}%`;
   $("time").textContent = num(duration(elapsed()));
+  if (isTest()) drawClock();
+}
+
+function drawClock() {
+  const seconds = Math.ceil(timeLeft() / 1000);
+  $("clock").textContent = num(duration(seconds * 1000));
+}
+
+function choice(name, value, key, label = t(key)) {
+  return el(
+    "button",
+    {
+      type: "button",
+      lang: languageOf(key),
+      "aria-pressed": String(prefs[name] === value),
+      onclick: () => {
+        prefs[name] = value;
+        saveSettings();
+        openTest();
+      },
+    },
+    label,
+  );
+}
+
+function drawTestBar() {
+  $("testBar").hidden = !isTest();
+  if (!isTest()) return;
+  $("testBar").classList.toggle("running", isRunningTest());
+  $("testMinutes").replaceChildren(
+    ...TEST_MINUTES.map((minutes) =>
+      choice("testMinutes", minutes, "minutes", num(t("minutes")(minutes))),
+    ),
+  );
+  $("testSource").replaceChildren(
+    ...TEST_SOURCES.map((id) =>
+      choice("testSource", id, "course", stageName(stageById(id))),
+    ),
+  );
+  const best = testBests[prefs.testMinutes]?.wpm;
+  if (best) say($("testBest"), "testBest", num(t("testBest")(best)));
+  else say($("testBest"), "notTaken");
 }
 
 function currentLine() {
@@ -371,9 +480,7 @@ function drawHint() {
 }
 
 function drawCredit() {
-  const { credit, pages: sources } = lessons[session.level];
-  const line = sources?.length > 1 ? session.order[session.index] : 0;
-  const page = sources?.[line];
+  const { credit, page } = creditOf(session);
   const link = $("credit");
   link.hidden = !credit;
   link.textContent = credit
@@ -393,7 +500,9 @@ function drawTray() {
   $("leftHand").hidden = $("rightHand").hidden = !prefs.guide;
   say($("toggleKeyboard"), shown ? "hideKeyboard" : "showKeyboard");
   $("toggleKeyboard").setAttribute("aria-expanded", shown);
-  say($("pause"), paused ? "resume" : "pause");
+  $("restart").hidden = isTest();
+  $("pause").hidden = isTest() && !isRunningTest();
+  say($("pause"), isTest() ? "stopTest" : paused ? "resume" : "pause");
   drawBoard({
     layout: prefs.layout,
     next: nextKey(),
@@ -422,6 +531,7 @@ function fitPrompt() {
 function drawPractice() {
   $("practiceTitle").textContent = lessonName(session.level);
   drawStrip();
+  drawTestBar();
   drawPrompt();
   drawSequence();
   drawHint();
@@ -431,9 +541,24 @@ function drawPractice() {
   if (view === "practice") fitPrompt();
 }
 
-function lessonButton(id, label, detail) {
+function lessonsAtGoal() {
+  const met = Object.keys(progress).filter((id) => progress[id].met);
+  const reached = historyRows
+    .filter(({ lesson }) => course.includes(lesson))
+    .filter(({ lesson, wpm, acc }) =>
+      reachesGoal(goalOf(lesson), { wpm, accuracy: acc }),
+    );
+  return new Set([...met, ...reached.map(({ lesson }) => lesson)]);
+}
+
+function lessonState(id, atGoal) {
+  if (atGoal.has(id)) return "goalReached";
+  if (progress[id]) return "done";
+  return saves[id] ? "started" : "";
+}
+
+function lessonButton(id, label, detail, state) {
   const { title, lines } = lessons[id];
-  const state = progress[id] ? "done" : saves[id] ? "started" : "";
   const count = t("lineCount")(lines.length);
   return el(
     "button",
@@ -452,11 +577,24 @@ function lessonButton(id, label, detail) {
 function drawShelf() {
   const stage = stageById(shelfId);
   const indexed = isIndexed(stage);
+  const atGoal = lessonsAtGoal();
+  const { wpm, accuracy: right } = GOALS[shelfId];
   $("shelfName").lang = prefs.language;
   $("shelfName").textContent = stageName(stage);
   $("shelfCount").textContent =
     `${num(countDone(stage))} / ${num(lessonIds(stage).length)}`;
   say($("shelfNote"), indexed ? "byLetter" : "byOrder");
+  say($("shelfGoal"), "goal", num(t("goal")(wpm, right)));
+  $("shelfLegend").replaceChildren(
+    ...["started", "done", "goalReached"].map((state) =>
+      el(
+        "li",
+        { lang: languageOf(state) },
+        el("i", { class: `lesson-key ${state}` }),
+        t(state),
+      ),
+    ),
+  );
   $("shelf").className = indexed ? "by-letter" : "by-title";
   $("shelf").replaceChildren(
     ...stage.groups.map(({ name, lessons: ids }) => {
@@ -471,8 +609,13 @@ function drawShelf() {
           {},
           ids.map((id, i) =>
             indexed
-              ? lessonButton(id, num(i + 1), false)
-              : lessonButton(id, lessonTitle(id), true),
+              ? lessonButton(id, num(i + 1), false, lessonState(id, atGoal))
+              : lessonButton(
+                  id,
+                  lessonTitle(id),
+                  true,
+                  lessonState(id, atGoal),
+                ),
           ),
         ),
       );
@@ -488,10 +631,13 @@ function recordResult() {
     progress[level]?.wpm || 0,
     ...historyRows.filter((row) => row.lesson === level).map((row) => row.wpm),
   );
+  const met =
+    level !== PRACTICE && reachesGoal(goalOf(level), { wpm, accuracy: acc });
   if (level !== PRACTICE) {
     progress[level] = {
       wpm: Math.max(wpm, progress[level]?.wpm || 0),
       acc: Math.max(acc, progress[level]?.acc || 0),
+      ...((met || progress[level]?.met) && { met: true }),
     };
     write(STORAGE.progress, progress);
   }
@@ -506,7 +652,28 @@ function recordResult() {
   if (!errors.length) badges.acc_100 = true;
   if (historyRows.length >= 5) badges.five_done = true;
   write(STORAGE.badges, badges);
-  session.result = { wpm, acc, previous };
+  session.result = { wpm, acc, previous, met };
+}
+
+function finishTest() {
+  stopClock();
+  session.ms = Math.min(session.ms, session.limit);
+  const { limit, ms, done, pos } = session;
+  const wpm = speed();
+  const acc = accuracy();
+  const previous = testBests[prefs.testMinutes]?.wpm || 0;
+  const complete = ms === limit;
+  const enough = done + pos >= FEWEST_TEST_KEYS;
+  if (complete && enough) {
+    replaceAll(
+      testBests,
+      mergeTests(testBests, { [prefs.testMinutes]: { wpm, accuracy: acc } }),
+    );
+    write(STORAGE.tests, testBests);
+  }
+  saveKeys();
+  session.result = { wpm, acc, previous, complete, enough };
+  show("results");
 }
 
 function missedStarts(lineIndex, line) {
@@ -518,7 +685,9 @@ function missedStarts(lineIndex, line) {
 }
 
 function transcriptLine(lineIndex) {
-  const line = lessons[session.level].lines[lineIndex];
+  const full = lessons[session.level].lines[lineIndex];
+  const unfinished = lineIndex === session.order[session.index] && isTest();
+  const line = unfinished ? full.slice(0, session.pos) : full;
   const missed = missedStarts(lineIndex, line);
   let at = 0;
   return el(
@@ -541,30 +710,81 @@ function transcriptLine(lineIndex) {
 }
 
 function drawResults() {
-  const { result, order, errors, ms } = session;
+  const { result, order, index, errors } = session;
   if (!result) return;
-  const { wpm, acc, previous } = result;
+  $("resultSpeed").textContent = num(result.wpm);
+  $("resultAccuracy").textContent = `${num(result.acc)}%`;
+  if (isTest()) drawTestResult(result);
+  else drawLessonResult(result);
+  $("drill").hidden = !missedWords(session).length;
+  say($("transcriptTitle"), errors.length ? "missed" : "noMistakes");
+  const reached = session.pos ? index + 1 : index;
+  const typed = isTest() ? order.slice(0, reached) : order;
+  $("transcript").replaceChildren(...typed.map(transcriptLine));
+  drawReminder();
+}
+
+function sayRecord({ wpm, previous }) {
+  if (!previous) {
+    say($("resultRecord"), "firstTime");
+    return;
+  }
+  const key = wpm > previous ? "newBest" : "previousBest";
+  say($("resultRecord"), key, num(t(key)(previous)));
+}
+
+function drawGoalMark(id, goal, value, unit = "") {
+  $(id).hidden = !goal;
+  if (!goal) return;
+  say($(id), "goalMark", num(t("goalMark")(`${goal}${unit}`)));
+  $(id).classList.toggle("reached", value >= goal);
+}
+
+function putFirst(button) {
+  const actions = $("resultActions");
+  for (const each of actions.children)
+    each.classList.toggle("primary", each === button);
+  actions.prepend(button);
+}
+
+function drawLessonResult(result) {
+  const { level, order, ms } = session;
+  const { wpm, acc, met } = result;
+  const goal = level === PRACTICE ? null : goalOf(level);
+  if (met) say($("resultTitle"), "goalMet", t("goalMet")(lessonTitle(level)));
+  else say($("resultTitle"), "lessonDone");
   say(
     $("resultSentence"),
     "finishedIn",
     num(t("finishedIn")(order.length, duration(ms))),
   );
-  $("resultSpeed").textContent = num(wpm);
-  $("resultAccuracy").textContent = `${num(acc)}%`;
-  if (!previous) say($("resultRecord"), "firstTime");
-  else {
-    const key = wpm > previous ? "newBest" : "previousBest";
-    say($("resultRecord"), key, num(t(key)(previous)));
-  }
-  const following = nextLesson(prefs.lesson);
+  drawGoalMark("speedGoal", goal?.wpm, wpm);
+  drawGoalMark("accuracyGoal", goal?.accuracy, acc, "%");
+  sayRecord(result);
+  $("resultAdvice").hidden = !goal || met;
   $("next").replaceChildren(
     el("span", { lang: prefs.language }, t("nextLesson")),
-    mon(lessonTitle(following)),
+    mon(lessonTitle(nextLesson(prefs.lesson))),
   );
-  $("drill").hidden = !missedWords(session).length;
-  say($("transcriptTitle"), errors.length ? "missed" : "noMistakes");
-  $("transcript").replaceChildren(...order.map(transcriptLine));
-  drawReminder();
+  $("retry").hidden = false;
+  putFirst(!goal || met ? $("next") : $("retry"));
+}
+
+function drawTestResult(result) {
+  const { complete, enough } = result;
+  const source = stageName(stageById(prefs.testSource));
+  say($("resultTitle"), "timedTest");
+  $("resultSentence").lang = prefs.language;
+  $("resultSentence").textContent =
+    `${num(t("minutes")(prefs.testMinutes))} · ${source}`;
+  drawGoalMark("speedGoal");
+  drawGoalMark("accuracyGoal");
+  if (!enough) say($("resultRecord"), "testTooShort");
+  else if (!complete) say($("resultRecord"), "testStopped");
+  else sayRecord(result);
+  $("resultAdvice").hidden = $("retry").hidden = true;
+  say($("next"), "newTest");
+  putFirst($("next"));
 }
 
 function unsavedResults() {
@@ -582,14 +802,18 @@ function sayFileStatus(key, content) {
   say($("fileStatus"), key, content);
 }
 
+const everything = () => ({
+  prefs,
+  progress,
+  saves,
+  rows: historyRows,
+  badges: read(STORAGE.badges, {}),
+  keys: keyTallies,
+  tests: testBests,
+});
+
 async function saveProgressFile() {
-  const contents = packProgress({
-    prefs,
-    progress,
-    saves,
-    rows: historyRows,
-    badges: read(STORAGE.badges, {}),
-  });
+  const contents = packProgress(everything());
   if (!(await handOver(contents))) return;
   write(STORAGE.backup, new Date().toISOString());
   drawReminder();
@@ -597,18 +821,16 @@ async function saveProgressFile() {
 }
 
 function addProgress(contents) {
-  const { added, ...merged } = unpackProgress(contents, {
-    prefs,
-    progress,
-    saves,
-    rows: historyRows,
-    badges: read(STORAGE.badges, {}),
-  });
+  const { added, ...merged } = unpackProgress(contents, everything());
   Object.assign(prefs, merged.prefs);
   replaceAll(progress, merged.progress);
   replaceAll(saves, merged.saves);
+  replaceAll(keyTallies, merged.keys);
+  replaceAll(testBests, merged.tests);
   historyRows = merged.rows;
   saveSettings();
+  write(STORAGE.keys, keyTallies);
+  write(STORAGE.tests, testBests);
   write(STORAGE.progress, progress);
   write(STORAGE.sessions, saves);
   write(STORAGE.history, historyRows);
@@ -626,7 +848,7 @@ async function openProgressFile(file) {
     show("history");
     if (added.lessons || added.results)
       sayFileStatus("fileAdded", num(t("fileAdded")(added)));
-    else sayFileStatus("fileNothingNew");
+    else sayFileStatus(added.scores ? "fileScores" : "fileNothingNew");
   } catch {
     sayFileStatus("fileWrong");
   }
@@ -729,10 +951,13 @@ function drawAll() {
   drawLabels();
   drawStages($("railStages"));
   drawStages($("chipStages"));
+  drawTools($("railTools"));
+  drawTools($("chipTools"));
   drawPractice();
   if (view === "lessons") drawShelf();
   if (view === "results") drawResults();
   if (view === "history") drawHistory();
+  if (view === "keys") drawKeysPage(prefs.layout, layoutTallies());
 }
 
 let audioContext;
@@ -757,6 +982,11 @@ function finishLine() {
   if (!session.finished.includes(session.index))
     session.finished.push(session.index);
   const { finished, order } = session;
+  saveKeys();
+  if (finished.length === order.length && isTest()) {
+    finishTest();
+    return;
+  }
   if (finished.length === order.length) {
     stopClock();
     saveSession();
@@ -791,11 +1021,18 @@ function press(code, shifted) {
   }
   const glyph = layouts[prefs.layout][code]?.[Number(shifted)];
   if (!glyph) return;
+  if (isRunningTest() && !timeLeft()) {
+    finishTest();
+    return;
+  }
   paused = latched = false;
   lastKey = performance.now();
   started ??= lastKey;
   session.attempts++;
   const correct = text.startsWith(glyph, session.pos);
+  const wanted = steps[session.pos].glyph;
+  countKey(layoutTallies(), wanted, correct ? wanted : glyph);
+  keysChanged = true;
   tick(correct);
   if (!correct) {
     wrong = { code, glyph };
@@ -813,6 +1050,10 @@ function press(code, shifted) {
 }
 
 function pause() {
+  if (isTest()) {
+    if (isRunningTest()) finishTest();
+    return;
+  }
   leaveSession();
   paused = true;
   drawPractice();
@@ -833,6 +1074,7 @@ function toggleSettings() {
     closeSettings();
     return;
   }
+  if (isRunningTest()) finishTest();
   leaveSession();
   drawPractice();
   $("settings").hidden = false;
@@ -843,18 +1085,22 @@ function onEscape() {
   if (settingsOpen()) {
     closeSettings();
     $("openSettings").focus();
-  } else if (view === "lessons" || view === "history") backToLesson();
+  } else if (["lessons", "history", "keys"].includes(view)) backToLesson();
   else if (view === "practice") (paused ? resume : pause)();
 }
 
 function startDrill() {
-  lessons[PRACTICE] = {
-    stage: PRACTICE,
-    title: "",
-    lines: missedWords(session)
+  prepareDrill(
+    missedWords(session)
       .slice(0, DRILL_WORDS)
       .map((word) => Array(DRILL_REPEATS).fill(word).join(" ")),
-  };
+  );
+  openLesson(PRACTICE, true);
+}
+
+function startKeyDrill() {
+  const weak = weakestKeys(layoutTallies()).map(({ glyph }) => glyph);
+  prepareDrill(keyDrill(weak, vocabulary()));
   openLesson(PRACTICE, true);
 }
 
@@ -873,6 +1119,8 @@ function followOtherTab({ key, newValue }) {
   if (newValue === null) startOver();
   else if (key === STORAGE.sessions) replaceAll(saves, savedSessions());
   else if (key === STORAGE.history) historyRows = savedHistory();
+  else if (key === STORAGE.keys) replaceAll(keyTallies, savedKeys());
+  else if (key === STORAGE.tests) replaceAll(testBests, savedTests());
   else if (key === STORAGE.progress) {
     replaceAll(progress, read(STORAGE.progress, {}));
     drawStages($("railStages"));
@@ -882,10 +1130,11 @@ function followOtherTab({ key, newValue }) {
 
 function openHash() {
   const id = window.location.hash.slice(1);
-  if (id === "history") {
+  if (id === "history" || id === "keys") {
     if (!session) openLesson(prefs.lesson);
     openView(id);
-  } else if (course.includes(id)) openLesson(id);
+  } else if (id === TEST) openTest();
+  else if (course.includes(id)) openLesson(id);
   else if (stageById(id)) {
     if (!session) openLesson(prefs.lesson);
     openShelf(id);
@@ -942,7 +1191,12 @@ window.addEventListener("storage", followOtherTab);
 window.addEventListener("hashchange", openHash);
 setInterval(() => {
   if (started === null) return;
-  if (performance.now() - lastKey > IDLE) {
+  if (isTest()) {
+    if (!timeLeft()) {
+      finishTest();
+      return;
+    }
+  } else if (performance.now() - lastKey > IDLE) {
     session.ms += lastKey - started;
     started = null;
     saveSession();
@@ -972,13 +1226,14 @@ $("languages").onclick = ({ target }) => {
   saveSettings();
   drawAll();
 };
-$("layouts").onclick = ({ target }) => {
-  if (!target.value) return;
-  prefs.layout = target.value;
-  wrong = null;
-  saveSettings();
-  drawAll();
-};
+for (const group of document.querySelectorAll(".layouts"))
+  group.onclick = ({ target }) => {
+    if (!target.value) return;
+    prefs.layout = target.value;
+    wrong = null;
+    saveSettings();
+    drawAll();
+  };
 $("toggleKeyboard").onclick = () => {
   const name = keyboardPreference();
   prefs[name] = !prefs[name];
@@ -987,9 +1242,11 @@ $("toggleKeyboard").onclick = () => {
 };
 $("restart").onclick = () => goToLine(session.index);
 $("pause").onclick = () => (paused ? resume : pause)();
-$("next").onclick = () => openLesson(nextLesson(prefs.lesson));
+$("next").onclick = () =>
+  isTest() ? openTest() : openLesson(nextLesson(prefs.lesson));
 $("retry").onclick = () => openLesson(session.level, true);
 $("drill").onclick = startDrill;
+$("drillKeys").onclick = startKeyDrill;
 $("backToLesson").onclick = backToLesson;
 $("saveFile").onclick = saveProgressFile;
 $("reminderSave").onclick = saveProgressFile;
@@ -1000,7 +1257,8 @@ $("progressFile").onchange = ({ target }) => {
   if (file) openProgressFile(file);
 };
 $("resultTitle").onkeydown = (event) => {
-  if (event.key === "Enter" && !event.repeat) $("next").click();
+  if (event.key === "Enter" && !event.repeat)
+    $("resultActions").querySelector(".primary").click();
 };
 
 document

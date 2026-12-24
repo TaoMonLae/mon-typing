@@ -4,15 +4,20 @@ const FASTEST = 999;
 
 const isRecord = (value) =>
   value !== null && typeof value === "object" && !Array.isArray(value);
+const isSame = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const recordOf = (value) => (isRecord(value) ? value : {});
 const listOf = (value) => (Array.isArray(value) ? value : []);
 
 function scoreOf(entry) {
-  const { wpm, accuracy } = recordOf(entry);
+  const { wpm, accuracy, met } = recordOf(entry);
   if (!Number.isFinite(wpm) || !Number.isFinite(accuracy)) return null;
   const within = (value, most) =>
     Math.min(most, Math.max(0, Math.round(value)));
-  return { wpm: within(wpm, FASTEST), accuracy: within(accuracy, 100) };
+  return {
+    wpm: within(wpm, FASTEST),
+    accuracy: within(accuracy, 100),
+    ...(met === true && { met }),
+  };
 }
 
 function resultOf(row, isLesson) {
@@ -63,10 +68,11 @@ function readProgressFile(contents, { course, isLesson }) {
 
 function mergeFinished(here, added) {
   const merged = { ...here };
-  for (const [id, { wpm, accuracy }] of Object.entries(added))
+  for (const [id, { wpm, accuracy, met }] of Object.entries(added))
     merged[id] = {
       wpm: Math.max(wpm, here[id]?.wpm || 0),
       accuracy: Math.max(accuracy, here[id]?.accuracy || 0),
+      ...((met || here[id]?.met) && { met: true }),
     };
   return merged;
 }

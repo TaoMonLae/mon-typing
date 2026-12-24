@@ -26,9 +26,9 @@ test("a progress file brings everything back to a new computer", () => {
   Object.assign(state, structuredClone(learner));
   const file = packProgress();
   reset();
-  assert.deepEqual(unpackProgress(file), { lessons: 1, results: 1 });
+  assert.deepEqual(unpackProgress(file), { lessons: 1, results: 1, scores: true });
   for (const [name, value] of Object.entries(learner)) assert.deepEqual(state[name], value, name);
-  assert.deepEqual(unpackProgress(file), { lessons: 0, results: 0 });
+  assert.deepEqual(unpackProgress(file), { lessons: 0, results: 0, scores: false });
 });
 
 test("a file from the website opens in the app", () => {
@@ -39,7 +39,7 @@ test("a file from the website opens in the app", () => {
     results: [result("alphabet-1", 20)],
     websiteSessions: { "words-1": { order: [0], index: 0 } },
   });
-  assert.deepEqual(unpackProgress(file), { lessons: 1, results: 1 });
+  assert.deepEqual(unpackProgress(file), { lessons: 1, results: 1, scores: false });
   assert.deepEqual([state.lastLesson, state.settings.layout, state.settings.language, state.settings.sounds], ["words-1", "a1", "mnw", false]);
   assert.deepEqual(state.sessions, {});
 });

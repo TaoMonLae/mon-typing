@@ -1,4 +1,4 @@
-const BUILD = {"core":"c3a920737925","pictures":"b21141c7f941","files":["about.html","app.js","app.webmanifest","backup.js","board.js","course.js","dom.js","index.html","keyboard.js","keymaps.js","landing.js","lessons.js","offline.js","practice.css","practice.html","privacy.html","privacy.js","progress-file.js","scroll.js","site.css","store.js","styles.css","terms.html","text.js","theme.js","fonts/MyanSans-Regular.woff2","fonts/NotoSansMyanmar.woff2","images/favicon.png"]};
+const BUILD = {"core":"6b248083bee8","pictures":"b21141c7f941","files":["about.html","app.js","app.webmanifest","backup.js","board.js","course.js","dom.js","goals.js","index.html","key-stats.js","keyboard.js","keymaps.js","keys-page.js","landing.js","lessons.js","offline.js","practice.css","practice.html","privacy.html","privacy.js","progress-file.js","scroll.js","site.css","store.js","styles.css","terms.html","text.js","theme.js","timed-test.js","fonts/MyanSans-Regular.woff2","fonts/NotoSansMyanmar.woff2","images/favicon.png"]};
 
 const NAME = "mon-typing";
 const CORE = `${NAME}-core-${BUILD.core}`;

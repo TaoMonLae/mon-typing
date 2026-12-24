@@ -105,8 +105,9 @@ export function practiceView({ go, params, redraw }) {
     const previous = state.best[id]?.wpm;
     if (id !== PRACTICE) {
       delete state.sessions[id];
-      recordResult({ lesson: id, wpm, accuracy });
-      if (meetsGoal(id, { wpm, accuracy })) state.lastLesson = nextLesson(id);
+      const met = meetsGoal(id, { wpm, accuracy });
+      recordResult({ lesson: id, wpm, accuracy, met });
+      if (met) state.lastLesson = nextLesson(id);
     }
     saveNow();
     go("results", { id, wpm, accuracy, previous, time: typist.time, missed: typist.missed, lines: typist.lines, lineStats: typist.lineStats });

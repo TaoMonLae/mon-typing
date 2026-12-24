@@ -1,4 +1,5 @@
 import { isContinuous, lessonIds, lessons, stages } from "../course.js";
+import { FEWEST_TEST_KEYS, TEST_MINUTES, TEST_SOURCES, testLines } from "../data/timed-test.js";
 import { duration, h, segments } from "../dom.js";
 import { digits, stageName, t } from "../i18n.js";
 import { shuffled } from "../shuffle.js";
@@ -7,21 +8,17 @@ import { tick } from "../sound.js";
 import { accuracyOf, layouts, physicalCode, Typist, wordsPerMinute } from "../typist.js";
 import { guide, promptLine } from "./practice.js";
 
-const MINUTES = [1, 3, 5];
-const SOURCES = ["proverbs", "sentences", "articles"];
-const LINES_PER_MINUTE = 40;
 const choice = { minutes: 1, source: "proverbs" };
 
-function testLines({ source, minutes }) {
+function chosenLines({ source, minutes }) {
   const ids = lessonIds(stages.find(({ id }) => id === source));
-  const start = Math.floor(Math.random() * ids.length);
-  const lines = [...ids.slice(start), ...ids.slice(0, start)].flatMap((id) => lessons[id].lines);
-  return (isContinuous(ids[0]) ? lines : shuffled(lines)).slice(0, minutes * LINES_PER_MINUTE);
+  const arrange = isContinuous(ids[0]) ? (lines) => lines : shuffled;
+  return testLines(ids.map((id) => lessons[id]), minutes, arrange).map(({ text }) => text);
 }
 
 export function testView({ go, redraw }) {
   const limit = choice.minutes * 60000;
-  const typist = new Typist({ lines: testLines(choice), layout: state.settings.layout, wrongKey: state.settings.wrongKey });
+  const typist = new Typist({ lines: chosenLines(choice), layout: state.settings.layout, wrongKey: state.settings.wrongKey });
   let started = null;
   let result = null;
   let shift = false;
@@ -31,7 +28,7 @@ export function testView({ go, redraw }) {
   function finish() {
     const spent = limit - left();
     const { keys, misses } = typist;
-    result = { wpm: wordsPerMinute(keys, spent), accuracy: accuracyOf(keys, misses), complete: left() === 0, enough: keys >= 10 };
+    result = { wpm: wordsPerMinute(keys, spent), accuracy: accuracyOf(keys, misses), complete: left() === 0, enough: keys >= FEWEST_TEST_KEYS };
     const best = state.tests[choice.minutes];
     if (result.complete && result.enough && result.wpm > (best?.wpm || 0)) state.tests[choice.minutes] = { wpm: result.wpm, accuracy: result.accuracy };
     started = null;
@@ -54,15 +51,15 @@ export function testView({ go, redraw }) {
     h("div", { class: "test" },
       h("header", { class: "page-head" },
         h("h1", {}, t("timedTest")),
-        segments(t("course"), options(SOURCES, (id) => stageName(stages.find((stage) => stage.id === id))), choice.source, (value) => choose("source", value)),
-        segments(t("timedTest"), options(MINUTES, (minutes) => t("minutes", minutes)), choice.minutes, (value) => choose("minutes", value))),
+        segments(t("course"), options(TEST_SOURCES, (id) => stageName(stages.find((stage) => stage.id === id))), choice.source, (value) => choose("source", value)),
+        segments(t("timedTest"), options(TEST_MINUTES, (minutes) => t("minutes", minutes)), choice.minutes, (value) => choose("minutes", value))),
       h("section", { class: "test-panel" },
         h("div", { class: "test-clock" }, h("strong", { id: "clock" }, digits(duration(Math.ceil((result ? 0 : left()) / 1000) * 1000))), h("span", {}, result ? "" : t(started === null ? "clockStarts" : "clockRuns"))),
         result
           ? h("div", { class: "test-result" }, h("p", {}, result.enough ? t("testResult", result.wpm, result.accuracy) : t("testTooShort")), h("button", { class: "button light", onclick: () => go("test") }, t("newTest")))
           : h("div", { class: "test-lines" }, promptLine(typist), [1, 2, 3].map((ahead) => h("div", { class: "mon", lang: "mnw" }, typist.lines[typist.line + ahead] || ""))),
         !result && guide(typist, false)),
-      h("footer", { class: "test-best" }, h("b", {}, t("yourBest")), MINUTES.map(best)));
+      h("footer", { class: "test-best" }, h("b", {}, t("yourBest")), TEST_MINUTES.map(best)));
 
   return {
     nav: "test",

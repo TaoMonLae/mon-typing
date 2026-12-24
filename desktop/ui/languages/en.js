@@ -118,6 +118,7 @@ export default {
   openFile: "Open a file",
   fileSaved: "Saved. Keep the file where you can find it again.",
   fileNothingNew: "Everything in this file was already here.",
+  fileScores: "Added your key and test scores.",
   fileWrong: "This is not a Mon Typing progress file, so nothing changed.",
   fileNotSaved: "The file could not be saved. Try another folder.",
   fileAdded: ({ lessons, results }) =>

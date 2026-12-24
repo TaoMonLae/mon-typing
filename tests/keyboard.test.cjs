@@ -140,6 +140,7 @@ test("every link between pages leads somewhere", () => {
     "history",
     "keys",
     "test",
+    "own",
   ]);
   for (const page of PAGES) {
     const links = source(page).matchAll(/(?:href|src)="([^"]+)"/g);

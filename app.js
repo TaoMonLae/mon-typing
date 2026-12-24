@@ -15,7 +15,7 @@ const DRILL_REPEATS = 5;
 const HISTORY_ROWS = 50;
 const REMIND_AFTER = 10;
 const LARGEST_FILE = 5_000_000;
-const VIEWS = ["practice", "lessons", "results", "history", "keys"];
+const VIEWS = ["practice", "lessons", "results", "history", "keys", "own"];
 const BADGES = {
   first_complete: "firstLesson",
   acc_100: "perfect",
@@ -33,12 +33,14 @@ const prefs = {
   lineKeyboard: true,
   testMinutes: TEST_MINUTES[0],
   testSource: TEST_SOURCES[0],
-  passageKeyboard: window.matchMedia("(pointer: coarse)").matches,
+  passageKeyboard: onTouch(),
   ...read(STORAGE.settings, {}),
 };
 if (!Object.hasOwn(layouts, prefs.layout)) prefs.layout = "anonta";
 if (!Object.hasOwn(TEXT, prefs.language)) prefs.language = "en";
-if (!course.includes(prefs.lesson)) prefs.lesson = course[0];
+let ownLessons = mergeOwnLessons([], read(STORAGE.own, []));
+registerOwnLessons(ownLessons);
+if (!isLesson(prefs.lesson)) prefs.lesson = course[0];
 if (!TEST_MINUTES.includes(prefs.testMinutes))
   prefs.testMinutes = TEST_MINUTES[0];
 if (!TEST_SOURCES.includes(prefs.testSource))
@@ -54,7 +56,7 @@ let session;
 let text = "";
 let steps = [];
 let view = "practice";
-let shelfId = lessons[prefs.lesson].stage;
+let shelfId = stageOf(prefs.lesson)?.id ?? stages[0].id;
 let started = null;
 let lastKey = 0;
 let paused = false;
@@ -84,12 +86,15 @@ function say(node, key, content = t(key)) {
 
 const stageName = (stage) =>
   prefs.language === "mnw" ? stage.mon : stage.name;
-const lessonTitle = (id) => num(lessons[id].title);
+const lessonTitle = (id) =>
+  isOwn(id) ? lessons[id].title : num(lessons[id].title);
 
 function lessonName(id) {
   if (id === PRACTICE) return t("practiseMistakes");
   if (id === TEST) return t("timedTest");
   if (Object.hasOwn(OLD_LEVELS, id)) return OLD_LEVELS[id];
+  if (isOwn(id)) return `${t("myLessons")} · ${lessonTitle(id)}`;
+  if (OWN_ID.test(id)) return t("myLessons");
   return `${stageName(stageOf(id))} · ${lessonTitle(id)}`;
 }
 
@@ -123,7 +128,7 @@ function saveSettings() {
 
 function saveSession() {
   const untouched = !session.attempts && !session.index;
-  if (!course.includes(session.level) || untouched) return;
+  if (!isLesson(session.level) || untouched) return;
   if (session.finished.length === session.order.length)
     delete saves[session.level];
   else saves[session.level] = { ...session, ms: elapsed() };
@@ -158,8 +163,8 @@ function openLesson(id, fresh = false) {
   if (session) leaveSession();
   if (fresh) delete saves[id];
   session = saves[id] || newSession(id, prefs.shuffle);
-  if (course.includes(id)) {
-    shelfId = lessons[id].stage;
+  if (isLesson(id)) {
+    shelfId = stageOf(id)?.id ?? shelfId;
     if (prefs.lesson !== id) {
       prefs.lesson = id;
       saveSettings();
@@ -203,7 +208,13 @@ function show(name, focusHeading = name !== "practice") {
 function openView(name) {
   leaveSession();
   $("fileStatus").textContent = "";
+  $("ownStatus").hidden = $("ownLinkBox").hidden = true;
   show(name);
+}
+
+function openPlace(id) {
+  if (id === OWN) openView(OWN);
+  else openShelf(id);
 }
 
 function openShelf(id) {
@@ -224,7 +235,7 @@ function countDone(stage) {
 }
 
 function activePlace() {
-  if (view === "keys") return "keys";
+  if (view === "keys" || view === OWN) return view;
   if (view === "lessons") return shelfId;
   return isTest() && view !== "history" ? TEST : lessons[prefs.lesson].stage;
 }
@@ -242,6 +253,7 @@ function drawTools(container) {
       t(key),
     );
   container.replaceChildren(
+    tool(OWN, "myLessons", () => openView(OWN)),
     tool("keys", "myKeys", () => openView("keys")),
     tool(TEST, "timedTest", openTest),
   );
@@ -297,6 +309,7 @@ function drawStrip() {
   const practising = view === "practice";
   if (level === PRACTICE) say($("stageName"), "practiseMistakes");
   else if (level === TEST) say($("stageName"), "timedTest");
+  else if (isOwn(level)) say($("stageName"), "myLessons");
   else {
     $("stageName").lang = prefs.language;
     $("stageName").textContent = stageName(stageOf(level));
@@ -631,8 +644,8 @@ function recordResult() {
     progress[level]?.wpm || 0,
     ...historyRows.filter((row) => row.lesson === level).map((row) => row.wpm),
   );
-  const met =
-    level !== PRACTICE && reachesGoal(goalOf(level), { wpm, accuracy: acc });
+  const goal = goalOf(level);
+  const met = !!goal && reachesGoal(goal, { wpm, accuracy: acc });
   if (level !== PRACTICE) {
     progress[level] = {
       wpm: Math.max(wpm, progress[level]?.wpm || 0),
@@ -750,7 +763,7 @@ function putFirst(button) {
 function drawLessonResult(result) {
   const { level, order, ms } = session;
   const { wpm, acc, met } = result;
-  const goal = level === PRACTICE ? null : goalOf(level);
+  const goal = goalOf(level);
   if (met) say($("resultTitle"), "goalMet", t("goalMet")(lessonTitle(level)));
   else say($("resultTitle"), "lessonDone");
   say(
@@ -762,12 +775,14 @@ function drawLessonResult(result) {
   drawGoalMark("accuracyGoal", goal?.accuracy, acc, "%");
   sayRecord(result);
   $("resultAdvice").hidden = !goal || met;
-  $("next").replaceChildren(
-    el("span", { lang: prefs.language }, t("nextLesson")),
-    mon(lessonTitle(nextLesson(prefs.lesson))),
-  );
+  if (isOwn(prefs.lesson)) say($("next"), "myLessons");
+  else
+    $("next").replaceChildren(
+      el("span", { lang: prefs.language }, t("nextLesson")),
+      mon(lessonTitle(nextLesson(prefs.lesson))),
+    );
   $("retry").hidden = false;
-  putFirst(!goal || met ? $("next") : $("retry"));
+  putFirst(met || level === PRACTICE ? $("next") : $("retry"));
 }
 
 function drawTestResult(result) {
@@ -802,6 +817,34 @@ function sayFileStatus(key, content) {
   say($("fileStatus"), key, content);
 }
 
+function forgetProgress(id) {
+  delete progress[id];
+  delete saves[id];
+  write(STORAGE.progress, progress);
+  write(STORAGE.sessions, saves);
+}
+
+function useOwnLessons(own) {
+  ownLessons = own;
+  registerOwnLessons(own);
+  if (!isLesson(prefs.lesson)) {
+    prefs.lesson = course[0];
+    saveSettings();
+  }
+  if (!lessons[session.level]) {
+    session = saves[prefs.lesson] || newSession(prefs.lesson, prefs.shuffle);
+    started = null;
+    loadLine();
+  }
+  if (view === "results" && !session.result) show("practice");
+  else drawAll();
+}
+
+function keepOwnLessons(own) {
+  write(STORAGE.own, own);
+  useOwnLessons(own);
+}
+
 const everything = () => ({
   prefs,
   progress,
@@ -810,6 +853,7 @@ const everything = () => ({
   badges: read(STORAGE.badges, {}),
   keys: keyTallies,
   tests: testBests,
+  own: ownLessons,
 });
 
 async function saveProgressFile() {
@@ -828,7 +872,9 @@ function addProgress(contents) {
   replaceAll(keyTallies, merged.keys);
   replaceAll(testBests, merged.tests);
   historyRows = merged.rows;
+  ownLessons = merged.own;
   saveSettings();
+  write(STORAGE.own, ownLessons);
   write(STORAGE.keys, keyTallies);
   write(STORAGE.tests, testBests);
   write(STORAGE.progress, progress);
@@ -846,7 +892,8 @@ async function openProgressFile(file) {
     if (file.size > LARGEST_FILE) throw new Error("Too large");
     const added = addProgress(await file.text());
     show("history");
-    if (added.lessons || added.results)
+    if (added.own) sayFileStatus("fileOwn", num(t("fileOwn")(added)));
+    else if (added.lessons || added.results)
       sayFileStatus("fileAdded", num(t("fileAdded")(added)));
     else sayFileStatus(added.scores ? "fileScores" : "fileNothingNew");
   } catch {
@@ -958,6 +1005,7 @@ function drawAll() {
   if (view === "results") drawResults();
   if (view === "history") drawHistory();
   if (view === "keys") drawKeysPage(prefs.layout, layoutTallies());
+  if (view === OWN) drawOwnPage();
 }
 
 let audioContext;
@@ -1085,7 +1133,7 @@ function onEscape() {
   if (settingsOpen()) {
     closeSettings();
     $("openSettings").focus();
-  } else if (["lessons", "history", "keys"].includes(view)) backToLesson();
+  } else if (["lessons", "history", "keys", OWN].includes(view)) backToLesson();
   else if (view === "practice") (paused ? resume : pause)();
 }
 
@@ -1121,6 +1169,8 @@ function followOtherTab({ key, newValue }) {
   else if (key === STORAGE.history) historyRows = savedHistory();
   else if (key === STORAGE.keys) replaceAll(keyTallies, savedKeys());
   else if (key === STORAGE.tests) replaceAll(testBests, savedTests());
+  else if (key === STORAGE.own)
+    useOwnLessons(mergeOwnLessons([], read(STORAGE.own, [])));
   else if (key === STORAGE.progress) {
     replaceAll(progress, read(STORAGE.progress, {}));
     drawStages($("railStages"));
@@ -1130,7 +1180,10 @@ function followOtherTab({ key, newValue }) {
 
 function openHash() {
   const id = window.location.hash.slice(1);
-  if (id === "history" || id === "keys") {
+  if (id.startsWith(SHARE_MARK)) {
+    if (!session) openLesson(prefs.lesson);
+    openSharedLesson(id.slice(SHARE_MARK.length));
+  } else if (["history", "keys", OWN].includes(id)) {
     if (!session) openLesson(prefs.lesson);
     openView(id);
   } else if (id === TEST) openTest();
@@ -1148,6 +1201,7 @@ function openHash() {
 document.addEventListener("keydown", (event) => {
   if (event.metaKey || event.altKey || event.ctrlKey || event.isComposing)
     return;
+  if (event.target.matches?.("input, textarea")) return;
   if (event.code === "Escape") {
     onEscape();
     return;
@@ -1205,7 +1259,9 @@ setInterval(() => {
 }, 500);
 
 $("lesson").onclick = () =>
-  view === "lessons" ? backToLesson() : openShelf(lessons[prefs.lesson].stage);
+  view === "lessons" || view === OWN
+    ? backToLesson()
+    : openPlace(lessons[prefs.lesson].stage);
 $("openHistory").onclick = () =>
   view === "history" ? backToLesson() : openView("history");
 $("openSettings").onclick = toggleSettings;
@@ -1243,7 +1299,11 @@ $("toggleKeyboard").onclick = () => {
 $("restart").onclick = () => goToLine(session.index);
 $("pause").onclick = () => (paused ? resume : pause)();
 $("next").onclick = () =>
-  isTest() ? openTest() : openLesson(nextLesson(prefs.lesson));
+  isTest()
+    ? openTest()
+    : isOwn(prefs.lesson)
+      ? openView(OWN)
+      : openLesson(nextLesson(prefs.lesson));
 $("retry").onclick = () => openLesson(session.level, true);
 $("drill").onclick = startDrill;
 $("drillKeys").onclick = startKeyDrill;

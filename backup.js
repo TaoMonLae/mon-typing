@@ -34,7 +34,7 @@ const toProgress = ({ wpm, accuracy, met }) => ({
 });
 
 function packProgress(here) {
-  const { prefs, progress, saves, rows, badges, keys, tests } = here;
+  const { prefs, progress, saves, rows, badges, keys, tests, own } = here;
   return writeProgressFile({
     lesson: prefs.lesson,
     settings: mapValues(SHARED_SETTINGS, (name) => prefs[name]),
@@ -44,6 +44,7 @@ function packProgress(here) {
     websiteSessions: saves,
     keys,
     tests,
+    ownLessons: own,
   });
 }
 
@@ -59,10 +60,15 @@ function knownSettings(settings, prefs) {
 }
 
 function unpackProgress(contents, here) {
-  const file = readProgressFile(contents, { course, isLesson: isKnownLesson });
+  const file = readProgressFile(contents, {
+    canBeFinished,
+    isLesson: isKnownLesson,
+  });
   const { prefs, progress, saves, rows, badges } = here;
   const keys = mergeKeys(here.keys, file.keys);
   const tests = mergeTests(here.tests, file.tests);
+  const own = mergeOwnLessons(here.own, file.ownLessons);
+  registerOwnLessons(own);
   const fresh = !Object.keys(progress).length && !rows.length;
   const finished = mergeFinished(
     mapValues(progress, toSharedScore),
@@ -79,12 +85,13 @@ function unpackProgress(contents, here) {
       ? {
           ...prefs,
           ...knownSettings(file.settings, prefs),
-          lesson: file.lesson ?? prefs.lesson,
+          lesson: isLesson(file.lesson) ? file.lesson : prefs.lesson,
         }
       : prefs,
     progress: mapValues(finished, toProgress),
     saves: mergeSessions(saves, usableSessions(file.websiteSessions)),
     rows: results.map(toRow),
+    own,
     keys,
     tests,
     badges: {
@@ -99,6 +106,7 @@ function unpackProgress(contents, here) {
       lessons: countNew(progress, finished),
       results: results.filter(({ at, lesson }) => !times.has(`${at} ${lesson}`))
         .length,
+      own: own.length - here.own.length,
       scores: !isSame(keys, here.keys) || !isSame(tests, here.tests),
     },
   };
@@ -113,12 +121,13 @@ function download(file) {
   setTimeout(() => URL.revokeObjectURL(link.href), 60000);
 }
 
+const onTouch = () => window.matchMedia("(pointer: coarse)").matches;
+
 async function handOver(contents) {
   const file = new File([contents], progressFileName(), {
     type: "application/json",
   });
-  const onTouch = window.matchMedia("(pointer: coarse)").matches;
-  if (onTouch && navigator.canShare?.({ files: [file] })) {
+  if (onTouch() && navigator.canShare?.({ files: [file] })) {
     try {
       await navigator.share({ files: [file] });
       return true;

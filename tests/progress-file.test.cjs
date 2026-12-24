@@ -4,12 +4,12 @@ const { readFileSync } = require("node:fs");
 const { join } = require("node:path");
 const { runInNewContext } = require("node:vm");
 
-const FILES = ["store.js", "keymaps.js", "lessons.js", "text.js", "progress-file.js", "goals.js", "key-stats.js", "timed-test.js", "course.js", "backup.js"];
+const FILES = ["store.js", "keymaps.js", "lessons.js", "text.js", "progress-file.js", "goals.js", "key-stats.js", "timed-test.js", "mon-text.js", "own-lessons.js", "course.js", "backup.js"];
 const scripts = FILES.map((name) =>
   readFileSync(join(__dirname, "..", name), "utf8"),
 );
-const exported = "({ packProgress, unpackProgress, newSession, course, lessons })";
-const { packProgress, unpackProgress, newSession, course, lessons } =
+const exported = "({ packProgress, unpackProgress, newSession, course, lessons, makeOwnLesson, registerOwnLessons })";
+const { packProgress, unpackProgress, newSession, course, lessons, makeOwnLesson, registerOwnLessons } =
   runInNewContext(
     [
       'const THEME_KEY = "theme"; const BADGES = { first_complete: "", wpm_30: "" };',
@@ -28,7 +28,7 @@ const prefs = {
   upper: true,
   lesson: course[0],
 };
-const empty = () => ({ prefs, progress: {}, saves: {}, rows: [], badges: {}, keys: {}, tests: {} });
+const empty = () => ({ prefs, progress: {}, saves: {}, rows: [], badges: {}, keys: {}, tests: {}, own: [] });
 const row = (lesson, day, wpm = 20) => ({
   lesson,
   dt: `2026-12-${day}T10:00:00.000Z`,
@@ -45,12 +45,13 @@ const learner = () => ({
   badges: { first_complete: true },
   keys: { a1: { က: { hits: 9, misses: 1, recent: "1110", typed: { ခ: 1 } } } },
   tests: { 1: { wpm: 22, accuracy: 96 } },
+  own: [],
 });
 
 test("a progress file brings everything back to an empty browser", () => {
   const { added, ...restored } = plain(unpackProgress(packProgress(learner()), empty()));
   assert.deepEqual(restored, plain(learner()));
-  assert.deepEqual(added, { lessons: 2, results: 2, scores: true });
+  assert.deepEqual(added, { lessons: 2, results: 2, own: 0, scores: true });
 });
 
 test("opening a file keeps better scores and adds nothing twice", () => {
@@ -66,8 +67,27 @@ test("opening a file keeps better scores and adds nothing twice", () => {
   assert.deepEqual(once.rows.map(({ lesson }) => lesson), ["alphabet-1", "vowels-2", "words-1"]);
   assert.equal(once.prefs.layout, "anonta");
   const twice = plain(unpackProgress(file, once));
-  assert.deepEqual(twice.added, { lessons: 0, results: 0, scores: false });
+  assert.deepEqual(twice.added, { lessons: 0, results: 0, own: 0, scores: false });
   assert.deepEqual(twice.rows, once.rows);
+});
+
+test("a teacher's own lessons travel with their results", () => {
+  const own = makeOwnLesson("ဍုၚ်မန်", "မန် ကေုာံ ဗၟာ\nဍုၚ် ကေုာံ ကွာန်");
+  registerOwnLessons([own]);
+  const session = { ...newSession(own.id), index: 1, finished: [0], attempts: 9 };
+  const teacher = {
+    ...empty(),
+    prefs: { ...prefs, lesson: own.id },
+    progress: { [own.id]: { wpm: 30, acc: 97 } },
+    saves: { [own.id]: session },
+    rows: [row(own.id, 23, 30)],
+    own: [own],
+  };
+  const file = packProgress(teacher);
+  registerOwnLessons([]);
+  const { added, ...restored } = plain(unpackProgress(file, empty()));
+  assert.deepEqual(restored, plain(teacher));
+  assert.equal(added.own, 1);
 });
 
 test("other files are refused", () => {
@@ -86,6 +106,7 @@ test("damaged parts of a file are left out", () => {
     results: [null, {}, { lesson: "alphabet-1", wpm: 5, accuracy: 90, at: "soon" }, { lesson: "gone", wpm: 5, accuracy: 90, at: "2026-12-01" }],
     keys: { anonta: { က: { hits: -1, misses: 0 }, x: { hits: 1, misses: 0 } }, gone: { က: { hits: 1, misses: 0 } } },
     tests: { 1: { wpm: "fast", accuracy: 9 }, 9: { wpm: 90, accuracy: 9 } },
+    ownLessons: [null, { title: 5, lines: ["မန်"] }, { title: "x", lines: ["hello"] }, { title: "x", lines: "မန်" }],
     badges: ["__proto__", "wpm_30", 7],
     websiteSessions: {
       "alphabet-1": { order: [0, 0, 1], index: 9 },
@@ -93,10 +114,10 @@ test("damaged parts of a file are left out", () => {
       "alphabet-3": { ...newSession("alphabet-3"), ms: -5 },
     },
   });
-  const { prefs: kept, progress, rows, badges, saves, keys, tests } = plain(unpackProgress(file, empty()));
+  const { prefs: kept, progress, rows, badges, saves, keys, tests, own } = plain(unpackProgress(file, empty()));
   assert.deepEqual(kept, prefs);
   assert.deepEqual(progress, { "alphabet-1": { wpm: 999, acc: 0 } });
-  assert.deepEqual([rows, keys, tests], [[], {}, {}]);
+  assert.deepEqual([rows, keys, tests, own], [[], {}, {}, []]);
   assert.deepEqual(badges, { wpm_30: true });
   assert.deepEqual(Object.keys(saves), ["alphabet-2"]);
   assert.deepEqual(saves["alphabet-2"].errors, [{ line: 0, at: 1 }]);

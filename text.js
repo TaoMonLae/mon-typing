@@ -64,6 +64,42 @@ const TEXT = {
     goalMet: (title) => `You met the goal for ${title}`,
     goalReached: "Goal met",
     keepGoing: "Try it again to reach the goal.",
+    myLessons: "My lessons",
+    myLessonsNote:
+      "Paste Mon text and type it as a lesson. Lessons stay in this browser. To give one to someone else, copy its link.",
+    newLesson: "New lesson",
+    editLesson: "Change this lesson",
+    ownTitle: "Title",
+    ownTitleNote: "You can leave this empty.",
+    ownText: "Mon text, in Unicode",
+    ownPreview: "What learners will type",
+    ownNoMon: "There is no Mon text here that the keyboards can type.",
+    ownTooLong: (size, most) =>
+      `This text is too long: ${size} characters. Keep it under ${most}, or make two lessons.`,
+    ownLeftOut: (glyphs) =>
+      `Left out, because a Mon keyboard can’t type them: ${glyphs}`,
+    ownDoubtful: (count) =>
+      count === 1
+        ? "One line may have letters in the wrong order. It is marked."
+        : `${count} lines may have letters in the wrong order. They are marked.`,
+    saveAndStart: "Save and start",
+    save: "Save",
+    cancel: "Cancel",
+    ownSaved: "Saved.",
+    ownDeleted: "Deleted.",
+    ownFull: "There is no room for more lessons. Delete one first.",
+    copyLink: "Copy link",
+    linkCopied: "Link copied. Anyone who has it can read and type this lesson.",
+    linkReady: "Copy this link. Anyone who has it can read and type this lesson.",
+    linkBroken: "This lesson link is damaged. Ask for it again.",
+    edit: "Change",
+    delete: "Delete",
+    deleteForGood: "Delete lesson",
+    keepIt: "Keep it",
+    offerNote: "Someone shared this lesson with you",
+    offerDecline: "Not now",
+    fileOwn: ({ own, lessons: finished, results }) =>
+      `Added ${own} ${own === 1 ? "lesson" : "lessons"} to My lessons, ${finished} finished ${finished === 1 ? "lesson" : "lessons"} and ${results} ${results === 1 ? "result" : "results"}.`,
     timedTest: "Timed test",
     textFrom: "Text from",
     minutes: (count) => `${count} min`,

@@ -1,5 +1,6 @@
 const PRACTICE = "practice";
 const TEST = "test";
+const OWN = "own";
 const CONTINUOUS = ["paragraphs", "articles"];
 const HISTORY_LIMIT = 200;
 
@@ -8,6 +9,9 @@ const course = stages.flatMap(lessonIds);
 const stageById = (id) => stages.find((stage) => stage.id === id);
 const stageOf = (id) => stageById(lessons[id].stage);
 const isContinuous = (id) => CONTINUOUS.includes(lessons[id].stage);
+const isOwn = (id) => lessons[id]?.stage === OWN;
+const isLesson = (id) => course.includes(id) || isOwn(id);
+const keepsOrder = (id) => isContinuous(id) || isOwn(id);
 const isIndexed = (stage) =>
   stage.groups.length > 1 && stage.groups.every(({ name }) => name.length < 5);
 const nextLesson = (id) => course[(course.indexOf(id) + 1) % course.length];
@@ -25,7 +29,7 @@ function newSession(id, shuffle) {
   const order = lessons[id].lines.map((_, i) => i);
   return {
     level: id,
-    order: shuffle && !isContinuous(id) ? shuffled(order) : order,
+    order: shuffle && !keepsOrder(id) ? shuffled(order) : order,
     index: 0,
     pos: 0,
     finished: [],
@@ -93,7 +97,7 @@ function cleanSession(saved, id) {
 
 function usableSessions(stored) {
   const sessions = {};
-  for (const id of course) {
+  for (const id of Object.keys(lessons).filter(isLesson)) {
     if (!Array.isArray(stored?.[id]?.order)) continue;
     const saved = withAddedLines(stored[id], id);
     if (isUsable(saved, id)) sessions[id] = cleanSession(saved, id);
@@ -103,8 +107,9 @@ function usableSessions(stored) {
 
 const savedSessions = () => usableSessions(read(STORAGE.sessions, {}));
 
+const canBeFinished = (id) => course.includes(id) || OWN_ID.test(id);
 const isKnownLesson = (id) =>
-  id === PRACTICE || Object.hasOwn(OLD_LEVELS, id) || course.includes(id);
+  id === PRACTICE || Object.hasOwn(OLD_LEVELS, id) || canBeFinished(id);
 
 function savedHistory() {
   const rows = read(STORAGE.history, []);

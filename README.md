@@ -47,7 +47,11 @@ To link to one stage or lesson, add its id: `practice.html#words` or `practice.h
 
 The website's address is [montypingtutor.com](https://montypingtutor.com/). The pages name it in their link preview tags, so change them if it ever moves.
 
-To put it online, upload the `.html`, `.css`, `.js`, `.php` and `.webmanifest` files in this folder, with `fonts` and `images`, and `downloads` once the app is out. The other folders are not part of the website. The host needs PHP 8.1 or later for the download count. Everything else works without it.
+The website is hosted on Hostinger, which publishes the `main` branch from GitHub. A change is online soon after it is merged into `main`. `.htaccess` keeps the folders that are not part of the website, such as `desktop` and `corpus`, off the internet, and sends `www` to the main address. The host needs PHP 8.1 or later for the download count. Everything else works without it.
+
+### Search engines
+
+`robots.txt` lets search engines read the website and points them to `sitemap.xml`, which lists every page. When you add a page, add its address to `sitemap.xml`. The checks fail if one is missing.
 
 ### Goals, weak keys and timed tests
 
@@ -68,9 +72,12 @@ Learners can save their progress to a file and open it in another browser or in 
 1. Put the `.dmg` in a `downloads` folder beside the pages, with no spaces in its name, such as `downloads/Mon-Typing-1.0.dmg`. Git ignores this folder.
 2. Fill in the file, version and size in `release.js`.
 3. Update the sentences in `index.html` and `about.html` that say the app is still being built.
-4. Run `node tools/build-offline.cjs` and upload the website.
+4. Run `node tools/build-offline.cjs` and merge the changes into `main`.
+5. When the website is updated, put the `downloads` folder in `public_html` with Hostinger's File Manager.
 
-`download-count.php` adds one to the day's number each time someone presses Download on this website. It keeps `mon-typing-downloads.json` one folder above the website, so uploading the website again never resets the count and nobody can open the file. The file holds dates and numbers only. If the count can't be reached, the page hides the number and the download still works.
+Hostinger empties `public_html` each time it publishes `main`, so repeat step 5 after every merge.
+
+`download-count.php` adds one to the day's number each time someone presses Download on this website. It keeps `mon-typing-downloads.json` one folder above the website, so publishing the website again never resets the count and nobody can open the file. The file holds dates and numbers only. If the count can't be reached, the page hides the number and the download still works.
 
 To try it on your computer, run `php -S localhost:8000`.
 
@@ -147,6 +154,7 @@ They are in `desktop/ui/languages/mnw.js`.
 | `scroll.js` | The scrolling animations on the landing page |
 | `dom.js`, `store.js`, `keyboard.js`, `theme.js`, `styles.css` | What the tutor and the other pages share, including the light and dark colours |
 | `desktop` | The Mac app, built with Tauri 2 |
+| `robots.txt`, `sitemap.xml`, `.htaccess` | What search engines read, and the settings for the web host |
 | `offline.js`, `sw.js`, `app.webmanifest` | Working without internet, and the home screen icon |
 | `keys-page.js`, `own-page.js` | The My keys and My lessons pages |
 | `mon-text.js`, `own-lessons.js` | Cleaning pasted Mon text, and saving and sharing lessons made from it |

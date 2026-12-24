@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /download-count.php
+
+Sitemap: https://montypingtutor.com/sitemap.xml

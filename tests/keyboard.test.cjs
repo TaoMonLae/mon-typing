@@ -96,6 +96,22 @@ test("lessons hold clean Mon text", () => {
   }
 });
 
+test("vowels are practised before the words and texts that use them", () => {
+  const vowelsIn = (stage) => {
+    const counts = {};
+    for (const lesson of Object.values(lessons)) {
+      if (lesson.stage !== stage) continue;
+      for (const [, vowel] of lesson.lines.join("\n").matchAll(/[က-အၐ-ၝျ-ှၞ-ၠ]([ါ-ံး]+)/gu))
+        counts[vowel] = (counts[vowel] || 0) + 1;
+    }
+    return counts;
+  };
+  const taught = vowelsIn("vowels");
+  for (const stage of ["words", "proverbs", "sentences", "paragraphs", "articles"])
+    for (const [vowel, times] of Object.entries(vowelsIn(stage)))
+      if (times >= 10) assert.ok(taught[vowel], stage + " uses က" + vowel + " with no vowel lesson");
+});
+
 test("alphabet lessons cover all 35 letters", () => {
   const text = Object.keys(lessons)
     .filter((id) => id.startsWith("alphabet"))

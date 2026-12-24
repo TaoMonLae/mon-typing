@@ -33,6 +33,8 @@ export function settingsView({ applySettings }) {
         h("p", {}, t("creditBook")),
         h("button", { class: "credit", onclick: () => openLink("https://mnw.wikipedia.org/") }, t("creditWiki")),
         h("button", { class: "credit", onclick: () => openLink("https://mnw.wiktionary.org/") }, t("creditDictionary")),
-        h("button", { class: "credit", onclick: () => openLink("https://keyman.com/keyboards/mon_anonta") }, t("creditKeyboard")))),
+        h("button", { class: "credit", onclick: () => openLink("https://keyman.com/keyboards/mon_anonta") }, t("creditKeyboard")),
+        h("button", { class: "credit", onclick: () => openLink("https://www.facebook.com/zinbo.design") }, t("creditFont")),
+        h("button", { class: "credit", onclick: () => openLink("https://taomonlae.dev/") }, t("creditMaker")))),
   };
 }

@@ -18,7 +18,7 @@ const canType = (text) => [...text].every((glyph) => typable.has(glyph));
 const LETTERS = [..."ကခဂဃၚစဆဇၛညဋဌဍဎဏတထဒဓနပဖဗဘမယရလဝသဟဠၜအၝ"];
 const CLUSTER = /[က-ဪဿၐ-ၝ](?:္[က-အၐ-ၝ])*[ါ-း်-ှၞ-ၠ]*/gu;
 const MEDIALS = "ျ-ှၞ-ၠ";
-const BROKEN = /([ါ-း်-ှၞ-ၠ])\1|[ုူ][ိီ]|[ေဲးံ][ိီုူ]|[ါာ][ေိီုူ]|[ိ-ူ]်|(?<!ၚ)[ါ-း်-ှၞ-ၠ]္|(?<!ၚ)်္|(?:^|\s)[ါ-ှၞ-ၠ]/u;
+const BROKEN = /([ါ-း်-ှၞ-ၠ])\1|[ုူ][ိီ]|ေ(?!ုာံ)[ိီုူ]|[ဲးံ][ိီုူ]|[ါာ][ေိီုူ]|[ိ-ူ]်|(?<!ၚ)[ါ-း်-ှၞ-ၠ]္|(?<!ၚ)်္|(?:^|\s)[ါ-ှၞ-ၠ]/u;
 const CRUDE = /(?<![က-အၐ-ၝ])လိၚ်|ပထောၚ်သအိက်|မေထုန်/u;
 
 const tidy = (text) =>
@@ -166,13 +166,21 @@ add("vowels", "", "သွဵုမန် ၁၂", [
   row(spread(TWELVE.split(" "), 5)),
 ]);
 add("vowels", "", "က ကာ ကိ", [
-  "က ကာ ကိ ကီ ကု ကူ ကေ ကဲ ကော ကဴ ကံ ကး",
+  "က ကာ ကိ ကဳ ကု ကူ ကေ ကဲ ကော ကဴ ကံ ကး",
   "ခ ခါ ခိ ခဳ ခု ခူ ခေ ခဲ ခေါ ခဴ ခံ ခး",
-  "ဂ ဂါ ဂိ ဂဳ ဂု ဂူ ဂေ ဂဲ ဂော ဂဴ ဂံ ဂး",
+  "ဂ ဂါ ဂိ ဂဳ ဂု ဂူ ဂေ ဂဲ ဂေါ ဂဴ ဂံ ဂး",
   "စ စာ စိ စဳ စု စူ စေ စဲ စော စဴ စံ စး",
 ]);
 const plain = (s) =>
   s.replace(new RegExp("^.(?:္.)*[" + MEDIALS + "]*", "u"), "");
+const hasVowel = (shapes) => (text) =>
+  (text.match(CLUSTER) || []).some((s) => shapes.includes(plain(s)));
+const sayingsWith = (shapes) =>
+  proverbs
+    .map((p) => p.text)
+    .filter((text) => hasVowel(shapes)(text) && text.length < 30)
+    .sort((a, b) => a.length - b.length)
+    .slice(0, 2);
 for (const shapes of [
   ["ာ", "ါ"],
   ["ိ"],
@@ -201,19 +209,52 @@ for (const shapes of [
       ),
     ),
   ].sort(byLetterOf);
-  const has = (text) =>
-    (text.match(CLUSTER) || []).some((s) => shapes.includes(plain(s)));
+  const has = hasVowel(shapes);
   const examples = wordsWith((w) => has(w) && w.length > 2 && w.length < 8, 12);
-  const sayings = proverbs
-    .filter((p) => has(p.text) && p.text.length < 30)
-    .sort((a, b) => a.text.length - b.text.length)
-    .slice(0, 2);
   add("vowels", "", row(shapes.map((s) => (s === "ါ" ? "ဂါ" : s === "ေါ" ? "ခေါ" : "က" + s))), [
     ...chunk(drills.slice(0, 20), 10, 4).map(row),
     ...chunk(examples, 6, 3).map(row),
-    ...sayings.map((p) => p.text),
+    ...sayingsWith(shapes),
   ]);
 }
+for (const [title, shape, lines] of [
+  ["ကာံ", "ာံ", [
+    "ကာံ စာံ ဍာံ တာံ နာံ မာံ ယာံ ရာံ လာံ သာံ",
+    "ကျာံ ဂြာံ ဂွာံ စၞာံ ဒ္စာံ သၞာံ",
+    "ဂတာံ စၞာံ ဗတာံ သၞာံ အနာံ အယာံ",
+  ]],
+  ["ကုံ", "ုံ", [
+    "ကုံ ဂုံ စုံ တုံ ထုံ ဒုံ ပုံ ဘုံ လုံ အုံ",
+    "ဂြုံ ဇြုံ တြုံ မၞုံ ရုံ သ္တုံ",
+    "ဂအုံ ဇြုံ တြုံ ဒတုံ မၞုံ အလုံ",
+  ]],
+  ["ကောဲ", "ောဲ", [
+    "ကောဲ စောဲ တောဲ ရောဲ လောဲ သောဲ",
+    "ချောဲ ဂၠောဲ တ္ၜောဲ ပြောဲ မ္ၚောဲ သ္ၚောဲ",
+    "စောဲ ဇမ္ၚောဲ တောဲလောဲ လောဲလောဲ လောဲသွာ သ္ၚောဲ",
+  ]],
+  ["ခေါဲ", "ေါဲ", [
+    "ပေါ ပေါဲ ပေါ ပေါဲ ပေါ ပေါဲ",
+    "ခပေါဲ ဂပေါဲ ပေါဲ လပေါဲ",
+    "ဒက်ခပေါဲ ပေါဲကျာ် ပေါဲဇာတ် ပေါဲသဘၚ်",
+  ]],
+  ["ကိုဲ", "ိုဲ", [
+    "ပို ပိုဲ ပို ပိုဲ ပို ပိုဲ",
+    "ပိုဲ ယှိုဲ ဟိုဲ ၝိုဲ",
+    "ဂကူပိုဲ ပိုဲဏအ် ပိုဲတအ် မန်ပိုဲ",
+  ]],
+  ["ကေုာံ", "ေုာံ", [
+    "ကော ကောံ ကေုာံ ကော ကောံ ကေုာံ",
+    "ကုံ ကာံ ကေုာံ ကုံ ကာံ ကေုာံ",
+    "ဍုၚ် ကေုာံ ကွာန်",
+    "မန် ကေုာံ ဗၟာ",
+    "ဝၚ် ကေုာံ လိက်ပတ်",
+    "သိပ္ပံ ကေုာံ သဘာဝ",
+    "ဟိုတ် ကေုာံ ဖဵု",
+    "အခိၚ် ကေုာံ ဒၞာဲ",
+  ]],
+])
+  add("vowels", "", title, [...lines, ...sayingsWith([shape])]);
 add("vowels", "", "ဣ ဥ ဨ ဩ", [
   "ဣ ဥ ဨ ဩ ဣ ဥ ဨ ဩ",
   ...["ဣ", "ဥ", "ဨ", "ဩ"].map((v) =>

@@ -11,7 +11,7 @@ Mon Typing is a typing tutor for the Mon language (ဘာသာမန်). It sh
 
 There are two versions, and both use the same lessons:
 
-- **Web:** opens in a browser, with an English or Mon interface.
+- **Web:** opens in a browser, with an English or Mon interface, in light or dark.
 - **Mac:** a desktop app with an English or Mon interface. It is still in development and has no public download yet. Windows is planned next.
 
 ![The first screen of the Mac app, where you choose a keyboard](docs/first-run.webp)
@@ -102,7 +102,8 @@ They are in `desktop/ui/languages/mnw.js`.
 | `index.html`, `about.html`, `terms.html`, `privacy.html` | The website pages, styled by `site.css` |
 | `practice.html`, `practice.css` | The online tutor |
 | `app.js`, `board.js`, `course.js`, `text.js` | The tutor: screens, keyboard, saved progress and labels |
-| `dom.js`, `store.js`, `keyboard.js`, `styles.css` | What the tutor and the other pages share |
+| `scroll.js` | The scrolling animations on the landing page |
+| `dom.js`, `store.js`, `keyboard.js`, `theme.js`, `styles.css` | What the tutor and the other pages share, including the light and dark colours |
 | `desktop` | The Mac app, built with Tauri 2 |
 | `lessons.js`, `keymaps.js` | The lessons and keyboard layouts both versions share |
 | `corpus` | The Mon texts the lessons are built from |

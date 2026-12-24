@@ -11,27 +11,139 @@
 :root {
   --ink: #1e1a16;
   --muted: #5b5145;
-  --amber: #f5a81c;
-  --amber-deep: #e39110;
-  --amber-pale: #ffe3ab;
-  --amber-ink: #33230a;
+  --faint: #655b4e;
+  --waiting: #cdbfa5;
   --accent: #875000;
-  --cue: #1e1a16;
-  --on-cue: #ffc24a;
-  --error: #a73336;
-  --error-pale: #ffe5e0;
+  --typed: #875000;
   --paper: #fff;
+  --raised: #fff;
   --wash: #faf6ee;
   --stone: #f1ebde;
   --stone-deep: #e2d8c5;
   --line: #e2d8c5;
+  --outline: #cfc4ae;
+  --track: #ded4c1;
+  --track-hover: #c4b28f;
+  --off: #8a7e6d;
+  --well: #e2d8c5;
+  --amber: #f5a81c;
+  --amber-deep: #e39110;
+  --on-amber: #1e1a16;
+  --tint: #ffe3ab;
+  --tint-edge: #e3b65c;
+  --on-tint: #4a2c00;
+  --stage: #f5a81c;
+  --on-stage: #1e1a16;
+  --stage-soft: #33230a;
+  --panel: #f5a81c;
+  --on-panel: #1e1a16;
+  --panel-soft: #33230a;
+  --panel-hover: #ffc24a;
+  --panel-well: #dd930f;
+  --strong: #1e1a16;
+  --on-strong: #fff;
+  --strong-hover: #3a332b;
+  --night: #1e1a16;
+  --cue: #1e1a16;
+  --cue-edge: #000;
+  --on-cue: #ffc24a;
+  --error: #a73336;
+  --error-edge: #74191d;
+  --error-pale: #ffe5e0;
+  --on-error-pale: #a73336;
+  --on-error: #fff;
+  --quiet-key: #fbf8f1;
+  --quiet-edge: #d8cebb;
+  --key-soft: #4e463b;
+  --space-key: #fff;
+  --space-edge: #d3c9b6;
+  --little: #fce0e2;
+  --little-edge: #dfb8bf;
+  --ring: #ffedcb;
+  --ring-edge: #dfc99f;
+  --middle: #daf2df;
+  --middle-edge: #aaccb5;
+  --left-index: #d8ebff;
+  --left-index-edge: #abc8e2;
+  --right-index: #e6e1ff;
+  --right-index-edge: #c3b9e3;
+  --hand: #fff;
+  --hand-edge: #a39784;
+  --shadow: rgb(30 26 22 / 0.18);
   --text: MyanSans, MonFallback, sans-serif;
+  color-scheme: light;
   font: 16px/1.5 var(--text);
   font-synthesis: none;
   color: var(--ink);
   background: var(--paper);
   accent-color: var(--accent);
   -webkit-text-size-adjust: 100%;
+}
+:root[data-theme="dark"] {
+  --ink: #faf5ea;
+  --muted: #bdb09d;
+  --faint: #bdb09d;
+  --waiting: #756755;
+  --accent: #ffc04d;
+  --typed: #ffc04d;
+  --paper: #17130f;
+  --raised: #4a3f34;
+  --wash: #1e1915;
+  --stone: #28221c;
+  --stone-deep: #40372e;
+  --line: #362e26;
+  --outline: #64574a;
+  --track: #584c3e;
+  --track-hover: #85786a;
+  --off: #85786a;
+  --well: #17130f;
+  --amber-deep: #ffc04d;
+  --tint: #4d3508;
+  --tint-edge: #7a5510;
+  --on-tint: #ffdc93;
+  --stage: #17130f;
+  --on-stage: #faf5ea;
+  --stage-soft: #e3cfa6;
+  --panel: #3a2a0c;
+  --on-panel: #fdf3de;
+  --panel-soft: #e3cfa6;
+  --panel-hover: #4d3a16;
+  --panel-well: #241a07;
+  --strong: #f5a81c;
+  --on-strong: #1e1a16;
+  --strong-hover: #ffc04d;
+  --night: #28221c;
+  --cue: #f5a81c;
+  --cue-edge: #a86d00;
+  --on-cue: #1e1a16;
+  --error: #ff8a80;
+  --error-edge: #b34a43;
+  --error-pale: #5a2323;
+  --on-error-pale: #ffc4be;
+  --on-error: #2b0705;
+  --quiet-key: #302821;
+  --quiet-edge: #1d1813;
+  --key-soft: #e9dfcc;
+  --space-key: #40372e;
+  --space-edge: #28211a;
+  --little: #7e3d4a;
+  --little-edge: #562732;
+  --ring: #6b5324;
+  --ring-edge: #483715;
+  --middle: #2f6742;
+  --middle-edge: #1e462b;
+  --left-index: #2f5a87;
+  --left-index-edge: #1f3e60;
+  --right-index: #54488f;
+  --right-index-edge: #393066;
+  --hand: #40372e;
+  --hand-edge: #93846f;
+  --shadow: rgb(0 0 0 / 0.5);
+  color-scheme: dark;
+}
+:root:not([data-theme="dark"]) .in-dark,
+:root[data-theme="dark"] .in-light {
+  display: none;
 }
 * {
   box-sizing: border-box;
@@ -78,8 +190,8 @@ a:hover {
   color: var(--ink);
 }
 ::selection {
-  background: var(--amber-pale);
-  color: var(--ink);
+  background: var(--tint);
+  color: var(--on-tint);
 }
 button {
   border: 0;
@@ -122,30 +234,31 @@ button {
 }
 .button.primary {
   background: var(--amber);
+  color: var(--on-amber);
 }
 .button.primary:hover {
   background: var(--amber-deep);
 }
 .button.dark {
-  background: var(--ink);
-  color: #fff;
+  background: var(--strong);
+  color: var(--on-strong);
 }
 .button.dark:hover {
-  background: #3a332b;
+  background: var(--strong-hover);
 }
 .button.danger {
   background: var(--error);
-  color: #fff;
+  color: var(--on-error);
 }
 .button.danger:hover {
-  background: #8c2529;
+  background: var(--error-edge);
 }
 .segmented {
   display: inline-flex;
   gap: 3px;
   padding: 3px;
   border-radius: 12px;
-  background: var(--stone-deep);
+  background: var(--well);
 }
 .segmented button {
   min-height: 38px;
@@ -155,11 +268,11 @@ button {
   white-space: nowrap;
 }
 .segmented [aria-pressed="true"] {
-  background: var(--paper);
+  background: var(--raised);
 }
 .key {
-  --face: #fbf8f1;
-  --edge: #d8cebb;
+  --face: var(--quiet-key);
+  --edge: var(--quiet-edge);
   background: var(--face);
   color: var(--ink);
   box-shadow: inset 0 -4px 0 var(--edge);
@@ -167,40 +280,70 @@ button {
 }
 .finger-LP,
 .finger-RP {
-  --face: #fce0e2;
-  --edge: #dfb8bf;
+  --face: var(--little);
+  --edge: var(--little-edge);
 }
 .finger-LR,
 .finger-RR {
-  --face: #ffedcb;
-  --edge: #dfc99f;
+  --face: var(--ring);
+  --edge: var(--ring-edge);
 }
 .finger-LM,
 .finger-RM {
-  --face: #daf2df;
-  --edge: #aaccb5;
+  --face: var(--middle);
+  --edge: var(--middle-edge);
 }
 .finger-LI {
-  --face: #d8ebff;
-  --edge: #abc8e2;
+  --face: var(--left-index);
+  --edge: var(--left-index-edge);
 }
 .finger-RI {
-  --face: #e6e1ff;
-  --edge: #c3b9e3;
+  --face: var(--right-index);
+  --edge: var(--right-index-edge);
 }
 .finger-TH {
-  --face: #fff;
-  --edge: #d3c9b6;
+  --face: var(--space-key);
+  --edge: var(--space-edge);
 }
 .key.active {
   --face: var(--cue);
-  --edge: #000;
+  --edge: var(--cue-edge);
   color: var(--on-cue);
 }
 .key.miss {
   --face: var(--error);
-  --edge: #74191d;
-  color: #fff;
+  --edge: var(--error-edge);
+  color: var(--on-error);
+}
+.theme-switch {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 10px;
+  color: inherit;
+}
+:root[data-theme="dark"] .moon,
+:root:not([data-theme="dark"]) .sun {
+  display: none;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  mix-blend-mode: normal;
+  animation: none;
+}
+::view-transition-new(root) {
+  animation: theme-spread 0.55s cubic-bezier(0.3, 0, 0.1, 1);
+}
+@keyframes theme-spread {
+  from {
+    clip-path: circle(0 at var(--switch-x) var(--switch-y));
+  }
+  to {
+    clip-path: circle(150vmax at var(--switch-x) var(--switch-y));
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   * {

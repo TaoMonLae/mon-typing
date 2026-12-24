@@ -23,6 +23,7 @@ const TEXT = {
     hideKeyboard: "Hide keyboard",
     hands: "Hands beside the keyboard",
     shiftLetters: "Shift letters on keys",
+    darkMode: "Dark mode",
     sounds: "Key sounds",
     shuffle: "Shuffle lines",
     shuffleNote:
@@ -86,6 +87,7 @@ const TEXT = {
     hideKeyboard: "ကၠေံကဳဗုက်",
     hands: "နဲထ္ၜးတဲ",
     shiftLetters: "ထ္ၜးအက္ခရ် Shift",
+    darkMode: "ဂၠု",
     sounds: "ရမျာၚ်ကောန်ဍေၚ်",
     shuffle: "နှဴ",
     space: "ခြာ",

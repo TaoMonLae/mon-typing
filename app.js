@@ -203,10 +203,10 @@ function drawLabels() {
     .forEach((node) =>
       node.setAttribute("aria-label", t(node.dataset.label)),
     );
-  for (const id of ["openHistory", "openSettings"])
-    $(id).title = $(id).getAttribute("aria-label");
+  for (const button of document.querySelectorAll(".round, .theme-switch"))
+    button.title = button.getAttribute("aria-label");
   $("settings")
-    .querySelectorAll(".switch")
+    .querySelectorAll(".switch[value]")
     .forEach((button) =>
       button.setAttribute("aria-pressed", prefs[button.value]),
     );
@@ -834,7 +834,7 @@ $("closeSettings").onclick = () => {
   $("openSettings").focus();
 };
 $("settings").onclick = ({ target }) => {
-  if (!target.matches(".switch")) return;
+  if (!target.matches(".switch[value]")) return;
   prefs[target.value] = !prefs[target.value];
   saveSettings();
   drawAll();

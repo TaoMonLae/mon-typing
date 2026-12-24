@@ -5,6 +5,7 @@ const STORAGE = {
   history: "mnw_history",
   badges: "mnw_badges",
   oldSound: "soundOn",
+  theme: THEME_KEY,
 };
 
 function read(key, fallback) {

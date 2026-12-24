@@ -4,10 +4,13 @@
 Responsive web, static HTML, CSS and JavaScript.
 
 ## Users
-Mon learners using a physical keyboard or tapping keys. They need bilingual Mon and English controls, a visible keyboard and finger guidance.
+Mon learners using a physical keyboard or tapping keys. They need controls in Mon or English, a visible keyboard and finger guidance.
 
 ## Product Purpose
 Learn to type Mon step by step, review mistakes and track progress locally. The course runs in order: alphabet, vowels, words, proverbs, sentences, paragraphs, articles.
 
+## Pages
+Landing page, online tutor, About, Terms and conditions, Privacy. Run by Tao Mon Lae and hosted on Hostinger. If the tutor ever stores something new, or the site adds a third-party service, update the Privacy page in the same change.
+
 ## Capabilities and Constraints
-Mon Anonta by default, with Mon A1 as the alternate layout. Both keyboards type in Unicode order, with ေ after its consonant: တၟေၚ် is တ ၟ ေ ၚ ်. Use Mon ၚ, never the Burmese nga. Preserve lesson text, local history, achievements, shuffle and sound controls. No account or server. Every lesson must be typable on both layouts. Paragraphs and articles are never shuffled.
+Mon Anonta by default, with Mon A1 as the alternate layout. Both keyboards type in Unicode order, with ေ after its consonant: တၟေၚ် is တ ၟ ေ ၚ ်. Use Mon ၚ, never the Burmese nga. Preserve lesson text, local history, achievements, shuffle and sound controls. No account or server. Every lesson must be typable on both layouts. Paragraphs and articles are never shuffled. The site makes no requests to other companies.

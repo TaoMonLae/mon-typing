@@ -140,11 +140,11 @@ add("alphabet", "", "၁ – ၁၀", [
   "၁၀ ၂၅ ၃၆ ၄၇ ၅၈ ၆၉ ၇၀",
 ]);
 
-const TWELVE = "အ အာ အိ အဳ အု အူ အေ အဲ အော အဴ အံ အး";
+const twelve = "အ အာ ဣ ဣဳ ဥ ဥူ ဨ အဲ ဩ အဴ အံ အး".split(" ");
 add("vowels", "", "သွဵုမန် ၁၂", [
-  TWELVE,
-  row(TWELVE.split(" ").reverse()),
-  row(spread(TWELVE.split(" "), 5)),
+  row(twelve),
+  row([...twelve].reverse()),
+  row(spread(twelve, 5)),
 ]);
 add("vowels", "", "က ကာ ကိ", [
   "က ကာ ကိ ကဳ ကု ကူ ကေ ကဲ ကော ကဴ ကံ ကး",
@@ -242,16 +242,15 @@ add("vowels", "", "ဣ ဥ ဨ ဩ", [
     row(wordsWith((w) => w[0] === v, 5)),
   ),
 ]);
-const INDEPENDENT = "အ အာ ဣ ဣဳ ဥ ဥူ ဨ အဲ ဩ အဴ အံ အး";
-const independent = INDEPENDENT.split(" ");
-const sameVowels = TWELVE.split(" ")
-  .flatMap((vowel, i) => [vowel, independent[i]])
+const sameVowels = "အ အာ အိ အဳ အု အူ အေ အဲ အော အဴ အံ အး"
+  .split(" ")
+  .flatMap((vowel, i) => [vowel, twelve[i]])
   .filter((vowel, i, all) => all.indexOf(vowel) === all.lastIndexOf(vowel));
 add("vowels", "", "အ အာ ဣ ဣဳ", [
-  INDEPENDENT,
-  ...chunk(independent, 4).map((four) => row([...four, ...four])),
-  row([...independent].reverse()),
-  row(spread(independent, 5)),
+  row(twelve),
+  ...chunk(twelve, 4).map((four) => row([...four, ...four])),
+  row([...twelve].reverse()),
+  row(spread(twelve, 5)),
   row(sameVowels),
   "အာဟာရ ဣစဳ ဂဥုဲ ဥူမတ် ဨကန် ဩဇာ အံက်",
 ]);

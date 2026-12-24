@@ -1,67 +1,127 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-24T01:28:42.406Z",
+  "generatedAt": "2026-12-24T06:54:44.939Z",
   "title": "Design System: Mon Typing Tutor",
   "extensions": {
     "colorMeta": {
-      "teal": {
+      "amber": {
         "role": "primary",
-        "displayName": "teal",
-        "canonical": "#007868",
+        "displayName": "amber",
+        "canonical": "#f5a81c",
         "tonalRamp": [
-          "oklch(15% 0.0425 179.2)",
-          "oklch(26% 0.0682 179.2)",
-          "oklch(38% 0.0870 179.2)",
-          "oklch(49% 0.0935 179.2)",
-          "oklch(61% 0.0880 179.2)",
-          "oklch(72% 0.0721 179.2)",
-          "oklch(84% 0.0451 179.2)",
-          "oklch(95% 0.0146 179.2)"
+          "#271b04",
+          "#4e3609",
+          "#7f570f",
+          "#ba8015",
+          "#f5a81c",
+          "#f7bb4e",
+          "#fad797",
+          "#fdeed2"
+        ]
+      },
+      "amber-pale": {
+        "role": "secondary",
+        "displayName": "amber pale",
+        "canonical": "#ffe3ab",
+        "tonalRamp": [
+          "#29241b",
+          "#524937",
+          "#857659",
+          "#c2ad82",
+          "#ffe3ab",
+          "#ffe9bd",
+          "#fff2d8",
+          "#fff9ee"
+        ]
+      },
+      "accent": {
+        "role": "secondary",
+        "displayName": "accent",
+        "canonical": "#875000",
+        "tonalRamp": [
+          "#160d00",
+          "#2b1a00",
+          "#462a00",
+          "#673d00",
+          "#875000",
+          "#a17738",
+          "#c8af8a",
+          "#e7dccc"
+        ]
+      },
+      "cue": {
+        "role": "secondary",
+        "displayName": "cue",
+        "canonical": "#1e1a16",
+        "tonalRamp": [
+          "#050404",
+          "#0a0807",
+          "#100e0b",
+          "#171411",
+          "#1e1a16",
+          "#504c49",
+          "#989694",
+          "#d2d1d0"
+        ]
+      },
+      "on-cue": {
+        "role": "secondary",
+        "displayName": "on cue",
+        "canonical": "#ffc24a",
+        "tonalRamp": [
+          "#291f0c",
+          "#523e18",
+          "#856526",
+          "#c29338",
+          "#ffc24a",
+          "#ffcf72",
+          "#ffe3ac",
+          "#fff3db"
         ]
       },
       "ink": {
         "role": "neutral",
         "displayName": "ink",
-        "canonical": "#182f38",
+        "canonical": "#1e1a16",
         "tonalRamp": [
-          "oklch(15% 0.0151 225.2)",
-          "oklch(26% 0.0243 225.2)",
-          "oklch(38% 0.0309 225.2)",
-          "oklch(49% 0.0333 225.2)",
-          "oklch(61% 0.0313 225.2)",
-          "oklch(72% 0.0256 225.2)",
-          "oklch(84% 0.0160 225.2)",
-          "oklch(95% 0.0052 225.2)"
+          "#050404",
+          "#0a0807",
+          "#100e0b",
+          "#171411",
+          "#1e1a16",
+          "#504c49",
+          "#989694",
+          "#d2d1d0"
         ]
       },
       "muted": {
         "role": "neutral",
         "displayName": "muted",
-        "canonical": "#596d79",
+        "canonical": "#5b5145",
         "tonalRamp": [
-          "oklch(15% 0.0138 234.5)",
-          "oklch(26% 0.0222 234.5)",
-          "oklch(38% 0.0284 234.5)",
-          "oklch(49% 0.0305 234.5)",
-          "oklch(61% 0.0287 234.5)",
-          "oklch(72% 0.0235 234.5)",
-          "oklch(84% 0.0147 234.5)",
-          "oklch(95% 0.0048 234.5)"
+          "#0f0d0b",
+          "#1d1a16",
+          "#2f2a24",
+          "#453e34",
+          "#5b5145",
+          "#7f776e",
+          "#b4afa9",
+          "#dedcda"
         ]
       },
       "line": {
         "role": "neutral",
         "displayName": "line",
-        "canonical": "#dce4e8",
+        "canonical": "#e2d8c5",
         "tonalRamp": [
-          "oklch(15% 0.0046 228.9)",
-          "oklch(26% 0.0074 228.9)",
-          "oklch(38% 0.0095 228.9)",
-          "oklch(49% 0.0102 228.9)",
-          "oklch(61% 0.0096 228.9)",
-          "oklch(72% 0.0079 228.9)",
-          "oklch(84% 0.0049 228.9)",
-          "oklch(95% 0.0016 228.9)"
+          "#242320",
+          "#48453f",
+          "#767066",
+          "#aca496",
+          "#e2d8c5",
+          "#e8e1d2",
+          "#f2ede4",
+          "#f9f7f3"
         ]
       },
       "paper": {
@@ -69,29 +129,59 @@
         "displayName": "paper",
         "canonical": "#ffffff",
         "tonalRamp": [
-          "oklch(15% 0.0000 146.3)",
-          "oklch(26% 0.0000 146.3)",
-          "oklch(38% 0.0000 146.3)",
-          "oklch(49% 0.0000 146.3)",
-          "oklch(61% 0.0000 146.3)",
-          "oklch(72% 0.0000 146.3)",
-          "oklch(84% 0.0000 146.3)",
-          "oklch(95% 0.0000 146.3)"
+          "#292929",
+          "#525252",
+          "#858585",
+          "#c2c2c2",
+          "#ffffff",
+          "#ffffff",
+          "#ffffff",
+          "#ffffff"
         ]
       },
       "wash": {
         "role": "neutral",
         "displayName": "wash",
-        "canonical": "#f5f8f9",
+        "canonical": "#faf6ee",
         "tonalRamp": [
-          "oklch(15% 0.0016 219.5)",
-          "oklch(26% 0.0025 219.5)",
-          "oklch(38% 0.0032 219.5)",
-          "oklch(49% 0.0035 219.5)",
-          "oklch(61% 0.0033 219.5)",
-          "oklch(72% 0.0027 219.5)",
-          "oklch(84% 0.0017 219.5)",
-          "oklch(95% 0.0005 219.5)"
+          "#282726",
+          "#504f4c",
+          "#82807c",
+          "#bebbb5",
+          "#faf6ee",
+          "#fbf8f2",
+          "#fdfbf7",
+          "#fefdfc"
+        ]
+      },
+      "stone": {
+        "role": "neutral",
+        "displayName": "stone",
+        "canonical": "#f1ebde",
+        "tonalRamp": [
+          "#272624",
+          "#4d4b47",
+          "#7d7a73",
+          "#b7b3a9",
+          "#f1ebde",
+          "#f4efe5",
+          "#f9f6f0",
+          "#fcfbf8"
+        ]
+      },
+      "error": {
+        "role": "error",
+        "displayName": "error",
+        "canonical": "#a73336",
+        "tonalRamp": [
+          "#1b0809",
+          "#351011",
+          "#571b1c",
+          "#7f2729",
+          "#a73336",
+          "#ba6062",
+          "#d7a1a3",
+          "#edd6d7"
         ]
       },
       "little": {
@@ -99,14 +189,14 @@
         "displayName": "little",
         "canonical": "#fce0e2",
         "tonalRamp": [
-          "oklch(15% 0.0141 12.8)",
-          "oklch(26% 0.0226 12.8)",
-          "oklch(38% 0.0288 12.8)",
-          "oklch(49% 0.0310 12.8)",
-          "oklch(61% 0.0292 12.8)",
-          "oklch(72% 0.0239 12.8)",
-          "oklch(84% 0.0149 12.8)",
-          "oklch(95% 0.0048 12.8)"
+          "#282424",
+          "#514848",
+          "#837476",
+          "#c0aaac",
+          "#fce0e2",
+          "#fde7e8",
+          "#fef1f2",
+          "#fef9f9"
         ]
       },
       "ring": {
@@ -114,14 +204,14 @@
         "displayName": "ring",
         "canonical": "#ffedcb",
         "tonalRamp": [
-          "oklch(15% 0.0220 83.4)",
-          "oklch(26% 0.0353 83.4)",
-          "oklch(38% 0.0450 83.4)",
-          "oklch(49% 0.0484 83.4)",
-          "oklch(61% 0.0456 83.4)",
-          "oklch(72% 0.0373 83.4)",
-          "oklch(84% 0.0233 83.4)",
-          "oklch(95% 0.0076 83.4)"
+          "#292620",
+          "#524c41",
+          "#857b6a",
+          "#c2b49a",
+          "#ffedcb",
+          "#fff1d6",
+          "#fff7e7",
+          "#fffbf5"
         ]
       },
       "middle": {
@@ -129,14 +219,14 @@
         "displayName": "middle",
         "canonical": "#daf2df",
         "tonalRamp": [
-          "oklch(15% 0.0162 151.7)",
-          "oklch(26% 0.0261 151.7)",
-          "oklch(38% 0.0333 151.7)",
-          "oklch(49% 0.0357 151.7)",
-          "oklch(61% 0.0337 151.7)",
-          "oklch(72% 0.0276 151.7)",
-          "oklch(84% 0.0172 151.7)",
-          "oklch(95% 0.0056 151.7)"
+          "#232724",
+          "#464d47",
+          "#717e74",
+          "#a6b8a9",
+          "#daf2df",
+          "#e2f5e6",
+          "#eef9f0",
+          "#f8fcf9"
         ]
       },
       "left-index": {
@@ -144,14 +234,14 @@
         "displayName": "left index",
         "canonical": "#d8ebff",
         "tonalRamp": [
-          "oklch(15% 0.0154 249.6)",
-          "oklch(26% 0.0247 249.6)",
-          "oklch(38% 0.0315 249.6)",
-          "oklch(49% 0.0339 249.6)",
-          "oklch(61% 0.0319 249.6)",
-          "oklch(72% 0.0261 249.6)",
-          "oklch(84% 0.0163 249.6)",
-          "oklch(95% 0.0053 249.6)"
+          "#232629",
+          "#454b52",
+          "#707a85",
+          "#a4b3c2",
+          "#d8ebff",
+          "#e1efff",
+          "#edf6ff",
+          "#f7fbff"
         ]
       },
       "right-index": {
@@ -159,14 +249,14 @@
         "displayName": "right index",
         "canonical": "#e6e1ff",
         "tonalRamp": [
-          "oklch(15% 0.0185 293.2)",
-          "oklch(26% 0.0297 293.2)",
-          "oklch(38% 0.0379 293.2)",
-          "oklch(49% 0.0408 293.2)",
-          "oklch(61% 0.0384 293.2)",
-          "oklch(72% 0.0314 293.2)",
-          "oklch(84% 0.0196 293.2)",
-          "oklch(95% 0.0064 293.2)"
+          "#252429",
+          "#4a4852",
+          "#787585",
+          "#afabc2",
+          "#e6e1ff",
+          "#ece8ff",
+          "#f4f1ff",
+          "#faf9ff"
         ]
       }
     },
@@ -174,35 +264,32 @@
       "display": {
         "displayName": "Practice line",
         "purpose": "Mon exercises."
+      },
+      "headline": {
+        "displayName": "headline",
+        "purpose": "Page headings"
+      },
+      "body": {
+        "displayName": "body",
+        "purpose": "Reading text"
+      },
+      "label": {
+        "displayName": "label",
+        "purpose": "Compact controls"
       }
     },
     "shadows": [
       {
-        "name": "sheet",
-        "value": "0 3px 6px #18354104",
-        "purpose": "Lesson sheet."
-      },
-      {
-        "name": "selected",
-        "value": "0 1px 4px #203f4824",
-        "purpose": "Active level."
-      },
-      {
-        "name": "dialog",
-        "value": "0 20px 80px #0b272e33",
-        "purpose": "Dialogs."
+        "name": "key-edge",
+        "value": "inset 0 -3px 0 var(--edge)",
+        "purpose": "Lesson key depth"
       }
     ],
     "motion": [
       {
-        "name": "key",
-        "value": "transform 0.09s",
-        "purpose": "Keystroke."
-      },
-      {
-        "name": "switch",
-        "value": "transform 0.2s",
-        "purpose": "Finger guide toggle."
+        "name": "link",
+        "value": "color 0.18s",
+        "purpose": "Landing page link feedback"
       }
     ],
     "breakpoints": [
@@ -211,91 +298,67 @@
         "value": "760px"
       },
       {
-        "name": "max-width-580",
-        "value": "580px"
-      },
-      {
-        "name": "max-width-480",
-        "value": "480px"
-      },
-      {
-        "name": "max-width-370",
-        "value": "370px"
+        "name": "desktop-max-height",
+        "value": "800px"
       }
     ]
   },
   "components": [
     {
-      "name": "Next level",
+      "name": "Start typing",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "Advance after completion.",
-      "html": "<button class=\"ds-button-primary\">Next level · ကဆံင်ဂတ</button>",
-      "css": ".ds-button-primary{font:600 15px DM,Mon,sans-serif;cursor:pointer;border:0;border-radius:9px;min-height:40px;padding:8px;background:var(--teal,#007868);color:white}.ds-button-primary:focus-visible{outline:3px solid #078a86;outline-offset:3px}"
+      "description": "Start typing",
+      "html": "<button>Start typing</button>",
+      "css": "button{font:400 16px MyanSans,MonFallback,sans-serif;min-height:48px;padding:4px 24px 0;border:0;border-radius:12px;background:#f5a81c;color:#1e1a16}"
     },
     {
-      "name": "Retry",
+      "name": "Try again",
       "kind": "button",
       "refersTo": "button-secondary",
-      "description": "Repeat the lesson.",
-      "html": "<button class=\"ds-button-secondary\">Try again · စတၟိ</button>",
-      "css": ".ds-button-secondary{font:600 15px DM,Mon,sans-serif;cursor:pointer;border:0;border-radius:9px;min-height:40px;padding:8px;background:#edf3f4;color:var(--ink,#182f38)}.ds-button-secondary:focus-visible{outline:3px solid #078a86;outline-offset:3px}"
+      "description": "Try again",
+      "html": "<button>Try again</button>",
+      "css": "button{font:400 16px MyanSans,MonFallback,sans-serif;min-height:48px;padding:4px 24px 0;border:0;border-radius:12px;background:#f1ebde;color:#1e1a16}"
     },
     {
-      "name": "Level",
-      "kind": "nav",
-      "refersTo": "level-selected",
-      "description": "Current practice level.",
-      "html": "<button class=\"ds-level-selected\" aria-pressed=\"true\">Beginner<small lang=\"mnw\">တမ်မူလ</small></button>",
-      "css": ".ds-level-selected{font:600 15px DM,Mon,sans-serif;cursor:pointer;border:0;border-radius:9px;min-height:40px;padding:8px;background:white;color:var(--teal,#007868);font-size:14px;padding:6px 16px 4px;box-shadow:0 1px 4px #203f4824}.ds-level-selected small{display:block;font:500 12px/1.9 Mon}.ds-level-selected:focus-visible{outline:3px solid #078a86;outline-offset:3px}"
+      "name": "Alphabet",
+      "kind": "button",
+      "refersTo": "stage-selected",
+      "description": "Alphabet",
+      "html": "<button>Alphabet</button>",
+      "css": "button{font:400 16px MyanSans,MonFallback,sans-serif;min-height:48px;padding:4px 24px 0;border:0;border-radius:10px;background:#ffffff;color:#1e1a16}"
     },
     {
-      "name": "Exercise",
-      "kind": "card",
-      "refersTo": "exercise",
-      "description": "Mon practice line.",
-      "html": "<div class=\"ds-exercise\" lang=\"mnw\">က ခ ဂ ဃ ၚ</div>",
-      "css": ".ds-exercise{background:white;color:#3b505b;font:500 clamp(32px,3.7vw,48px)/2 Mon;text-align:center;border-radius:19px;padding:18px 26px 12px;border:1px solid var(--line,#dce4e8);box-shadow:0 3px 6px #18354104}"
-    },
-    {
-      "name": "Keyboard layout",
-      "kind": "input",
-      "refersTo": "layout-select",
-      "description": "Select a layout.",
-      "html": "<select class=\"ds-layout-select\" aria-label=\"Keyboard\"><option>Mon Anonta</option><option>Mon Unicode</option><option>Mon A1</option></select>",
-      "css": ".ds-layout-select{font:600 15px DM,Mon,sans-serif;cursor:pointer;border:0;border-radius:9px;min-height:40px;padding:8px;padding:8px 24px 8px 0;background:transparent;color:var(--ink,#182f38)}.ds-layout-select:focus-visible{outline:3px solid #078a86;outline-offset:3px}"
-    },
-    {
-      "name": "Active key",
-      "kind": "custom",
+      "name": "U က",
+      "kind": "button",
       "refersTo": "active-key",
-      "description": "Next physical key.",
-      "html": "<button class=\"ds-active-key\"><span>U</span>က</button>",
-      "css": ".ds-active-key{font:600 15px DM,Mon,sans-serif;cursor:pointer;border:0;border-radius:9px;min-height:40px;padding:8px;position:relative;padding:8px 0 0;width:56px;height:53px;font:550 23px/1 Mon;background:var(--teal,#007868);color:white;transition:transform .09s;transform:translateY(1px)}.ds-active-key span{position:absolute;left:7px;top:4px;font:650 11px DM}.ds-active-key:hover{filter:brightness(.96)}.ds-active-key:active{transform:translateY(3px)}.ds-active-key:focus-visible{outline:3px solid #078a86;outline-offset:3px}"
+      "description": "U က",
+      "html": "<button>U က</button>",
+      "css": "button{font:400 16px MyanSans,MonFallback,sans-serif;min-height:48px;padding:4px 24px 0;border:0;border-radius:9px;background:#1e1a16;color:#ffc24a}"
     }
   ],
   "narrative": {
-    "northStar": "The daylight desk",
-    "overview": "White paper and a cool background frame the Mon text. Pastel keys show where each finger belongs.\n\nA shared teal cue connects the current letter, its key and the finger to use. Bilingual labels keep the instructions close to the controls.",
+    "northStar": "Ink on amber",
+    "overview": "The colours come from the logo: a black ink engraving of the ဟံသာ on flat amber. White paper and a warm background frame the Mon text. Pastel keys show where each finger belongs.\n\nA shared ink-black cue connects the current letter, its key and the finger to use. The interface speaks one language at a time, English or Mon.",
     "keyCharacteristics": [
       "Generous space for stacked Mon glyphs",
       "Synchronized key and finger cues",
-      "Compact bilingual controls"
+      "One interface language at a time, with Mon digits in Mon"
     ],
     "rules": [
       {
-        "name": "The shared cue rule",
-        "body": "Update the active key and finger together without a color fade.",
+        "name": "Shared cue",
+        "body": "Highlight the next key and finger together.",
         "section": "colors"
       }
     ],
     "dos": [
-      "Do keep the full Mon cluster together when highlighting a keystroke.",
-      "Do pair each hand diagram with a written finger hint."
+      "Keep Mon clusters together.",
+      "Pair hand diagrams with a written hint."
     ],
     "donts": [
-      "Don't rely on color alone to identify a key.",
-      "Don't animate the change between level selections."
+      "Rely on color alone.",
+      "Animate stage selections."
     ]
   }
 }

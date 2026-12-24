@@ -1,0 +1,54 @@
+{
+  "buildPath": "code",
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "about.html"
+        ],
+        "createdAt": "2026-12-24T06:54:27.467Z",
+        "reason": "Codex review: full-width artwork and backgrounds use padded inner headers and content, 20px minimum edge spacing. Document sections use 28px minimum top padding and the order example uses clamp padding."
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "terms.html"
+        ],
+        "createdAt": "2026-12-24T06:54:27.498Z",
+        "reason": "Codex review: full-width artwork and backgrounds use padded inner headers and content, 20px minimum edge spacing. Document sections use 28px minimum top padding and the order example uses clamp padding."
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "privacy.html"
+        ],
+        "createdAt": "2026-12-24T06:54:27.529Z",
+        "reason": "Codex review: full-width artwork and backgrounds use padded inner headers and content, 20px minimum edge spacing. Document sections use 28px minimum top padding and the order example uses clamp padding."
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-24T06:54:27.563Z",
+        "reason": "Codex review: full-width artwork and backgrounds use padded inner headers and content, 20px minimum edge spacing. Document sections use 28px minimum top padding and the order example uses clamp padding."
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "practice.css"
+        ],
+        "createdAt": "2026-12-24T06:54:27.601Z",
+        "reason": "Codex review: started lesson keys use a full inset outline with the same 3px physical key edge as other lesson keys."
+      }
+    ]
+  }
+}

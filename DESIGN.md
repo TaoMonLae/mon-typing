@@ -119,7 +119,7 @@ The practice line takes the largest type with double line height. The line shrin
 
 The tutor fills the window. An amber side panel holds the language switch, the seven stages and the ဟံသာ. Beside it, the practice line has the top and the keyboard sits on a stone tray at the bottom, with a hand on each side. It fits 1280 x 720 without scrolling.
 
-At 760px and below, the side panel becomes a top bar, the stages move into the lesson list, and the hands, Shift letters and Tab, Caps and Return keys go away. Narrow the gaps between keys before reducing their height.
+At 760px and below, the side panel becomes a top bar, the stages move into the lesson list, and the hands, Shift letters and Tab, Caps and Return keys go away. Narrow the gaps between keys before reducing their height. The keyboard stays docked at the bottom of the screen while the text scrolls behind it, so no key is ever out of reach.
 
 The other pages open on amber. Text pages put section headings on the left and text on the right, and stack them on a phone.
 

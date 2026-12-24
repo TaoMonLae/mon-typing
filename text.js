@@ -16,6 +16,7 @@ const TEXT = {
     history: "History",
     settings: "Settings",
     done: "Done",
+    started: "Started",
     restartLine: "Restart line",
     pause: "Pause",
     resume: "Type to continue",

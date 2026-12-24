@@ -1,9 +1,40 @@
-import { h, segments } from "../dom.js";
-import { LANGUAGES, t } from "../i18n.js";
-import { openLink } from "../native.js";
-import { save, state } from "../store.js";
+import { packProgress, unpackProgress } from "../backup.js";
+import { button, h, segments } from "../dom.js";
+import { digits, LANGUAGES, t } from "../i18n.js";
+import { progressFileName } from "../data/progress-file.js";
+import { openLink, openProgressFile, saveProgressFile } from "../native.js";
+import { save, saveNow, state } from "../store.js";
 
 export const LAYOUTS = [{ id: "anonta", name: "Mon Anonta" }, { id: "a1", name: "Mon A1" }];
+
+const FILE_STATUS = "fileStatus";
+
+function sayFileStatus(message) {
+  document.getElementById(FILE_STATUS)?.replaceChildren(digits(message));
+}
+
+async function saveFile() {
+  try {
+    if (await saveProgressFile(progressFileName(), packProgress())) sayFileStatus(t("fileSaved"));
+  } catch {
+    sayFileStatus(t("fileNotSaved"));
+  }
+}
+
+async function openFile(applySettings) {
+  let added;
+  try {
+    const contents = await openProgressFile();
+    if (!contents) return;
+    added = unpackProgress(contents);
+  } catch {
+    sayFileStatus(t("fileWrong"));
+    return;
+  }
+  saveNow();
+  applySettings();
+  sayFileStatus(added.lessons || added.results ? t("fileAdded", added) : t("fileNothingNew"));
+}
 
 export function settingsView({ applySettings }) {
   const { settings } = state;
@@ -29,6 +60,10 @@ export function settingsView({ applySettings }) {
       row(t("shuffle"), flip("shuffle", "shuffle"), t("shuffleNote")),
       row(t("textSize"), pick("textSize", "textSize", options("small", "medium", "large"))),
       row(t("appearance"), pick("appearance", "appearance", options("system", "light", "dark"))),
+      row(t("progressFile"),
+        h("div", { class: "file-actions" }, button(t("saveToFile"), saveFile, "plain"), button(t("openFile"), () => openFile(applySettings), "plain")),
+        t("progressFileNote")),
+      h("p", { id: FILE_STATUS, class: "file-status", role: "status" }),
       h("section", { class: "credits" }, h("h2", {}, t("credits")),
         h("p", {}, t("creditBook")),
         h("button", { class: "credit", onclick: () => openLink("https://mnw.wikipedia.org/") }, t("creditWiki")),

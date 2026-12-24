@@ -49,6 +49,10 @@ The website's address is [montypingtutor.com](https://montypingtutor.com/). The 
 
 To put it online, upload the `.html`, `.css`, `.js` and `.webmanifest` files in this folder, with `fonts` and `images`. The other folders are not part of the website.
 
+### Progress files
+
+Learners can save their progress to a file and open it in another browser or in the Mac app. On the website this is on the History page, and in the app it is in Settings. Opening a file only adds to what is there and keeps the better score. `progress-file.js` defines the format both versions share.
+
 ### Working without internet
 
 After the first visit, `sw.js` keeps a copy of the website in the browser. It checks for a new version on every visit, saves all of it, then uses it from the next page on.
@@ -121,7 +125,8 @@ They are in `desktop/ui/languages/mnw.js`.
 | `dom.js`, `store.js`, `keyboard.js`, `theme.js`, `styles.css` | What the tutor and the other pages share, including the light and dark colours |
 | `desktop` | The Mac app, built with Tauri 2 |
 | `offline.js`, `sw.js`, `app.webmanifest` | Working without internet, and the home screen icon |
-| `lessons.js`, `keymaps.js` | The lessons and keyboard layouts both versions share |
+| `backup.js` | Saving and opening progress files on the website |
+| `lessons.js`, `keymaps.js`, `progress-file.js` | The lessons, keyboard layouts and progress file format both versions share |
 | `corpus` | The Mon texts the lessons are built from |
 | `tools`, `tests` | The lesson builder, the offline builder and the checks |
 | `brand` | Logo files. The one in use is in `brand/engraving` |

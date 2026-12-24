@@ -51,7 +51,9 @@ function isUsable(saved, id) {
     Number.isInteger(saved.index) &&
     saved.index >= 0 &&
     saved.index < size &&
-    [saved.pos, saved.done, saved.ms, saved.attempts].every(Number.isFinite) &&
+    [saved.pos, saved.done, saved.ms, saved.attempts].every(
+      (value) => Number.isFinite(value) && value >= 0,
+    ) &&
     Array.isArray(saved.errors)
   );
 }
@@ -60,6 +62,7 @@ function withFinishedLines(saved) {
   const { finished, index, order } = saved;
   const valid =
     Array.isArray(finished) &&
+    finished.every((i) => Number.isInteger(i) && i >= 0 && i < order.length) &&
     !finished.includes(index) &&
     finished.length < order.length;
   return valid
@@ -67,27 +70,48 @@ function withFinishedLines(saved) {
     : { ...saved, finished: order.map((_, i) => i).slice(0, index) };
 }
 
-function savedSessions() {
-  const stored = read(STORAGE.sessions, {});
+function cleanSession(saved, id) {
+  const { lines } = lessons[id];
+  const { order, index, pos, finished, done, ms, errors, attempts } =
+    withFinishedLines(saved);
+  const known = (error) =>
+    typeof error === "string" ||
+    (Object.hasOwn(lines, error?.line) && Number.isInteger(error.at));
+  return {
+    level: id,
+    order,
+    index,
+    pos,
+    finished,
+    done,
+    ms,
+    errors: errors.filter(known),
+    attempts,
+  };
+}
+
+function usableSessions(stored) {
   const sessions = {};
   for (const id of course) {
-    if (!Array.isArray(stored[id]?.order)) continue;
+    if (!Array.isArray(stored?.[id]?.order)) continue;
     const saved = withAddedLines(stored[id], id);
-    if (isUsable(saved, id))
-      sessions[id] = { ...withFinishedLines(saved), level: id };
+    if (isUsable(saved, id)) sessions[id] = cleanSession(saved, id);
   }
   return sessions;
 }
 
+const savedSessions = () => usableSessions(read(STORAGE.sessions, {}));
+
+const isKnownLesson = (id) =>
+  id === PRACTICE || Object.hasOwn(OLD_LEVELS, id) || course.includes(id);
+
 function savedHistory() {
   const rows = read(STORAGE.history, []);
-  const known = (id) =>
-    id === PRACTICE || Object.hasOwn(OLD_LEVELS, id) || course.includes(id);
   return Array.isArray(rows)
     ? rows.filter(
         (row) =>
           row &&
-          known(row.lesson) &&
+          isKnownLesson(row.lesson) &&
           Number.isFinite(row.wpm) &&
           Number.isFinite(row.acc),
       )

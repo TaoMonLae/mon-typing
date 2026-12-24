@@ -1,0 +1,91 @@
+ဗီုပြၚ်ချူလိက်သုတေသန နာနာသာ်
+Source: https://mnw.wikipedia.org/wiki/%E1%80%97%E1%80%AE%E1%80%AF%E1%80%95%E1%80%BC%E1%80%84%E1%80%BA%E1%80%81%E1%80%BB%E1%80%B0%E1%80%9C%E1%80%AD%E1%80%80%E1%80%BA%E1%80%9E%E1%80%AF%E1%80%90%E1%80%B1%E1%80%9E%E1%80%94_%E1%80%94%E1%80%AC%E1%80%94%E1%80%AC%E1%80%9E%E1%80%AC%E1%80%BA
+Revision: 51658 | Mon Wikipedia contributors | CC BY-SA 4.0 | cleaned (see README)
+
+= ဗီုပြၚ်ချူလိက်သုတေသန နာနာသာ် =
+
+ဗီုပြၚ်ချူလိက်သုတေသန နာနာသာ် (Different Research Writing Styles) ဝွံ ဒှ်နဲကဲ ကေုာံ သၞောတ် မချူလိက်သုတေသန (research papers)၊ လိက်လ္ၚတ် (essays)၊ ကေုာံ လိက်ပရေၚ်ပညာ (academic articles) နာနာသာ်။ ဗီုပြၚ်ချူလိက်သုတေသနဂှ် ပါ်ပရအ်လဝ် အတိုၚ်ဂကောံပညာ (academic disciplines)၊ ဂကောံသုတေသန (research institutions)၊ ကေုာံ လိက်ပတ် (journals) နာနာသာ်။
+
+== ပရူဗွဲခမၞန် ==
+ဗီုပြၚ်ချူလိက်သုတေသန (research writing style) ဝွံ ဒှ်သၞောတ် (standard) သွက်ဂွံချူ လိက်သုတေသန နကဵုဗီုပြၚ်မွဲ၊ ညံၚ်ဂွံတုပ်သၟဟ်ရေၚ်သကအ်။ သၞောတ်ဏအ် ပါ်ပရအ်လဝ် နကဵု:
+
+ဗီုပြၚ်စၟတ်သမ္တီ နိဿဲ (citation style) – ပွမချူစၟတ်သမ္တီ လိက်နိဿဲ (references)။
+ဗီုပြၚ်ဒက်ပတန် လိက် (formatting style) – ပွမဒက်ပတန် မုက်လိက် (margin)၊ လိက်အုပ်တိုၚ် (font)၊ ကေုာံ သဇိုၚ်လိက် (spacing)။
+ဗီုပြၚ်ချူဂလာန် (language style) – ပွမရပ်စပ် ဂလာန်၊ ဝေါဟာရ၊ ကေုာံ ဗီုပြၚ်သဒ္ဒါ။
+
+== ဗီုပြၚ်ချူလိက်သုတေသန မပြာကတ်ဂမၠိုၚ် ==
+
+=== ၁. ဗီုပြၚ် APA (APA Style) ===
+APA Style (American Psychological Association) ဝွံ ဒှ်ဗီုပြၚ်ချူလိက်သုတေသန မစကာဂၠိုၚ် ပ္ဍဲကဵု ပရေၚ်မၞိဟ် (social sciences)၊ ပရေၚ်စိုတ် (psychology)၊ ပရေၚ်ပညာ (education)၊ ကေုာံ ပရေၚ်ပိုန်ဒြပ် (economics)။
+
+တမ်မူလ: ဂကောံ APA ဒက်ပ္တန် ပ္ဍဲသၞာံ ၁၉၂၉။
+ဗီုပြၚ်စၟတ်သမ္တီ: (Author, Year) – ဥပမာ- (Smith, 2020)။
+စရၚ်နိဿဲ: စရၚ်နိဿဲ (References) ပ္ဍဲအဆုံး။
+
+=== ၂. ဗီုပြၚ် MLA (MLA Style) ===
+MLA Style (Modern Language Association) ဝွံ ဒှ်ဗီုပြၚ်ချူလိက်သုတေသန မစကာဂၠိုၚ် ပ္ဍဲကဵု အနုသုခုမ (humanities)၊ လိက်ပတ် (literature)၊ ဘာသာ (language)၊ ကေုာံ အနုသုခုမ (arts)။
+
+တမ်မူလ: ဂကောံ MLA ဒက်ပ္တန် ပ္ဍဲသၞာံ ၁၈၈၃။
+ဗီုပြၚ်စၟတ်သမ္တီ: (Author Page) – ဥပမာ- (Smith 23)။
+စရၚ်နိဿဲ: စရၚ်နိဿဲ (Works Cited) ပ္ဍဲအဆုံး။
+
+=== ၃. ဗီုပြၚ် ချိုၚ်ကာဂေါ (Chicago Style) ===
+Chicago Style (The Chicago Manual of Style) ဝွံ ဒှ်ဗီုပြၚ်ချူလိက်သုတေသန မစကာဂၠိုၚ် ပ္ဍဲကဵု ဝၚ် (history)၊ အနုသုခုမ (humanities)၊ ကေုာံ ပရေၚ်ပညာတၞဟ်။
+
+တမ်မူလ: တက္ကသိုလ် ချိုၚ်ကာဂေါ (University of Chicago) ဒက်ပ္တန် ပ္ဍဲသၞာံ ၁၉၀၆။
+ဗီုပြၚ်စၟတ်သမ္တီ: နွံၜါဗီု:
+   * နိဿဲဒုတ် (Notes and Bibliography) – စကာ ပ္ဍဲအနုသုခုမ (humanities)။
+   * စၟတ်သမ္တီဒတန် (Author-Date) – စကာ ပ္ဍဲသိပ္ပံ (sciences)။
+
+စရၚ်နိဿဲ: စရၚ်နိဿဲ (Bibliography) ပ္ဍဲအဆုံး။
+
+=== ၄. ဗီုပြၚ် ဟာဗာဒ် (Harvard Style) ===
+Harvard Style ဝွံ ဒှ်ဗီုပြၚ်ချူလိက်သုတေသန မစကာဂၠိုၚ် ပ္ဍဲကဵု ပရေၚ်ပိုန်ဒြပ် (economics)၊ ကွတ်ပိုန်ဒြပ် (business)၊ ကေုာံ သိပ္ပံ (sciences)။
+
+တမ်မူလ: တက္ကသိုလ် ဟာဗာဒ် (Harvard University) ဒက်ပ္တန် ပ္ဍဲသၞာံ ၁၉၈၀။
+ဗီုပြၚ်စၟတ်သမ္တီ: (Author, Year) – ဥပမာ- (Smith, 2020)။
+စရၚ်နိဿဲ: စရၚ်နိဿဲ (Reference List) ပ္ဍဲအဆုံး။
+
+=== ၅. ဗီုပြၚ် IEEE (IEEE Style) ===
+IEEE Style (Institute of Electrical and Electronics Engineers) ဝွံ ဒှ်ဗီုပြၚ်ချူလိက်သုတေသန မစကာဂၠိုၚ် ပ္ဍဲကဵု ကွတ်ကွေန်ပျူတာ (computer science)၊ အၚ်ဂျေန်ယာန် (engineering)၊ ကေုာံ သိပ္ပံနဲကဲ (technology)။
+
+တမ်မူလ: ဂကောံ IEEE ဒက်ပ္တန် ပ္ဍဲသၞာံ ၁၉၆၀။
+ဗီုပြၚ်စၟတ်သမ္တီ: [1], [2], [3] – စကာဂၞန် ပ္ဍဲထုၚ် (brackets)။
+စရၚ်နိဿဲ: စရၚ်နိဿဲ (References) ပ္ဍဲအဆုံး။
+
+=== ၆. ဗီုပြၚ် AMA (AMA Style) ===
+AMA Style (American Medical Association) ဝွံ ဒှ်ဗီုပြၚ်ချူလိက်သုတေသန မစကာဂၠိုၚ် ပ္ဍဲကဵု ဂဥုဲပညာ (medicine)၊ သိပ္ပံထတ်ယုက် (health sciences)၊ ကေုာံ ဇဳဝဗေဒ (biology)။
+
+တမ်မူလ: ဂကောံ AMA ဒက်ပ္တန် ပ္ဍဲသၞာံ ၁၉၆၂။
+ဗီုပြၚ်စၟတ်သမ္တီ: 1, 2, 3 – စကာဂၞန် (superscript numbers)။
+စရၚ်နိဿဲ: စရၚ်နိဿဲ (References) ပ္ဍဲအဆုံး။
+
+== သရုပ်လၟေၚ် ==
+| ဗီုပြၚ် | ဂကောံပညာ | ဗီုပြၚ်စၟတ်သမ္တီ | စရၚ်နိဿဲ |
+| :--- | :--- | :--- | :--- |
+| APA | ပရေၚ်မၞိဟ်၊ ပရေၚ်စိုတ်၊ ပရေၚ်ပညာ | (Smith, 2020) | References |
+| MLA | အနုသုခုမ၊ လိက်ပတ်၊ ဘာသာ | (Smith 23) | Works Cited |
+| Chicago | ဝၚ်၊ အနုသုခုမ | (Smith 2020) | Bibliography |
+| Harvard | ပိုန်ဒြပ်၊ ကွတ်ပိုန် | (Smith, 2020) | Reference List |
+| IEEE | ကွတ်ကွေန်ပျူတာ၊ အၚ်ဂျေန် | [1], [2], [3] | References |
+| AMA | ဂဥုဲပညာ၊ သိပ္ပံထတ်ယုက် | 1, 2, 3 | References |
+
+== ဗီုပြၚ်တၞဟ်တအ် ==
+ပါဲနူဗီုပြၚ်လတူဂှ် နွံကဵု ဗီုပြၚ်တၞဟ်တအ် ဗီုကဵု:
+
+Vancouver Style – စကာ ပ္ဍဲဂဥုဲပညာ (medicine)။
+Turabian Style – စကာ ပ္ဍဲဝၚ် (history)။
+ACS Style (American Chemical Society) – စကာ ပ္ဍဲဓာတုဗေဒ (chemistry)။
+AP Style (Associated Press) – စကာ ပ္ဍဲသတၚ်ပရိုၚ် (journalism)။
+
+== သၞောတ်ဂမၠိုၚ် ==
+သွက်ဂွံရုဲစှ် ဗီုပြၚ်ချူလိက်သုတေသနမွဲမွဲမ္ဂး သ္ဒးရံၚ်:
+1. ဂကောံပညာ (academic discipline) မဆေၚ်စပ်။
+2. သၞောတ်ဌာန (institution guidelines)။
+3. သၞောတ်လိက်ပတ် (journal requirements)။
+4. သၞောတ်ညးအုပ်ကာ (supervisor requirements)။
+
+== ဆက်ဗှ် ==
+သုတေသန
+ပရေၚ်ချူလိက်
+နိဿဲ

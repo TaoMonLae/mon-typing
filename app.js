@@ -1,508 +1,956 @@
-/* ===== Utilities & State ===== */
-const clamp = (v,a,b)=>Math.min(b,Math.max(a,v));
-const PRACTICE_REPEAT = 5; // repeat words/rows for mistake practice
+const $ = (id) => document.getElementById(id);
+const icons = {
+  delete: "M9 5h12v14H9l-7-7zM12 9l6 6m0-6-6 6",
+  keyboard:
+    "M4 5h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V7q0-2 2-2M6 9h.1M10 9h.1M14 9h.1M18 9h.1M6 12h.1M10 12h.1M14 12h.1M18 12h.1M8 15.5h8",
+  history: "M3 11a9 9 0 1 1 2.6 7.4M3 5v6h6M12 7v5l3 2",
+  settings:
+    "M10 2h4l.7 2.5 2 .9 2.4-1.1 2 3.5-1.8 2 .2 2.2-.2 2.2 1.8 2-2 3.5-2.4-1.1-2 .9L14 22h-4l-.7-2.5-2-.9-2.4 1.1-2-3.5 1.8-2-.2-2.2.2-2.2-1.8-2 2-3.5 2.4 1.1 2-.9ZM15.5 12a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0",
+  volume: "M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8M19 5a10 10 0 0 1 0 14",
+  muted: "M3 9h4l5-4v14l-5-4H3zM16 10l5 5m0-5-5 5",
+  speed: "M3 18a10 10 0 1 1 18 0H3ZM12 14l5-6M6 13h1M12 7v1",
+  target:
+    "M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 12h.1",
+  clock: "M21 13a9 9 0 1 1-18 0 9 9 0 1 1 18 0M10 1h4M12 8v5l3 2",
+  reset: "M3 10a9 9 0 1 1 1 7M3 4v6h6",
+  down: "M6 9l6 6 6-6",
+  check: "M5 12.5l4.5 4.5L19 7.5",
+  list: "M9 6h11M9 12h11M9 18h11M4.5 6h.1M4.5 12h.1M4.5 18h.1",
+  close: "M6 6l12 12M18 6 6 18",
+  pause: "M8 5v14M16 5v14",
+  play: "M6 4l13 8-13 8Z",
+  hand: "M7 12V5a1.6 1.6 0 0 1 3.2 0v6-8a1.6 1.6 0 0 1 3.2 0v8-6a1.6 1.6 0 0 1 3.2 0v7-4a1.6 1.6 0 0 1 3.2 0v7a7 7 0 0 1-12 5l-5-7q-1-4 2-3l2.2 2Z",
+};
+const icon = (name) =>
+  '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' +
+  icons[name] +
+  '"/></svg>';
+document
+  .querySelectorAll("[data-icon]")
+  .forEach((el) => (el.innerHTML = icon(el.dataset.icon)));
 
-/* Lessons */
-const lessons = {
-  beginner:[
-    "က ခ ဂ ဃ ၚ စ ဆ ဇ ၛ ည",
-    "ဋ ဌ ဍ ဎ ဏ တ ထ ဒ ဓ န",
-    "ပ ဖ ဗ ဘ မ ယ ရ လ ဝ",
-    "သ ဟ ဠ ၜ အ ၝ",
-    "က ကာ ကိ ကီ ကု ကူ ကေ ကဲ ကော ကဴ ကံ ကး",
-    "ခ ခါ ခိ ခဳ ခု ခူ ခေ ခဲ ခေါ ခဴ ခံ ခး",
-    "ဂ ဂါ ဂိ ဂဳ ဂု ဂူ ဂေ ဂဲ ဂော ဂဴ ဂံ ဂး",
-    "စ စာ စိ စဳ စု စူ စေ စဲ စော စဴ စံ စး"
-  ],
-  intermediate:[
-    "မ္ၚဵုရအဴ မသကလောကောဒေံတအ် ပ္ဍဲကဵုတ္ၚဲဏအ်",
-    "ဂကောံမန်ပိုဲ ဂွံလုပ်သီု ရေင်သကအ် ပံင်ကောံ",
-    "ပ္ဍဲကဵု လိက်ပတ်မန် နွံကဵု ဂလာန်ဇမၠိၚ်",
-    "ပညာ ဒှ်အလုံ ညံင်ရဴ ဍာ်ဂၠိုင် သွက်ဂွံစသုင်",
-    "မေတ္တာ ကေုာံ ကရုဏာ ဒှ်တမ် အဓိကပ္ဍဲကဵု ဘဝမၞိဟ်"
-  ],
-  advanced:[
-    "ဘဝမၞိဟ်ဂှ် ဒှ်ဍာ်ဇမၠေအ် မွဲကရေက် တုဲ ပ္ဍဲကဵုလမျီုဂှ်",
-    "နွံကဵု သဘင်ကမၠောန် ဗွဲမဂၠိုင် ယေန်သၞာင်မန်မဂွံဆက်ကၠောန်",
-    "ကၠုင် နူကဵု အကြာဲဂမၠိုင်ဂှ် ဂလာန်ဇမၠိင် ကေုာံ ရုပ်ရဴ မဗဵုလဂူ",
-    "နဲကဲ သိပ္ပံပရေင် မတိုန်ဗဂေတ် အာကၠုင်ဂှ် ကမၠောန်မွဲမွဲ ညံင်ရဴ",
-    "ဂွံပြံင်လှာဲ ဗွဲမအရေဝ်ဂေါဝ် မဒက်ပ်တန် လဝ်လၟိုန်ကာလဂှ်"
-  ],
-  practice:[]
+function read(key, fallback) {
+  try {
+    return JSON.parse(localStorage.getItem(key)) ?? fallback;
+  } catch {
+    return fallback;
+  }
+}
+function write(key, value) {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+  } catch {}
+}
+
+const prefs = {
+  layout: "anonta",
+  guide: true,
+  audio: read("soundOn", true),
+  shuffle: false,
+  upper: false,
+  ...read("mon_settings", {}),
+};
+if (!Object.hasOwn(layouts, prefs.layout)) prefs.layout = "anonta";
+const LEVELS = {
+  beginner: "Beginner · တမ်မူလ",
+  words: "Words · ဝေါဟာရ",
+  intermediate: "Intermediate · ကဵုလဒေါဝ်",
+  advanced: "Advanced · ဇၞော်ကဵုဒြဟတ်",
+  practice: "Practice · ဗ္တောန်",
+};
+const CONTINUOUS = ["paragraphs", "articles"];
+const CREDITS = {
+  book: "ဗီုဂလာန်မန် · ရာမညသဳရိန္ဓရ · Mon Thit Sa",
+  wiki: "Mon Wikipedia · CC BY-SA 4.0",
+  dictionary: "Mon Wiktionary · CC BY-SA 4.0",
+};
+const lessonIds = (stage) => stage.groups.flatMap((group) => group.lessons);
+const course = stages.flatMap(lessonIds);
+const stageOf = (id) => stages.find((stage) => stage.id === lessons[id].stage);
+const lessonName = (id) =>
+  LEVELS[id] || stageOf(id).name + " · " + lessons[id].title;
+const nextLesson = (id) => course[(course.indexOf(id) + 1) % course.length];
+const progress = read("mon_progress", null) || {};
+if (!course.includes(prefs.lesson)) prefs.lesson = course[0];
+
+// Saved progress outlives lesson edits, so only trust what still fits.
+function usable(saved, level) {
+  if (!Array.isArray(saved?.order)) return false;
+  // Lines added since then go at the end.
+  for (let i = saved.order.length; i < lessons[level].lines.length; i++)
+    saved.order.push(i);
+  const size = lessons[level].lines.length;
+  return (
+    saved.order.length === size &&
+    new Set(saved.order).size === size &&
+    saved.order.every((i) => Object.hasOwn(lessons[level].lines, i)) &&
+    Number.isInteger(saved.index) &&
+    saved.index >= 0 &&
+    saved.index < size &&
+    [saved.pos, saved.done, saved.ms, saved.attempts].every(Number.isFinite) &&
+    Array.isArray(saved.errors)
+  );
+}
+function newSession(level) {
+  const { lines, stage } = lessons[level];
+  const order = lines.map((_, i) => i);
+  if (prefs.shuffle && !CONTINUOUS.includes(stage)) {
+    for (let i = order.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [order[i], order[j]] = [order[j], order[i]];
+    }
+  }
+  return {
+    level,
+    order,
+    index: 0,
+    pos: 0,
+    finished: [],
+    done: 0,
+    ms: 0,
+    errors: [],
+    attempts: 0,
+  };
+}
+const stored = read("mon_sessions", null) || {};
+const saves = {};
+for (const level of Object.keys(lessons)) {
+  const saved = stored[level];
+  if (level === "practice" || !usable(saved, level)) continue;
+  // Sessions saved before lines could be picked were always done in order.
+  if (
+    !Array.isArray(saved.finished) ||
+    saved.finished.includes(saved.index) ||
+    saved.finished.length >= saved.order.length
+  )
+    saved.finished = saved.order.map((_, i) => i).slice(0, saved.index);
+  saves[level] = { ...saved, level };
+}
+let session,
+  started = null,
+  paused = false,
+  shift = false,
+  latched = false,
+  error = "", // the wrong key's code
+  text = "",
+  steps = [],
+  lastKey = 0;
+const IDLE = 10000;
+let historyRows = read("mnw_history", []);
+if (!Array.isArray(historyRows)) historyRows = [];
+historyRows = historyRows.filter(
+  (row) =>
+    row &&
+    (Object.hasOwn(LEVELS, row.lesson) || course.includes(row.lesson)) &&
+    Number.isFinite(row.wpm) &&
+    Number.isFinite(row.acc),
+);
+const elapsed = () =>
+  session.ms + (started === null ? 0 : performance.now() - started);
+const duration = (ms) =>
+  Math.floor(ms / 60000) +
+  ":" +
+  String(Math.floor(ms / 1000) % 60).padStart(2, "0");
+const accuracy = () =>
+  Math.min(
+    session.errors.length ? 99 : 100,
+    Math.round(
+      100 * (1 - session.errors.length / Math.max(1, session.attempts)),
+    ),
+  );
+const speed = () =>
+  Math.round(
+    ((session.done + session.pos) * 12000) / Math.max(1000, elapsed()),
+  );
+const isModal = () => !!document.querySelector("dialog[open]");
+
+function persist() {
+  if (session.level === "practice") return;
+  if (session.finished.length === session.order.length)
+    delete saves[session.level];
+  else saves[session.level] = { ...session, ms: elapsed() };
+  write("mon_sessions", saves);
+}
+function stop() {
+  session.ms = elapsed();
+  started = null;
+}
+// The syllable that holds a keystroke: first and last+1 step, and its text.
+function syllable(pos) {
+  let from = 0;
+  for (const cluster of clusters(text)) {
+    if (from + cluster.length > pos)
+      return { from, to: from + cluster.length, cluster };
+    from += cluster.length;
+  }
+  return { from: 0, to: 0, cluster: "" };
+}
+// Layouts order keys differently inside a syllable, so restart the syllable.
+function loadLine() {
+  text = lessons[session.level].lines[session.order[session.index]];
+  steps = keySteps(text, prefs.layout);
+  session.pos = syllable(session.pos).from;
+  error = "";
+}
+function goToLine(index) {
+  stop();
+  session.index = index;
+  session.pos = 0;
+  paused = shift = latched = false;
+  loadLine();
+  persist();
+  render();
+}
+function selectLevel(level, fresh = false) {
+  if (session) {
+    stop();
+    persist();
+  }
+  if (fresh) delete saves[level];
+  session = saves[level] || newSession(level);
+  if (level !== "practice" && prefs.lesson !== level) {
+    prefs.lesson = level;
+    write("mon_settings", prefs);
+  }
+  drawStages();
+  paused = shift = latched = false;
+  loadLine();
+  render();
+}
+
+function drawStages() {
+  $("stages").replaceChildren(
+    ...stages.map((stage) => {
+      const button = document.createElement("button");
+      const mon = document.createElement("small");
+      mon.lang = "mnw";
+      mon.textContent = stage.mon;
+      button.append(stage.name, mon);
+      button.setAttribute("aria-pressed", stage.id === lessons[prefs.lesson].stage);
+      button.onclick = () => {
+        const ids = lessonIds(stage);
+        if (stage.id !== lessons[prefs.lesson].stage)
+          selectLevel(
+            ids.find((id) => saves[id]) ||
+              ids.find((id) => !progress[id]) ||
+              ids[0],
+          );
+        else openCourse();
+      };
+      return button;
+    }),
+  );
+}
+function drawCourse(stageId) {
+  const stage = stages.find((stage) => stage.id === stageId);
+  const ids = lessonIds(stage);
+  const done = ids.filter((id) => progress[id]).length;
+  $("courseStage").value = stageId;
+  $("courseLevel").textContent = LEVELS[stage.level];
+  $("courseDone").textContent = done + " / " + ids.length;
+  const indexed = stage.groups.every((group) => group.name.length < 5);
+  const compact = indexed && stage.groups.length > 1;
+  $("lessonList").className = compact ? "indexed" : "titled";
+  $("lessonList").replaceChildren(
+    ...stage.groups.map((group) => {
+      const section = document.createElement("section");
+      if (group.name) {
+        const heading = document.createElement("h3");
+        heading.lang = "mnw";
+        heading.textContent = group.name;
+        section.append(heading);
+      }
+      const list = document.createElement("div");
+      list.append(
+        ...group.lessons.map((id, i) => {
+          const { title, lines } = lessons[id];
+          const button = document.createElement("button");
+          const label = document.createElement("span");
+          label.lang = "mnw";
+          label.textContent = compact ? i + 1 : title;
+          button.append(label);
+          if (!compact) {
+            const count = document.createElement("small");
+            count.textContent =
+              lines.length + (lines.length === 1 ? " line" : " lines");
+            button.append(count);
+          }
+          if (progress[id])
+            button.insertAdjacentHTML("beforeend", icon("check"));
+          button.setAttribute(
+            "aria-label",
+            title +
+              ", " +
+              lines.length +
+              " lines" +
+              (progress[id] ? ", done" : saves[id] ? ", started" : ""),
+          );
+          button.classList.toggle("done", !!progress[id]);
+          button.classList.toggle("started", !progress[id] && !!saves[id]);
+          if (id === prefs.lesson) button.setAttribute("aria-current", "true");
+          button.onclick = () => {
+            $("course").close();
+            selectLevel(id);
+          };
+          return button;
+        }),
+      );
+      section.append(list);
+      return section;
+    }),
+  );
+}
+function openCourse() {
+  drawCourse(lessons[prefs.lesson].stage);
+  openDialog("course");
+  const current = $("lessonList").querySelector("[aria-current]");
+  current?.scrollIntoView({ block: "center" });
+  current?.focus({ preventScroll: true });
+}
+
+const labels = {
+  Backquote: "`",
+  Minus: "-",
+  Equal: "=",
+  BracketLeft: "[",
+  BracketRight: "]",
+  Backslash: "\\",
+  Semicolon: ";",
+  Quote: "'",
+  Comma: ",",
+  Period: ".",
+  Slash: "/",
+  Space: "Space",
+  Shift: "Shift",
+  Backspace: "⌫",
+};
+const keyName = (code) => labels[code] || code.replace(/Key|Digit/, "");
+const fingers = { P: "little", R: "ring", M: "middle", I: "index" };
+const fingerNames = { P: "ကောန်တဲ", R: "ကြဴတဲ", M: "တဲလဒေါဝ်", I: "တဲစၞောန်" };
+const keyboardRows = ROWS.map((row) => row.slice());
+keyboardRows[0].push("Backspace");
+keyboardRows[3].unshift("Shift");
+keyboardRows[3].push("Shift");
+const keys = [];
+keyboardRows.forEach((codes) => {
+  const row = document.createElement("div");
+  row.className = "row";
+  codes.forEach((code) => {
+    const button = document.createElement("button");
+    button.dataset.code = code;
+    button.className = "key " + (CODE_TO_FINGER[code] || "control");
+    button.tabIndex = -1;
+    button.addEventListener("click", () => {
+      press(code, latched || shift);
+      button.blur();
+    });
+    keys.push(button);
+    row.append(button);
+  });
+  $("keyboard").append(row);
+});
+
+function hand(side) {
+  const digits = [
+    ["P", 4, 35],
+    ["R", 24, 15],
+    ["M", 44, 5],
+    ["I", 64, 18],
+  ];
+  return (
+    '<svg viewBox="0 0 130 111" aria-hidden="true">' +
+    digits
+      .map(
+        ([id, x, y]) =>
+          '<rect id="' +
+          side +
+          id +
+          '" x="' +
+          x +
+          '" y="' +
+          y +
+          '" width="16" height="' +
+          (77 - y) +
+          '" rx="8"/>',
+      )
+      .join("") +
+    '<path id="' +
+    side +
+    'TH" d="M68 84 100 53Q110 45 116 55Q119 60 113 68L85 103H68Z"/>' +
+    '<path class="palm" d="M4 66H80V80L94 66 108 74 88 99Q82 108 69 108H34Q4 107 4 78Z"/>' +
+    '<path fill="none" d="M4 65V78Q4 107 34 108H69Q82 108 88 99L108 74M20 65V70M24 65V70M40 65V70M44 65V70M60 65V70M64 65V70M80 65V73"/></svg>'
+  );
+}
+$("left").innerHTML = hand("L");
+$("right").innerHTML = hand("R");
+
+function nextKey() {
+  const key = findKey(prefs.layout, steps[session.pos].glyph);
+  return { ...key, finger: CODE_TO_FINGER[key.code] };
+}
+function drawKeyboard() {
+  const { code, shifted, finger } = nextKey();
+  const upper = shift || latched;
+  keys.forEach((button) => {
+    const id = button.dataset.code;
+    const pair = layouts[prefs.layout][id];
+    const name = keyName(id);
+    const active = id === code || (id === "Shift" && shifted && !upper);
+    button.classList.toggle("active", active);
+    button.classList.toggle("held", id === "Shift" && upper);
+    button.classList.toggle("miss", id === error);
+    if (pair && id !== "Space") {
+      const glyph = pair[Number(upper || (id === code && shifted))];
+      button.innerHTML =
+        "<span>" +
+        name +
+        '</span><strong lang="mnw">' +
+        glyph +
+        "</strong>" +
+        (prefs.upper && !upper && !active
+          ? "<small>" + pair[1] + "</small>"
+          : "");
+      button.setAttribute("aria-label", name + " " + glyph);
+    } else if (id === "Backspace") {
+      button.innerHTML = icon("delete");
+      button.setAttribute("aria-label", "Backspace · ဖျေံ");
+    } else button.textContent = id === "Space" ? "Space · ခြာ" : name;
+  });
+  $("hands").hidden = !prefs.guide;
+  document.querySelectorAll("#hands svg [id]").forEach((el) => {
+    el.classList.toggle(
+      "lit",
+      el.id === finger || (finger === "TH" && el.id.endsWith("TH")),
+    );
+  });
+  const side = finger[0] === "L";
+  const english =
+    finger === "TH"
+      ? "Either thumb"
+      : (side ? "Left " : "Right ") + fingers[finger[1]] + " finger";
+  const mon =
+    finger === "TH"
+      ? "တၞုၚ်တဲ"
+      : (side ? "ပါဲ" : "ပုၚ်") + " · " + fingerNames[finger[1]];
+  $("hint").innerHTML =
+    "<b>" + english + '</b><small lang="mnw">' + mon + "</small>";
+}
+function stats() {
+  $("speed").textContent = started === null && !session.ms ? 0 : speed();
+  $("accuracy").textContent = accuracy() + "%";
+  $("time").textContent = duration(elapsed());
+}
+function render() {
+  const { index, order, pos } = session;
+  const lesson = lessons[session.level];
+  $("title").textContent = lesson.title;
+  $("line").textContent = index + 1 + " / " + order.length;
+  $("lesson").setAttribute(
+    "aria-label",
+    "Choose lesson. Now: " + lesson.title + ", line " + $("line").textContent,
+  );
+  const long = order.length > 16;
+  $("track").hidden = long;
+  $("bar").hidden = !long;
+  $("bar").max = order.length;
+  $("bar").value = session.finished.length;
+  const ahead = CONTINUOUS.includes(lesson.stage);
+  $("ahead").hidden = !ahead;
+  $("ahead").textContent = ahead
+    ? lesson.lines[order[index + 1]] || "\u00a0"
+    : "";
+  const page = lesson.pages?.[lesson.pages.length > 1 ? order[index] : 0];
+  $("credit").hidden = !lesson.credit;
+  $("credit").textContent = page
+    ? pages[page] + " · " + CREDITS.wiki
+    : CREDITS[lesson.credit] || "";
+  if (page) $("credit").href = "https://mnw.wikipedia.org/?curid=" + page;
+  else $("credit").removeAttribute("href");
+  $("track").replaceChildren(
+    ...order.map((_, i) => {
+      const part = document.createElement("button");
+      const done = session.finished.includes(i);
+      part.className = (done ? "done" : "") + (i === index ? " now" : "");
+      part.title = "Line " + (i + 1);
+      part.setAttribute("aria-label", part.title + (done ? ", done" : ""));
+      if (i === index) part.setAttribute("aria-current", "step");
+      part.onclick = (event) => {
+        goToLine(i);
+        // Rendering replaced the button, so keep keyboard users in place.
+        if (!event.detail) $("track").children[i].focus();
+      };
+      return part;
+    }),
+  );
+  const prompt = $("prompt");
+  prompt.classList.toggle("long", text.length > 36);
+  prompt.classList.toggle("dense", text.length > 60);
+  prompt.classList.toggle("wrong", !!error);
+  prompt.replaceChildren();
+  const { from, to, cluster } = syllable(pos);
+  // One box per word, so lines only break at spaces.
+  let start = 0;
+  for (const word of text.split(/( )/)) {
+    const end = start + word.length;
+    const slice = (a, b) => text.slice(Math.max(a, start), Math.min(b, end));
+    const box = document.createElement("span");
+    box.className = word === " " ? "gap" : "word";
+    const typed = document.createElement("span");
+    typed.className = "typed";
+    typed.textContent = start < from ? slice(start, from) : "";
+    box.append(typed);
+    if (from >= start && from < end) {
+      const cursor = document.createElement("mark");
+      cursor.textContent = cluster;
+      box.append(cursor, slice(to, end));
+    } else if (start >= to) box.append(word);
+    prompt.append(box);
+    start = end;
+  }
+  const status = $("status");
+  status.classList.toggle("error", !!error);
+  const label = document.createElement("span");
+  label.className = "label";
+  label.textContent = paused
+    ? "Paused · ဒေါံဇူ"
+    : error
+      ? "Try again · တက်ပၠန်"
+      : started === null
+        ? "Press · တက်"
+        : "Next · ဂတ";
+  status.replaceChildren(label);
+  if (paused) status.append("Type to continue");
+  else {
+    // Every key of the syllable, so stacked letters can be learned as a unit.
+    const list = document.createElement("span");
+    list.className = "sequence";
+    steps.slice(from, to).forEach(({ glyph }, i) => {
+      const cap = document.createElement("kbd");
+      const { code, shifted } = findKey(prefs.layout, glyph);
+      const now = from + i === pos;
+      cap.className = now ? "now" : from + i < pos ? "done" : "";
+      cap.textContent = (shifted ? "Shift " : "") + keyName(code);
+      if (to - from > 1) {
+        const letter = document.createElement("i");
+        letter.lang = "mnw";
+        letter.textContent = glyph;
+        cap.append(letter);
+      }
+      list.append(cap);
+    });
+    status.append(list);
+    if (started === null && !session.ms) {
+      const hint = document.createElement("span");
+      hint.className = "hint";
+      hint.textContent = "to start";
+      status.append(hint);
+    }
+  }
+  $("pause").innerHTML = paused
+    ? icon("play") + "<span>Resume · ဆက်</span>"
+    : icon("pause") + "<span>Pause · ဒေါံ</span>";
+  $("pause").setAttribute("aria-label", $("pause").textContent);
+  drawKeyboard();
+  stats();
+}
+
+let audioContext;
+function tick(correct) {
+  if (!prefs.audio || !window.AudioContext) return;
+  audioContext ??= new AudioContext();
+  if (audioContext.state !== "running") audioContext.resume();
+  const note = audioContext.createOscillator();
+  const gain = audioContext.createGain();
+  note.frequency.value = correct ? 670 : 190;
+  gain.gain.setValueAtTime(0.055, audioContext.currentTime);
+  gain.gain.exponentialRampToValueAtTime(
+    0.0001,
+    audioContext.currentTime + 0.12,
+  );
+  note.connect(gain).connect(audioContext.destination);
+  note.start();
+  note.stop(audioContext.currentTime + 0.12);
+}
+
+function press(code, shifted) {
+  if (isModal()) return;
+  if (code === "Shift") {
+    latched = !latched;
+    drawKeyboard();
+    return;
+  }
+  const glyph = layouts[prefs.layout][code]?.[Number(shifted)];
+  if (code !== "Backspace" && !glyph) return;
+  paused = latched = false;
+  if (code === "Backspace") {
+    if (!error && session.pos) session.pos--;
+    error = "";
+    render();
+    return;
+  }
+  lastKey = performance.now();
+  started ??= lastKey;
+  // A key can type several characters at once, such as ဏ္ဍ on Shift 2.
+  const expected = steps
+    .slice(session.pos, session.pos + glyph.length)
+    .map((step) => step.glyph)
+    .join("");
+  const correct = expected === glyph;
+  session.attempts++;
+  tick(correct);
+  if (!correct) {
+    error = code;
+    const { at } = steps[session.pos];
+    session.errors.push(
+      text[at] === " "
+        ? " "
+        : text.slice(0, at).split(" ").pop() + text.slice(at).split(" ")[0],
+    );
+    render();
+    return;
+  }
+  error = "";
+  session.pos += glyph.length;
+  if (session.pos === steps.length) {
+    session.done += session.pos;
+    session.pos = 0;
+    if (!session.finished.includes(session.index))
+      session.finished.push(session.index);
+    const { finished, order, index } = session;
+    if (finished.length === order.length) {
+      stop();
+      persist();
+      finish();
+      return;
+    }
+    // Carry on from here, then return to any line that was skipped.
+    do session.index = (session.index + 1) % order.length;
+    while (finished.includes(session.index) && session.index !== index);
+    loadLine();
+    persist();
+  }
+  render();
+}
+
+document.addEventListener("keydown", (event) => {
+  if (
+    isModal() ||
+    event.metaKey ||
+    event.altKey ||
+    event.ctrlKey ||
+    event.isComposing
+  )
+    return;
+  const control = event.target.closest?.("button,select");
+  if (control && event.code === "Space") return;
+  if (event.key === "Shift") {
+    if (event.repeat) return;
+    shift = true;
+    drawKeyboard();
+    return;
+  }
+  if (event.code === "Escape") {
+    $("pause").click();
+    return;
+  }
+  if (
+    !(event.code in layouts[prefs.layout] || event.code === "Backspace")
+  )
+    return;
+  event.preventDefault();
+  // Typing always goes to the exercise, even right after using a control.
+  control?.blur();
+  if (!event.repeat || event.code === "Backspace")
+    press(event.code, event.shiftKey || latched);
+});
+document.addEventListener("keyup", (event) => {
+  if (event.key === "Shift") {
+    shift = false;
+    if (!isModal()) drawKeyboard();
+  }
+});
+function pause() {
+  stop();
+  paused = true;
+  shift = latched = false;
+  persist();
+  render();
+}
+window.addEventListener("blur", () => {
+  shift = false;
+  if (started !== null) pause();
+  else if (!isModal()) drawKeyboard();
+});
+window.addEventListener("pagehide", () => {
+  stop();
+  persist();
+});
+setInterval(() => {
+  if (started === null) return;
+  // Time spent away from the keys does not count towards speed.
+  if (performance.now() - lastKey > IDLE) {
+    session.ms += lastKey - started;
+    started = null;
+    persist();
+  }
+  stats();
+}, 500);
+$("pause").onclick = () => {
+  if (!paused) pause();
+  else {
+    paused = false;
+    render();
+  }
+};
+$("reset").onclick = () => {
+  stop();
+  session.pos = 0;
+  paused = latched = false;
+  error = "";
+  persist();
+  render();
+};
+$("lesson").onclick = openCourse;
+$("courseStage").append(
+  ...stages.map((stage) => new Option(stage.name + " · " + stage.mon, stage.id)),
+);
+$("courseStage").onchange = (event) => drawCourse(event.target.value);
+$("layout").onchange = (event) => {
+  prefs.layout = event.target.value;
+  write("mon_settings", prefs);
+  latched = false;
+  event.target.blur();
+  loadLine();
+  render();
+};
+function preferences() {
+  write("mon_settings", prefs);
+  $("layout").value = prefs.layout;
+  $("sound").innerHTML = icon(prefs.audio ? "volume" : "muted");
+  $("sound").title = "Sound · ရမျာၚ်";
+  $("sound").setAttribute("aria-label", $("sound").title);
+  for (const name of ["guide", "sound"])
+    $(name).setAttribute(
+      "aria-pressed",
+      prefs[name === "sound" ? "audio" : name],
+    );
+  for (const name of ["shuffle", "upper", "audio"])
+    $(name).checked = prefs[name];
+  drawKeyboard();
+}
+for (const name of ["shuffle", "upper", "audio"])
+  $(name).onchange = () => {
+    prefs[name] = $(name).checked;
+    preferences();
+  };
+$("guide").onclick = () => {
+  prefs.guide = !prefs.guide;
+  preferences();
+};
+$("sound").onclick = () => {
+  prefs.audio = !prefs.audio;
+  preferences();
+  tick(true);
+};
+$("history").setAttribute("aria-label", "History · လၟေၚ်");
+document.querySelectorAll(".close").forEach((btn) => {
+  btn.setAttribute("aria-label", "Close · ကၟာတ်");
+  btn.onclick = () => btn.closest("dialog").close();
+});
+function openDialog(id) {
+  stop();
+  persist();
+  shift = false;
+  render();
+  $(id).showModal();
+}
+$("settings").onclick = () => openDialog("options");
+$("again").onclick = () => {
+  $("options").close();
+  selectLevel(session.level, true);
 };
 
-/* State */
-let currentLesson='';
-let currentTextIndex=0;
-let currentText='';
-let typedText='';
-let startTime=null;
-let timer=null;
-let isTyping=false;
-let currentPosition=0;
-let totalTypedChars=0;
-let totalCorrectChars=0;
-let vkbShiftLatched=false;
-let typingListenersBound=false;
-
-let mistakeCharCounts=new Map();
-let mistakeWordCounts=new Map();
-
-/* Sounds */
-const correctSound=new Audio('https://actions.google.com/sounds/v1/cartoon/wood_plank_flicks.ogg');
-const errorSound=new Audio('https://actions.google.com/sounds/v1/cartoon/clang_and_wobble.ogg');
-correctSound.volume=.25; errorSound.volume=.2;
-let soundOn = JSON.parse(localStorage.getItem('soundOn') || 'true');
-function toggleSound(){
-  soundOn = !soundOn;
-  localStorage.setItem('soundOn', soundOn);
-  document.getElementById('soundBtn').innerHTML = soundOn ? '<i class="fas fa-volume-up"></i>' : '<i class="fas fa-volume-mute"></i>';
-}
-
-/* Layout helpers from keymaps.js */
-let currentLayoutId = localStorage.getItem('mnw_layout') || 'unicode';
-const getLayoutMap = () => (currentLayoutId==='a1'? window.MON_A1_MAP : window.MON_UNICODE_MAP);
-
-/* Build Virtual Keyboard */
-function buildKeyboard(){
-  const map=getLayoutMap();
-  const container=document.getElementById('keyboardLayout');
-  container.innerHTML='';
-  container.classList.toggle('shift-latched', vkbShiftLatched);
-  window.ROWS.forEach(rowCodes=>{
-    const rowDiv=document.createElement('div'); rowDiv.className='keyboard-row';
-    rowCodes.forEach(code=>{
-      const [base='', shifted='']= (map[code] || ['', '']);
-      const keyDiv=document.createElement('div');
-      const finger = window.CODE_TO_FINGER[code] || 'TH';
-      keyDiv.className='key ' + (code==='Space'?'space-key ':'') + 'f-' + finger;
-      keyDiv.dataset.code=code; keyDiv.dataset.base=base; keyDiv.dataset.shift=shifted;
-
-      const cap=document.createElement('div'); cap.className='cap';
-      const s=document.createElement('div'); s.className='glyph-shift'; s.textContent=(code==='Space'||!shifted)?'':shifted;
-      const b=document.createElement('div'); b.className='glyph-base'; b.textContent=(code==='Space')?'Space':(base||'');
-      cap.appendChild(s); cap.appendChild(b); keyDiv.appendChild(cap);
-
-      keyDiv.addEventListener('click',(e)=>{
-        if(!isTyping) return;
-        const useShift=(e.shiftKey || vkbShiftLatched) && shifted;
-        const ch= useShift ? shifted : base;
-        if(!ch && code!=='Space') return;
-        const input=document.getElementById('typingInput');
-        input.value += (code==='Space') ? ' ' : ch;
-        input.dispatchEvent(new Event('input',{bubbles:true}));
-      });
-
-      rowDiv.appendChild(keyDiv);
-    });
-    container.appendChild(rowDiv);
+function finish() {
+  const wpm = speed(),
+    acc = accuracy();
+  const best = Math.max(
+    0,
+    ...historyRows.filter((r) => r.lesson === session.level).map((r) => r.wpm),
+  );
+  $("best").textContent = !best
+    ? ""
+    : wpm > best
+      ? "New best speed. It was " + best + " WPM."
+      : "Your best speed here is " + best + " WPM.";
+  if (session.level !== "practice") {
+    const record = progress[session.level];
+    progress[session.level] = {
+      wpm: Math.max(wpm, record?.wpm || 0),
+      acc: Math.max(acc, record?.acc || 0),
+    };
+    write("mon_progress", progress);
+  }
+  historyRows.push({
+    lesson: session.level,
+    dt: new Date().toISOString(),
+    wpm,
+    acc,
   });
-  updateVirtualKeyboard();
-}
-
-function setLayout(id){
-  currentLayoutId = (id==='a1') ? 'a1' : 'unicode';
-  localStorage.setItem('mnw_layout', currentLayoutId);
-  document.getElementById('layoutSelect').value = currentLayoutId;
-  buildKeyboard();
-}
-function setShiftLatched(on){
-  vkbShiftLatched = !!on;
-  const btn=document.getElementById('shiftToggleBtn');
-  const kb=document.getElementById('keyboardLayout');
-  btn.classList.toggle('active', vkbShiftLatched);
-  btn.setAttribute('aria-pressed', String(vkbShiftLatched));
-  btn.title = vkbShiftLatched ? 'Shift latched (click to release)' : 'Latch Shift for virtual keys';
-  kb.classList.toggle('shift-latched', vkbShiftLatched);
-}
-
-/* Progress persistence */
-function saveProgress(){
-  localStorage.setItem('mnw_typing_progress', JSON.stringify({
-    lesson: currentLesson, index: currentTextIndex, totalTypedChars, totalCorrectChars
-  }));
-}
-function loadProgressFor(lesson){
-  const raw = localStorage.getItem('mnw_typing_progress');
-  if(!raw) return null;
-  const p = JSON.parse(raw);
-  return p.lesson===lesson ? p : null;
-}
-
-/* Lesson flow */
-function startLesson(level){
-  currentLesson=level;
-  mistakeCharCounts=new Map();
-  mistakeWordCounts=new Map();
-  const texts=[...(lessons[level]||[])];
-  if(document.getElementById('shuffleToggle').checked){
-    for(let i=texts.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [texts[i],texts[j]]=[texts[j],texts[i]]; }
-    lessons[level]=texts;
-  }
-  const resume=loadProgressFor(level);
-  if(resume && level!=='practice'){
-    currentTextIndex = Math.min(resume.index, texts.length);
-    totalTypedChars = resume.totalTypedChars || 0;
-    totalCorrectChars = resume.totalCorrectChars || 0;
-  }else{
-    currentTextIndex=0; totalTypedChars=0; totalCorrectChars=0;
-  }
-  loadCurrentText();
-  document.getElementById('lessonSelection').classList.add('hidden');
-  document.getElementById('typingInterface').classList.remove('hidden');
-  resetStats();
-  document.getElementById('soundBtn').innerHTML = soundOn ? '<i class="fas fa-volume-up"></i>' : '<i class="fas fa-volume-mute"></i>';
-}
-
-function loadCurrentText(){
-  const texts=lessons[currentLesson]||[];
-  if(currentTextIndex < texts.length){
-    currentText = texts[currentTextIndex];
-    displayText();
-    resetTyping();
-  }else{
-    showResults();
-  }
-}
-
-function displayText(){
-  const textDisplay=document.getElementById('textDisplay');
-  textDisplay.innerHTML='';
-  for(let i=0;i<currentText.length;i++){
-    const span=document.createElement('span');
-    span.textContent=currentText[i]; span.id=`char-${i}`;
-    textDisplay.appendChild(span);
-  }
-  if(currentText.length>0){ document.getElementById('char-0').classList.add('current-char'); }
-}
-
-/* Typing */
-function startTyping(){
-  if(!isTyping){
-    isTyping=true;
-    startTime=new Date();
-    const input=document.getElementById('typingInput');
-    input.disabled=false; input.focus();
-    document.getElementById('startBtn').classList.add('hidden');
-    document.getElementById('pauseBtn').classList.remove('hidden');
-    timer=setInterval(updateTimer,100);
-    if(!typingListenersBound){
-      input.addEventListener('input', handleTyping);
-      input.addEventListener('keydown', handleKeyDown);
-      typingListenersBound=true;
-    }
-  }
-}
-document.addEventListener('keydown',()=>{
-  if(!isTyping && !document.getElementById('typingInterface').classList.contains('hidden')) startTyping();
-});
-function pauseTyping(){
-  isTyping=false; clearInterval(timer);
-  const input=document.getElementById('typingInput');
-  input.disabled=true;
-  document.getElementById('startBtn').classList.remove('hidden');
-  document.getElementById('pauseBtn').classList.add('hidden');
-}
-function resetTyping(){
-  isTyping=false; clearInterval(timer); startTime=null; currentPosition=0; typedText='';
-  const input=document.getElementById('typingInput'); input.value=''; input.disabled=true;
-  document.getElementById('startBtn').classList.remove('hidden');
-  document.getElementById('pauseBtn').classList.add('hidden');
-  updateStats();
-}
-
-function handleTyping(event){
-  if(!isTyping) return;
-  typedText = event.target.value;
-  currentPosition = typedText.length;
-
-  // Per-keystroke mistake detection
-  const i=currentPosition-1;
-  if(i>=0 && i<currentText.length){
-    const want=currentText[i], got=typedText[i];
-    if(got!==want){
-      mistakeCharCounts.set(want,(mistakeCharCounts.get(want)||0)+1);
-      const word=getWordAt(currentText,i);
-      if(word.trim().length){ mistakeWordCounts.set(word,(mistakeWordCounts.get(word)||0)+1); }
-    }
-  }
-
-  updateCharacterHighlighting();
-  updateKeyboardHint();
-
-  if(typedText===currentText){
-    totalTypedChars += typedText.length;
-    for(let k=0;k<typedText.length;k++){ if(typedText[k]===currentText[k]) totalCorrectChars++; }
-    currentTextIndex++; saveProgress();
-    setTimeout(()=>loadCurrentText(), 450);
-  }
-  updateStats();
-}
-function getWordAt(text,pos){
-  let s=pos,e=pos; while(s>0 && text[s-1]!==' ') s--; while(e<text.length && text[e]!==' ') e++;
-  return text.slice(s,e);
-}
-function handleKeyDown(event){ if(event.key==='Tab') event.preventDefault(); }
-
-/* Physical mapping: event.code + evt.shiftKey */
-document.addEventListener('keydown',(evt)=>{
-  if(!isTyping) return;
-  if(evt.metaKey || evt.ctrlKey || evt.altKey) return;
-  const map = getLayoutMap();
-  const pair = map[evt.code];
-  if(!pair) return;
-  const ch = evt.shiftKey ? (pair[1] || pair[0]) : pair[0];
-  if(!ch && evt.code!=='Space') return;
-  evt.preventDefault();
-  const input=document.getElementById('typingInput');
-  input.value += (evt.code==='Space') ? ' ' : ch;
-  input.dispatchEvent(new Event('input',{bubbles:true}));
-});
-
-/* Visuals & Hints */
-function updateCharacterHighlighting(){
-  for(let i=0;i<currentText.length;i++){ const el=document.getElementById(`char-${i}`); el.className=''; }
-  for(let i=0;i<Math.min(typedText.length,currentText.length);i++){
-    const el=document.getElementById(`char-${i}`);
-    if(typedText[i]===currentText[i]){
-      el.classList.add('correct-char'); if(soundOn){ try{ correctSound.currentTime=0; correctSound.play(); }catch(e){} }
-    }else{
-      el.classList.add('incorrect-char'); if(soundOn){ try{ errorSound.currentTime=0; errorSound.play(); }catch(e){} }
-    }
-  }
-  if(currentPosition<currentText.length){
-    const cur=document.getElementById(`char-${currentPosition}`);
-    if(cur && !cur.classList.contains('correct-char') && !cur.classList.contains('incorrect-char')) cur.classList.add('current-char');
-  }
-}
-function updateKeyboardHint(){
-  const hint=document.getElementById('keyboardHint');
-  const nextCharEl=document.getElementById('nextChar');
-  if(currentPosition<currentText.length){
-    const ch=currentText[currentPosition];
-    nextCharEl.textContent=ch; hint.classList.remove('hidden');
-  }else{ hint.classList.add('hidden'); }
-  updateVirtualKeyboard();
-  updateFingerGuide();
-}
-function updateVirtualKeyboard(){
-  const layout=document.getElementById('keyboardLayout');
-  layout.querySelectorAll('.key').forEach(k=>k.classList.remove('active','next-key'));
-  if(currentPosition<currentText.length){
-    const target=currentText[currentPosition];
-    const keys=[...layout.querySelectorAll('.key')].filter(k=>k.dataset.base===target || k.dataset.shift===target);
-    keys.forEach(k=>k.classList.add('next-key'));
-  }
-}
-function updateFingerGuide(){
-  ['dot-LP','dot-LR','dot-LM','dot-LI','dot-LTH','dot-RTH','dot-RI','dot-RM','dot-RR','dot-RP']
-    .forEach(id=>document.getElementById(id).classList.remove('finger-active'));
-  if(currentPosition>=currentText.length) return;
-  const ch=currentText[currentPosition], map=getLayoutMap();
-  let code=null; for(const [c,[b,s]] of Object.entries(map)){ if(b===ch || s===ch){ code=c; break; } }
-  const finger = window.CODE_TO_FINGER[code||'Space'] || 'TH';
-  const dotId = finger==='LP'?'dot-LP': finger==='LR'?'dot-LR': finger==='LM'?'dot-LM': finger==='LI'?'dot-LI':
-                finger==='RI'?'dot-RI': finger==='RM'?'dot-RM': finger==='RR'?'dot-RR':
-                finger==='RP'?'dot-RP': (ch===' ' ? 'dot-LTH' : 'dot-RTH');
-  const el=document.getElementById(dotId); if(el) el.classList.add('finger-active');
-}
-
-/* Timer & Stats */
-function updateTimer(){
-  if(startTime){
-    const elapsed=(new Date()-startTime)/1000;
-    const m=Math.floor(elapsed/60), s=Math.floor(elapsed%60);
-    document.getElementById('timeDisplay').textContent = `${m}:${String(s).padStart(2,'0')}`;
-  }
-}
-function updateStats(){
-  const elapsedMin = startTime ? (new Date()-startTime)/1000/60 : 0;
-  const wpm = elapsedMin>0 ? Math.round(((totalCorrectChars + (typedText.length?typedText.length:0))/5)/elapsedMin) : 0;
-  const accuracy = (totalTypedChars + typedText.length) > 0 ? Math.round(((totalCorrectChars + countCorrectSoFar())/(totalTypedChars + typedText.length))*100) : 100;
-  document.getElementById('wpmDisplay').textContent = wpm;
-  document.getElementById('accuracyDisplay').textContent = `${accuracy}%`;
-
-  const totalTexts=(lessons[currentLesson]||[]).length || 1;
-  const denom = currentText.length || 1;
-  const progress = ((currentTextIndex + (currentPosition/denom)) / totalTexts) * 100;
-  document.getElementById('progressText').textContent = `${Math.round(progress)}%`;
-  const circumference=175.929;
-  document.getElementById('progressCircle').style.strokeDashoffset = circumference - (progress/100)*circumference;
-}
-function countCorrectSoFar(){ let c=0; for(let i=0;i<Math.min(typedText.length,currentText.length);i++){ if(typedText[i]===currentText[i]) c++; } return c; }
-function resetStats(){
-  document.getElementById('timeDisplay').textContent='0:00';
-  document.getElementById('wpmDisplay').textContent='0';
-  document.getElementById('accuracyDisplay').textContent='100%';
-  document.getElementById('progressText').textContent='0%';
-  document.getElementById('progressCircle').style.strokeDashoffset='175.929';
-  document.getElementById('keyboardHint').classList.add('hidden');
-}
-
-/* Results, History, Badges */
-const HISTORY_KEY='mnw_history'; const BADGES_KEY='mnw_badges';
-function loadHistory(){ try{ return JSON.parse(localStorage.getItem(HISTORY_KEY)||'[]'); }catch{ return []; } }
-function saveHistory(arr){ localStorage.setItem(HISTORY_KEY, JSON.stringify(arr)); }
-function loadBadges(){ try{ return JSON.parse(localStorage.getItem(BADGES_KEY)||'{}'); }catch{ return {}; } }
-function saveBadges(obj){ localStorage.setItem(BADGES_KEY, JSON.stringify(obj)); }
-
-function showResults(){
-  isTyping=false; clearInterval(timer);
-  const elapsedMin = startTime ? (new Date()-startTime)/1000/60 : 0;
-  const wpm = elapsedMin>0 ? Math.round((totalCorrectChars/5)/elapsedMin) : 0;
-  const accuracy = totalTypedChars>0 ? Math.round((totalCorrectChars/totalTypedChars)*100) : 100;
-  const minutes=Math.floor((new Date()-startTime)/1000/60);
-  const seconds=Math.floor(((new Date()-startTime)/1000)%60);
-
-  document.getElementById('finalWPM').textContent=wpm;
-  document.getElementById('finalAccuracy').textContent=`${accuracy}%`;
-  document.getElementById('finalTime').textContent=`${minutes}:${String(seconds).padStart(2,'0')}`;
-  document.getElementById('finalErrors').textContent= totalTypedChars - totalCorrectChars;
-
-  const emoji=document.getElementById('resultEmoji');
-  if(accuracy>=95 && wpm>=40) emoji.textContent='🏆';
-  else if(accuracy>=90 && wpm>=30) emoji.textContent='🎉';
-  else if(accuracy>=80) emoji.textContent='👏';
-  else emoji.textContent='💪';
-
-  document.getElementById('practiceBtn').classList.toggle('hidden', mistakeWordCounts.size===0 && mistakeCharCounts.size===0);
-
-  const history=loadHistory();
-  history.push({ dt:new Date().toISOString(), lesson: currentLesson, wpm, acc: accuracy });
-  saveHistory(history.slice(-200));
-
-  const badges=loadBadges();
-  if(!badges.first_complete) badges.first_complete=true;
-  if(wpm>=30) badges.wpm_30=true;
-  if(accuracy===100) badges.acc_100=true;
-  if(history.length>=5) badges.five_done=true;
-  saveBadges(badges);
-
-  document.getElementById('resultsModal').classList.remove('hidden');
-}
-function tryAgain(){
-  document.getElementById('resultsModal').classList.add('hidden');
-  currentTextIndex=0; totalTypedChars=0; totalCorrectChars=0;
-  mistakeCharCounts=new Map(); mistakeWordCounts=new Map();
-  saveProgress(); loadCurrentText();
-}
-function backToLessons(){
-  document.getElementById('resultsModal').classList.add('hidden');
-  document.getElementById('typingInterface').classList.add('hidden');
-  document.getElementById('lessonSelection').classList.remove('hidden');
-  resetStats(); clearInterval(timer); startTime=null;
-}
-
-/* Error-focused practice */
-function startPracticeMistakes(){
-  const topWords = [...mistakeWordCounts.entries()].sort((a,b)=>b[1]-a[1]).map(x=>x[0]).slice(0,20);
-  const topChars = [...mistakeCharCounts.entries()].sort((a,b)=>b[1]-a[1]).map(x=>x[0]).slice(0,20);
-  const lines=[];
-  if(topWords.length){
-    for(const w of topWords){ lines.push((w+' ').repeat(PRACTICE_REPEAT).trim()); }
-  }else if(topChars.length){
-    const row=topChars.join(' ');
-    lines.push((row+' ').repeat(PRACTICE_REPEAT).trim());
-    lines.push(topChars.join(''));
-  }else{
-    alert("No mistakes recorded — great job!"); return;
-  }
-  lessons.practice=lines;
-  document.getElementById('resultsModal').classList.add('hidden');
-  startLesson('practice');
-}
-
-/* History/Profile UI */
-function openHistory(){ renderHistoryTable(); renderBadges(); renderHistoryChart();
-  const m=document.getElementById('historyModal'); m.classList.remove('hidden'); m.classList.add('flex'); }
-function closeHistory(){ const m=document.getElementById('historyModal'); m.classList.add('hidden'); m.classList.remove('flex'); }
-function renderHistoryTable(){
-  const tbody=document.getElementById('historyTable');
-  const history=loadHistory().slice().reverse().slice(0,50);
-  tbody.innerHTML = history.map(h=>{
-    const d=new Date(h.dt);
-    const ds = d.toLocaleDateString() + ' ' + d.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
-    const lesson=h.lesson.charAt(0).toUpperCase()+h.lesson.slice(1);
-    return `<tr class="border-b last:border-0"><td class="py-1 pr-2 whitespace-nowrap">${ds}</td><td class="py-1 pr-2">${lesson}</td><td class="py-1 pr-2">${h.wpm}</td><td class="py-1">${h.acc}%</td></tr>`;
-  }).join('');
-}
-function renderBadges(){
-  const el=document.getElementById('badgesWrap'); el.innerHTML='';
-  const b=loadBadges();
-  const all=[
-    { key:'first_complete', label:'First Lesson Complete', icon:'fa-flag-checkered' },
-    { key:'wpm_30', label:'30 WPM', icon:'fa-tachometer-alt' },
-    { key:'acc_100', label:'100% Accuracy', icon:'fa-bullseye' },
-    { key:'five_done', label:'5 Sessions', icon:'fa-medal' }
+  historyRows = historyRows.slice(-200);
+  write("mnw_history", historyRows);
+  const badges = read("mnw_badges", {});
+  badges.first_complete = true;
+  if (wpm >= 30) badges.wpm_30 = true;
+  if (!session.errors.length) badges.acc_100 = true;
+  if (historyRows.length >= 5) badges.five_done = true;
+  write("mnw_badges", badges);
+  stats();
+  const metrics = [
+    ["WPM", wpm],
+    ["Accuracy · ဒးရး", acc + "%"],
+    ["Time · အခိၚ်", duration(elapsed())],
+    ["Errors · ဗၠေတ်", session.errors.length],
   ];
-  all.forEach(x=>{
-    const owned=!!b[x.key];
-    const div=document.createElement('span');
-    div.className='badge '+(owned?'':'opacity-50');
-    div.innerHTML=`<i class="fa ${x.icon}"></i> ${x.label}`;
-    el.appendChild(div);
-  });
+  $("scores").replaceChildren(
+    ...metrics.map(([label, value]) => {
+      const item = document.createElement("div");
+      const number = document.createElement("strong");
+      number.textContent = value;
+      item.append(number, label);
+      return item;
+    }),
+  );
+  $("practice").hidden = !session.errors.length;
+  const next = document.createElement("span");
+  next.lang = "mnw";
+  next.textContent = lessonName(nextLesson(prefs.lesson));
+  $("next").replaceChildren("Next · ဂတ", next);
+  $("results").showModal();
 }
-function renderHistoryChart(){
-  const canvas=document.getElementById('historyChart');
-  const ctx=canvas.getContext('2d');
-  const history=loadHistory().slice(-50);
-  ctx.clearRect(0,0,canvas.width,canvas.height);
-  const PADL=36,PADR=10,PADT=14,PADB=24;
-  const W=canvas.width-PADL-PADR, H=canvas.height-PADT-PADB;
-  ctx.strokeStyle='#e5e7eb'; ctx.lineWidth=1;
-  for(let i=0;i<=5;i++){ const y=PADT+H*i/5; ctx.beginPath(); ctx.moveTo(PADL,y); ctx.lineTo(PADL+W,y); ctx.stroke(); }
-  const xs=i=>PADL + (history.length<=1?0:(W*i/(history.length-1)));
-  const maxWPM=Math.max(60, ...history.map(h=>h.wpm||0));
-  const ysW=v=> PADT + H*(1-(v/maxWPM));
-  const ysA=v=> PADT + H*(1-(v/100));
-  // WPM line
-  ctx.lineWidth=2; ctx.strokeStyle='#3b82f6'; ctx.beginPath();
-  history.forEach((h,i)=>{ const x=xs(i), y=ysW(h.wpm||0); if(i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y); }); ctx.stroke();
-  // Accuracy line
-  ctx.strokeStyle='#10b981'; ctx.beginPath();
-  history.forEach((h,i)=>{ const x=xs(i), y=ysA(h.acc||0); if(i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y); }); ctx.stroke();
-  // Legend + labels
-  ctx.fillStyle='#111827'; ctx.font='12px system-ui, -apple-system, Segoe UI, Roboto, sans-serif';
-  ctx.fillText('WPM', PADL, PADT-2); ctx.fillStyle='#3b82f6'; ctx.fillRect(PADL-24, PADT-10, 12, 3);
-  ctx.fillStyle='#111827'; ctx.fillText('Accuracy', PADL+60, PADT-2); ctx.fillStyle='#10b981'; ctx.fillRect(PADL+28, PADT-10, 12, 3);
-  ctx.fillStyle='#6b7280'; ctx.textAlign='right'; ctx.fillText(String(maxWPM), PADL-6, ysW(maxWPM)+4); ctx.fillText('0', PADL-6, ysW(0)+4);
-  ctx.textAlign='left'; ctx.fillText('100%', PADL+W+6, ysA(100)+4); ctx.fillText('0%', PADL+W+6, ysA(0)+4);
-}
-
-/* Init */
-document.addEventListener('DOMContentLoaded',()=>{
-  const layoutSelect=document.getElementById('layoutSelect');
-  layoutSelect.value=currentLayoutId;
-  layoutSelect.addEventListener('change',(e)=>setLayout(e.target.value)); setLayout(currentLayoutId);
-
-  const shiftBtn=document.getElementById('shiftToggleBtn');
-  shiftBtn.addEventListener('click',()=>{ setShiftLatched(!vkbShiftLatched); buildKeyboard(); });
-  setShiftLatched(false);
-
-  const sb=document.getElementById('soundBtn');
-  if(sb) sb.innerHTML = soundOn ? '<i class="fas fa-volume-up"></i>' : '<i class="fas fa-volume-mute"></i>';
-
-  runSelfTests();
+document.addEventListener("click", (event) => {
+  if (
+    event.detail &&
+    document.activeElement instanceof HTMLButtonElement &&
+    !isModal()
+  )
+    document.activeElement.blur();
 });
-
-/* Export UI functions for inline handlers */
-Object.assign(window, { startLesson, startTyping, pauseTyping, resetTyping, backToLessons, tryAgain, toggleSound, openHistory, closeHistory, startPracticeMistakes });
-
-/* ===== Self-tests ===== */
-function runSelfTests(){
-  const out=[]; const ok=(name,cond)=>{ out.push(`${cond?'✅':'❌'} ${name}`); if(!cond) console.error('[TEST FAIL]',name); };
-  ok('window.startLesson exists', typeof window.startLesson==='function');
-  ok('Unicode Digit1 base/shift', window.MON_UNICODE_MAP.Digit1?.[0]===u('1041') && window.MON_UNICODE_MAP.Digit1?.[1]===u('100D'));
-  ok('Unicode Minus shift is "x"', window.MON_UNICODE_MAP.Minus?.[1]==='x');
-  ok('A1 Slash shift', window.MON_A1_MAP.Slash?.[1]===u('104B'));
-  ok('Digit3 → LM', window.CODE_TO_FINGER.Digit3==='LM');
-  ok('KeyJ → RI', window.CODE_TO_FINGER.KeyJ==='RI');
-  ok('Space → TH', window.CODE_TO_FINGER.Space==='TH');
-  setLayout('unicode');
-  buildKeyboard();
-  const minusKey=document.querySelector('.key[data-code="Minus"]');
-  ok('Minus shows base', minusKey?.dataset.base==='-');
-  ok('Minus shows shift', minusKey?.dataset.shift==='x');
-  const chip=document.getElementById('testChip'); chip.style.display='block'; chip.textContent=out.join(' • ');
+function restart(level, fresh = true) {
+  $("results").close();
+  selectLevel(level, fresh);
 }
+// Focus rests on the heading, so a stray Space after the last word does nothing.
+$("results").onkeydown = (event) => {
+  if (event.key === "Enter" && !event.repeat && event.target.id === "resultTitle")
+    $("next").click();
+};
+$("results").oncancel = (event) => {
+  event.preventDefault();
+  restart(session.level);
+};
+$("retry").onclick = () => restart(session.level);
+$("next").onclick = () => restart(nextLesson(prefs.lesson), false);
+$("practice").onclick = () => {
+  const counts = new Map();
+  for (const word of session.errors)
+    counts.set(word, (counts.get(word) || 0) + 1);
+  // The most missed words first, short enough to finish in one sitting.
+  lessons.practice = {
+    title: "ဗ္တောန်အက္ခရ်ဗၠေတ်",
+    lines: [...counts]
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 8)
+      .map(([word]) =>
+        Array(5)
+          .fill(word === " " ? "က" : word)
+          .join(" "),
+      ),
+  };
+  restart("practice");
+};
+$("history").onclick = () => {
+  const badges = read("mnw_badges", {});
+  $("badges").textContent = Object.entries({
+    first_complete: "First lesson",
+    acc_100: "Perfect accuracy",
+    wpm_30: "30 WPM",
+    five_done: "5 sessions",
+  })
+    .filter(([id]) => badges[id])
+    .map(([, name]) => "★ " + name)
+    .join("   ");
+  const entries = $("entries");
+  entries.replaceChildren();
+  if (!historyRows.length)
+    entries.textContent =
+      "Complete a lesson to see your results. · ဗ္တောန်တုဲ ညာတ်တၚ်ဂၞၚ်မာန်။";
+  else {
+    const table = document.createElement("table");
+    const rows = historyRows.slice(-50).reverse();
+    const chart = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    chart.setAttribute("viewBox", "0 0 400 92");
+    const max = Math.max(60, ...rows.map((r) => r.wpm));
+    for (const [field, limit, color] of [
+      ["wpm", max, "#875000"],
+      ["acc", 100, "#7757ab"],
+    ]) {
+      const path = document.createElementNS(chart.namespaceURI, "polyline");
+      path.setAttribute(
+        "points",
+        rows
+          .slice()
+          .reverse()
+          .map((r, i) =>
+            [
+              5 + (i * 390) / Math.max(1, rows.length - 1),
+              88 - (r[field] * 84) / limit,
+            ].join(","),
+          )
+          .join(" "),
+      );
+      path.setAttribute("stroke", color);
+      chart.append(path);
+    }
+    if (rows.length > 1) {
+      chart.setAttribute("role", "img");
+      chart.setAttribute(
+        "aria-label",
+        "Speed and accuracy, oldest to newest. The table below has the numbers.",
+      );
+      const legend = document.createElement("p");
+      legend.className = "legend";
+      for (const [name, range] of [
+        ["WPM", "0–" + max],
+        ["Accuracy", "0–100%"],
+      ]) {
+        const item = document.createElement("span");
+        item.textContent = name + " " + range;
+        legend.append(item);
+      }
+      entries.append(chart, legend);
+    }
+    const head = table.createTHead().insertRow();
+    for (const name of ["Date", "Lesson", "WPM", "Accuracy"]) {
+      const th = document.createElement("th");
+      th.scope = "col";
+      th.textContent = name;
+      head.append(th);
+    }
+    const body = table.createTBody();
+    for (const values of [
+      ...rows.map((r) => [
+        r.dt ? new Date(r.dt).toLocaleDateString() : "–",
+        lessonName(r.lesson),
+        r.wpm,
+        r.acc + "%",
+      ]),
+    ]) {
+      const tr = body.insertRow();
+      values.forEach((value) => (tr.insertCell().textContent = value));
+    }
+    entries.append(table);
+  }
+  openDialog("records");
+};
+selectLevel(prefs.lesson);
+preferences();

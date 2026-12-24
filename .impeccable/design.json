@@ -1,0 +1,301 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-24T01:28:42.406Z",
+  "title": "Design System: Mon Typing Tutor",
+  "extensions": {
+    "colorMeta": {
+      "teal": {
+        "role": "primary",
+        "displayName": "teal",
+        "canonical": "#007868",
+        "tonalRamp": [
+          "oklch(15% 0.0425 179.2)",
+          "oklch(26% 0.0682 179.2)",
+          "oklch(38% 0.0870 179.2)",
+          "oklch(49% 0.0935 179.2)",
+          "oklch(61% 0.0880 179.2)",
+          "oklch(72% 0.0721 179.2)",
+          "oklch(84% 0.0451 179.2)",
+          "oklch(95% 0.0146 179.2)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "ink",
+        "canonical": "#182f38",
+        "tonalRamp": [
+          "oklch(15% 0.0151 225.2)",
+          "oklch(26% 0.0243 225.2)",
+          "oklch(38% 0.0309 225.2)",
+          "oklch(49% 0.0333 225.2)",
+          "oklch(61% 0.0313 225.2)",
+          "oklch(72% 0.0256 225.2)",
+          "oklch(84% 0.0160 225.2)",
+          "oklch(95% 0.0052 225.2)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "muted",
+        "canonical": "#596d79",
+        "tonalRamp": [
+          "oklch(15% 0.0138 234.5)",
+          "oklch(26% 0.0222 234.5)",
+          "oklch(38% 0.0284 234.5)",
+          "oklch(49% 0.0305 234.5)",
+          "oklch(61% 0.0287 234.5)",
+          "oklch(72% 0.0235 234.5)",
+          "oklch(84% 0.0147 234.5)",
+          "oklch(95% 0.0048 234.5)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "line",
+        "canonical": "#dce4e8",
+        "tonalRamp": [
+          "oklch(15% 0.0046 228.9)",
+          "oklch(26% 0.0074 228.9)",
+          "oklch(38% 0.0095 228.9)",
+          "oklch(49% 0.0102 228.9)",
+          "oklch(61% 0.0096 228.9)",
+          "oklch(72% 0.0079 228.9)",
+          "oklch(84% 0.0049 228.9)",
+          "oklch(95% 0.0016 228.9)"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "paper",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(15% 0.0000 146.3)",
+          "oklch(26% 0.0000 146.3)",
+          "oklch(38% 0.0000 146.3)",
+          "oklch(49% 0.0000 146.3)",
+          "oklch(61% 0.0000 146.3)",
+          "oklch(72% 0.0000 146.3)",
+          "oklch(84% 0.0000 146.3)",
+          "oklch(95% 0.0000 146.3)"
+        ]
+      },
+      "wash": {
+        "role": "neutral",
+        "displayName": "wash",
+        "canonical": "#f5f8f9",
+        "tonalRamp": [
+          "oklch(15% 0.0016 219.5)",
+          "oklch(26% 0.0025 219.5)",
+          "oklch(38% 0.0032 219.5)",
+          "oklch(49% 0.0035 219.5)",
+          "oklch(61% 0.0033 219.5)",
+          "oklch(72% 0.0027 219.5)",
+          "oklch(84% 0.0017 219.5)",
+          "oklch(95% 0.0005 219.5)"
+        ]
+      },
+      "little": {
+        "role": "secondary",
+        "displayName": "little",
+        "canonical": "#fce0e2",
+        "tonalRamp": [
+          "oklch(15% 0.0141 12.8)",
+          "oklch(26% 0.0226 12.8)",
+          "oklch(38% 0.0288 12.8)",
+          "oklch(49% 0.0310 12.8)",
+          "oklch(61% 0.0292 12.8)",
+          "oklch(72% 0.0239 12.8)",
+          "oklch(84% 0.0149 12.8)",
+          "oklch(95% 0.0048 12.8)"
+        ]
+      },
+      "ring": {
+        "role": "secondary",
+        "displayName": "ring",
+        "canonical": "#ffedcb",
+        "tonalRamp": [
+          "oklch(15% 0.0220 83.4)",
+          "oklch(26% 0.0353 83.4)",
+          "oklch(38% 0.0450 83.4)",
+          "oklch(49% 0.0484 83.4)",
+          "oklch(61% 0.0456 83.4)",
+          "oklch(72% 0.0373 83.4)",
+          "oklch(84% 0.0233 83.4)",
+          "oklch(95% 0.0076 83.4)"
+        ]
+      },
+      "middle": {
+        "role": "secondary",
+        "displayName": "middle",
+        "canonical": "#daf2df",
+        "tonalRamp": [
+          "oklch(15% 0.0162 151.7)",
+          "oklch(26% 0.0261 151.7)",
+          "oklch(38% 0.0333 151.7)",
+          "oklch(49% 0.0357 151.7)",
+          "oklch(61% 0.0337 151.7)",
+          "oklch(72% 0.0276 151.7)",
+          "oklch(84% 0.0172 151.7)",
+          "oklch(95% 0.0056 151.7)"
+        ]
+      },
+      "left-index": {
+        "role": "secondary",
+        "displayName": "left index",
+        "canonical": "#d8ebff",
+        "tonalRamp": [
+          "oklch(15% 0.0154 249.6)",
+          "oklch(26% 0.0247 249.6)",
+          "oklch(38% 0.0315 249.6)",
+          "oklch(49% 0.0339 249.6)",
+          "oklch(61% 0.0319 249.6)",
+          "oklch(72% 0.0261 249.6)",
+          "oklch(84% 0.0163 249.6)",
+          "oklch(95% 0.0053 249.6)"
+        ]
+      },
+      "right-index": {
+        "role": "secondary",
+        "displayName": "right index",
+        "canonical": "#e6e1ff",
+        "tonalRamp": [
+          "oklch(15% 0.0185 293.2)",
+          "oklch(26% 0.0297 293.2)",
+          "oklch(38% 0.0379 293.2)",
+          "oklch(49% 0.0408 293.2)",
+          "oklch(61% 0.0384 293.2)",
+          "oklch(72% 0.0314 293.2)",
+          "oklch(84% 0.0196 293.2)",
+          "oklch(95% 0.0064 293.2)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Practice line",
+        "purpose": "Mon exercises."
+      }
+    },
+    "shadows": [
+      {
+        "name": "sheet",
+        "value": "0 3px 6px #18354104",
+        "purpose": "Lesson sheet."
+      },
+      {
+        "name": "selected",
+        "value": "0 1px 4px #203f4824",
+        "purpose": "Active level."
+      },
+      {
+        "name": "dialog",
+        "value": "0 20px 80px #0b272e33",
+        "purpose": "Dialogs."
+      }
+    ],
+    "motion": [
+      {
+        "name": "key",
+        "value": "transform 0.09s",
+        "purpose": "Keystroke."
+      },
+      {
+        "name": "switch",
+        "value": "transform 0.2s",
+        "purpose": "Finger guide toggle."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "max-width-760",
+        "value": "760px"
+      },
+      {
+        "name": "max-width-580",
+        "value": "580px"
+      },
+      {
+        "name": "max-width-480",
+        "value": "480px"
+      },
+      {
+        "name": "max-width-370",
+        "value": "370px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Next level",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Advance after completion.",
+      "html": "<button class=\"ds-button-primary\">Next level · ကဆံင်ဂတ</button>",
+      "css": ".ds-button-primary{font:600 15px DM,Mon,sans-serif;cursor:pointer;border:0;border-radius:9px;min-height:40px;padding:8px;background:var(--teal,#007868);color:white}.ds-button-primary:focus-visible{outline:3px solid #078a86;outline-offset:3px}"
+    },
+    {
+      "name": "Retry",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Repeat the lesson.",
+      "html": "<button class=\"ds-button-secondary\">Try again · စတၟိ</button>",
+      "css": ".ds-button-secondary{font:600 15px DM,Mon,sans-serif;cursor:pointer;border:0;border-radius:9px;min-height:40px;padding:8px;background:#edf3f4;color:var(--ink,#182f38)}.ds-button-secondary:focus-visible{outline:3px solid #078a86;outline-offset:3px}"
+    },
+    {
+      "name": "Level",
+      "kind": "nav",
+      "refersTo": "level-selected",
+      "description": "Current practice level.",
+      "html": "<button class=\"ds-level-selected\" aria-pressed=\"true\">Beginner<small lang=\"mnw\">တမ်မူလ</small></button>",
+      "css": ".ds-level-selected{font:600 15px DM,Mon,sans-serif;cursor:pointer;border:0;border-radius:9px;min-height:40px;padding:8px;background:white;color:var(--teal,#007868);font-size:14px;padding:6px 16px 4px;box-shadow:0 1px 4px #203f4824}.ds-level-selected small{display:block;font:500 12px/1.9 Mon}.ds-level-selected:focus-visible{outline:3px solid #078a86;outline-offset:3px}"
+    },
+    {
+      "name": "Exercise",
+      "kind": "card",
+      "refersTo": "exercise",
+      "description": "Mon practice line.",
+      "html": "<div class=\"ds-exercise\" lang=\"mnw\">က ခ ဂ ဃ ၚ</div>",
+      "css": ".ds-exercise{background:white;color:#3b505b;font:500 clamp(32px,3.7vw,48px)/2 Mon;text-align:center;border-radius:19px;padding:18px 26px 12px;border:1px solid var(--line,#dce4e8);box-shadow:0 3px 6px #18354104}"
+    },
+    {
+      "name": "Keyboard layout",
+      "kind": "input",
+      "refersTo": "layout-select",
+      "description": "Select a layout.",
+      "html": "<select class=\"ds-layout-select\" aria-label=\"Keyboard\"><option>Mon Anonta</option><option>Mon Unicode</option><option>Mon A1</option></select>",
+      "css": ".ds-layout-select{font:600 15px DM,Mon,sans-serif;cursor:pointer;border:0;border-radius:9px;min-height:40px;padding:8px;padding:8px 24px 8px 0;background:transparent;color:var(--ink,#182f38)}.ds-layout-select:focus-visible{outline:3px solid #078a86;outline-offset:3px}"
+    },
+    {
+      "name": "Active key",
+      "kind": "custom",
+      "refersTo": "active-key",
+      "description": "Next physical key.",
+      "html": "<button class=\"ds-active-key\"><span>U</span>က</button>",
+      "css": ".ds-active-key{font:600 15px DM,Mon,sans-serif;cursor:pointer;border:0;border-radius:9px;min-height:40px;padding:8px;position:relative;padding:8px 0 0;width:56px;height:53px;font:550 23px/1 Mon;background:var(--teal,#007868);color:white;transition:transform .09s;transform:translateY(1px)}.ds-active-key span{position:absolute;left:7px;top:4px;font:650 11px DM}.ds-active-key:hover{filter:brightness(.96)}.ds-active-key:active{transform:translateY(3px)}.ds-active-key:focus-visible{outline:3px solid #078a86;outline-offset:3px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The daylight desk",
+    "overview": "White paper and a cool background frame the Mon text. Pastel keys show where each finger belongs.\n\nA shared teal cue connects the current letter, its key and the finger to use. Bilingual labels keep the instructions close to the controls.",
+    "keyCharacteristics": [
+      "Generous space for stacked Mon glyphs",
+      "Synchronized key and finger cues",
+      "Compact bilingual controls"
+    ],
+    "rules": [
+      {
+        "name": "The shared cue rule",
+        "body": "Update the active key and finger together without a color fade.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "Do keep the full Mon cluster together when highlighting a keystroke.",
+      "Do pair each hand diagram with a written finger hint."
+    ],
+    "donts": [
+      "Don't rely on color alone to identify a key.",
+      "Don't animate the change between level selections."
+    ]
+  }
+}

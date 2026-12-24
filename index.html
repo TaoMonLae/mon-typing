@@ -1,241 +1,161 @@
-<!DOCTYPE html>
-<html lang="mnw">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mon Typing Tutor - ဂကောံအက္ခရ်မန်</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css">
-</head>
-<body class="typing-container">
-  <div class="container mx-auto px-4 py-6">
-    <!-- Header -->
-    <div class="flex items-start justify-between mb-6">
-      <div class="text-center mx-auto">
-        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/207fcc5a-95be-4d5b-b631-f508d63f79b3.png"
-          alt="Mon typing tutor logo" class="mx-auto mb-2 rounded-full shadow-lg w-20 h-20 object-cover" />
-        <h1 class="text-3xl font-bold text-white mb-1">Mon Typing Tutor</h1>
-        <p class="text-base text-purple-100 mon-text">ဗ္တောန်တက်လိက်မန်စိုအ်</p>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mon Typing Tutor · ဗ္တောန်တက်လိက်မန်စိုအ်</title>
+    <meta
+      name="description"
+      content="Learn to type Mon with the Mon Anonta and Mon A1 keyboard layouts."
+    />
+    <meta name="theme-color" content="#f5a81c" />
+    <link rel="icon" type="image/png" href="images/favicon.png" />
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="keymaps.js"></script>
+    <script defer src="lessons.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <div class="brand"><img src="images/hongsa.webp" width="44" height="44" alt="" />Mon Typing</div>
+        <button id="history">
+          <span data-icon="history"></span
+          ><span class="wide">History <small lang="mnw">လၟေၚ်</small></span>
+        </button>
+        <button id="sound"></button>
+        <button
+          id="settings"
+          aria-label="Settings · ပလေဝ်ပလေတ်"
+          title="Settings · ပလေဝ်ပလေတ်"
+          data-icon="settings"
+        ></button>
+      </nav>
+    </header>
+    <main>
+      <div class="heading">
+        <h1>
+          Typing practice <small lang="mnw">ဗ္တောန်တက်လိက်မန်စိုအ်</small>
+        </h1>
+        <div id="stages" role="group" aria-label="Course · ဗ္တောန်"></div>
       </div>
-      <div class="flex gap-2">
-        <button onclick="openHistory()"
-          class="bg-white/20 hover:bg-white/30 text-white px-3 py-2 rounded-lg text-sm backdrop-blur border border-white/30">
-          <i class="fa fa-user mr-1"></i>Profile</button>
-      </div>
-    </div>
-
-    <!-- Stats -->
-    <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8" id="statsContainer">
-      <div class="stats-card rounded-lg p-6 text-center text-white">
-        <div class="text-3xl font-bold" id="wpmDisplay">0</div>
-        <div class="text-sm opacity-75">WPM</div>
-      </div>
-      <div class="stats-card rounded-lg p-6 text-center text-white">
-        <div class="text-3xl font-bold" id="accuracyDisplay">100%</div>
-        <div class="text-sm opacity-75 mon-text">ဍာံပြ</div>
-      </div>
-      <div class="stats-card rounded-lg p-6 text-center text-white">
-        <div class="text-3xl font-bold" id="timeDisplay">0:00</div>
-        <div class="text-sm opacity-75 mon-text">အခိင်</div>
-      </div>
-      <div class="stats-card rounded-lg p-6 text-center text-white">
-        <div class="relative w-16 h-16 mx-auto">
-          <svg class="progress-ring w-16 h-16">
-            <circle cx="32" cy="32" r="28" stroke="rgba(255,255,255,0.3)" stroke-width="4" fill="transparent" />
-            <circle id="progressCircle" cx="32" cy="32" r="28" stroke="#10b981" stroke-width="4"
-              fill="transparent" stroke-dasharray="175.929" stroke-dashoffset="175.929" class="progress-ring-circle" />
-          </svg>
-          <div class="absolute inset-0 flex items-center justify-center">
-            <span id="progressText" class="text-sm font-bold">0%</span>
-          </div>
-        </div>
-        <div class="text-sm opacity-75 mt-2 mon-text">မူစိက္ဍိုပ်ကၠံ</div>
-      </div>
-    </div>
-
-    <!-- Lesson Selection -->
-    <div class="mb-8" id="lessonSelection">
-      <div class="flex items-center justify-between mb-3">
-        <h2 class="text-2xl font-bold text-white mon-text">ရုဲစှ်ပါဲနူဂကောံအက္ခရ်</h2>
-        <label class="text-sm text-white/90 flex items-center gap-2">
-          <input type="checkbox" id="shuffleToggle" class="accent-purple-600"> Shuffle
-        </label>
-      </div>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div class="lesson-card bg-white rounded-lg p-6 text-center" onclick="startLesson('beginner')">
-          <div class="text-4xl mb-2">🌱</div>
-          <h3 class="text-xl font-bold mb-1">တမ်မူလ</h3>
-          <p class="text-gray-600">အက္ခရ်မန် / ဝေါဟာရ</p>
-          <p class="mon-text text-lg mt-2">က ခ ဂ ဃ ၚ</p>
-        </div>
-        <div class="lesson-card bg-white rounded-lg p-6 text-center" onclick="startLesson('intermediate')">
-          <div class="text-4xl mb-2">📚</div>
-          <h3 class="text-xl font-bold mb-1">ကဵုလဒေါဝ်</h3>
-          <p class="text-gray-600">ဝေါဟာရ / ဝါကျ</p>
-          <p class="mon-text text-lg mt-2">မ္ၚဵုရအဴ</p>
-        </div>
-        <div class="lesson-card bg-white rounded-lg p-6 text-center" onclick="startLesson('advanced')">
-          <div class="text-4xl mb-2">🏆</div>
-          <h3 class="text-xl font-bold mb-1">ဇၞော်ကဵုဒြဟတ်</h3>
-          <p class="text-gray-600">လိက်ပတ် / ကဗျ</p>
-          <p class="mon-text text-lg mt-2">လိက်ပတ် ကေုာံ ကဗျ</p>
-        </div>
-      </div>
-    </div>
-
-    <!-- Typing Interface -->
-    <div class="hidden" id="typingInterface">
-      <div class="bg-white rounded-lg shadow-2xl p-8 max-w-5xl mx-auto">
-        <div class="mb-6">
-          <div class="bg-gray-50 rounded-lg p-6 border-2 border-gray-200">
-            <div id="textDisplay" class="mon-text text-2xl leading-relaxed"></div>
-          </div>
-        </div>
-        <div class="mb-6">
-          <div class="relative">
-            <textarea id="typingInput"
-              class="w-full h-32 p-4 border-2 border-gray-300 rounded-lg mon-text text-xl resize-none focus:border-blue-500 focus:outline-none"
-              placeholder="စတိုန်ရိုဟ်စၞောန်ထ္ၜး ပ္ဍဲဏအ်..." disabled></textarea>
-            <div id="keyboardHint" class="keyboard-hint absolute bottom-2 right-2 hidden">
-              <span class="mon-text">ဂတ: <span id="nextChar" class="font-bold text-lg"></span></span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Controls -->
-        <div class="flex flex-wrap gap-3 justify-center mb-4">
-          <button onclick="startTyping()" id="startBtn"
-            class="bg-green-500 hover:bg-green-600 text-white px-5 py-3 rounded-lg font-semibold transition-colors">
-            <i class="fas fa-play mr-2"></i>Start
+      <section class="sheet" aria-label="Exercise">
+        <div class="info">
+          <button id="lesson">
+            <span data-icon="list"></span><b id="title" lang="mnw"></b
+            ><span id="line"></span><span data-icon="down"></span>
           </button>
-          <button onclick="pauseTyping()" id="pauseBtn"
-            class="bg-yellow-500 hover:bg-yellow-600 text-white px-5 py-3 rounded-lg font-semibold transition-colors hidden">
-            <i class="fas fa-pause mr-2"></i>Pause
-          </button>
-          <button onclick="resetTyping()" id="resetBtn"
-            class="bg-red-500 hover:bg-red-600 text-white px-5 py-3 rounded-lg font-semibold transition-colors">
-            <i class="fas fa-redo mr-2"></i>Reset
-          </button>
-          <button onclick="backToLessons()"
-            class="bg-purple-500 hover:bg-purple-600 text-white px-5 py-3 rounded-lg font-semibold transition-colors">
-            <i class="fas fa-arrow-left mr-2"></i>Back
-          </button>
-          <button onclick="toggleSound()" id="soundBtn" title="Toggle sound effects"
-            class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-3 rounded-lg font-semibold">
-            <i class="fas fa-volume-up"></i>
-          </button>
-        </div>
-
-        <!-- Virtual Keyboard + Finger Guide -->
-        <div class="virtual-keyboard">
-          <div class="flex items-center justify-between mb-2">
-            <h3 class="text-lg font-bold mon-text">Virtual Keyboard</h3>
-            <div class="flex items-center gap-2">
-              <label class="text-sm text-gray-700 flex items-center gap-2">
-                Layout:
-                <select id="layoutSelect" class="border rounded px-2 py-1">
-                  <option value="unicode">Mon Unicode</option>
-                  <option value="a1">Mon A1 (Phonetic)</option>
-                </select>
-              </label>
-              <button id="shiftToggleBtn" class="shift-toggle px-3 py-1 rounded text-sm" title="Latch Shift for virtual keys">Shift</button>
-            </div>
+          <div id="track" role="group" aria-label="Lines"></div>
+          <progress id="bar" aria-label="Lines done"></progress>
+          <div class="metric" title="Speed · ပြဟ်">
+            <span data-icon="speed"></span><b id="speed">0</b> WPM
           </div>
-          <div id="keyboardLayout" class="mb-4"></div>
-
-          <!-- Finger Guide -->
-          <div class="finger-guide">
-            <div class="text-sm text-gray-700">Finger placement guide (next key’s finger glows)</div>
-            <div class="hands">
-              <div class="hand">
-                <div class="finger-dot LP" id="dot-LP" title="Left pinky"></div>
-                <div class="finger-dot LR" id="dot-LR" title="Left ring"></div>
-                <div class="finger-dot LM" id="dot-LM" title="Left middle"></div>
-                <div class="finger-dot LI" id="dot-LI" title="Left index"></div>
-                <div class="finger-dot TH" id="dot-LTH" title="Left thumb"></div>
-              </div>
-              <div class="hand">
-                <div class="finger-dot TH" id="dot-RTH" title="Right thumb"></div>
-                <div class="finger-dot RI" id="dot-RI" title="Right index"></div>
-                <div class="finger-dot RM" id="dot-RM" title="Right middle"></div>
-                <div class="finger-dot RR" id="dot-RR" title="Right ring"></div>
-                <div class="finger-dot RP" id="dot-RP" title="Right pinky"></div>
-              </div>
-            </div>
+          <div class="metric" title="Accuracy · ဒးရး">
+            <span data-icon="target"></span><b id="accuracy">100%</b>
+          </div>
+          <div class="metric" title="Time · အခိၚ်">
+            <span data-icon="clock"></span><b id="time">0:00</b>
           </div>
         </div>
-
+        <div id="prompt" lang="mnw" dir="ltr"></div>
+        <div id="ahead" lang="mnw" aria-hidden="true"></div>
+        <div class="actions">
+          <div id="status" role="status"></div>
+          <button id="pause"></button>
+          <button
+            id="reset"
+            title="Restart line · စတၟိ"
+            aria-label="Restart line · စတၟိ"
+            data-icon="reset"
+          ></button>
+        </div>
+        <a id="credit" lang="mnw" target="_blank" rel="noopener"></a>
+      </section>
+      <div class="tools">
+        <label
+          ><span data-icon="keyboard"></span
+          ><select id="layout" aria-label="Keyboard · ကွက်တက်လိက်">
+            <option value="anonta">Mon Anonta</option>
+            <option value="a1">Mon A1</option></select
+          ><span data-icon="down"></span
+        ></label>
+        <button id="guide">
+          <span data-icon="hand"></span>Finger guide
+          <small lang="mnw">နဲထ္ၜးတဲ</small><span class="switch"></span>
+        </button>
       </div>
-    </div>
-
-    <!-- Results Modal -->
-    <div id="resultsModal" class="fixed inset-0 bg-black bg-opacity-50 hidden flex items-center justify-center z-50">
-      <div class="bg-white rounded-lg p-8 max-w-md w-full mx-4">
-        <div class="text-center">
-          <div class="text-6xl mb-4" id="resultEmoji">🎉</div>
-          <h2 class="text-2xl font-bold mb-4">Lesson Complete!</h2>
-          <div class="space-y-2 mb-6">
-            <div class="flex justify-between"><span>WPM:</span><span id="finalWPM" class="font-bold">0</span></div>
-            <div class="flex justify-between"><span>Accuracy:</span><span id="finalAccuracy" class="font-bold">0%</span></div>
-            <div class="flex justify-between"><span>Time:</span><span id="finalTime" class="font-bold">0:00</span></div>
-            <div class="flex justify-between"><span>Errors:</span><span id="finalErrors" class="font-bold">0</span></div>
-          </div>
-          <div class="flex gap-3">
-            <button onclick="tryAgain()" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg flex-1">Try Again</button>
-            <button onclick="backToLessons()" class="bg-gray-500 hover:bg-gray-600 text-white px-4 py-2 rounded-lg flex-1">New Lesson</button>
-          </div>
-          <div class="mt-3">
-            <button id="practiceBtn" onclick="startPracticeMistakes()" class="bg-rose-500 hover:bg-rose-600 text-white px-4 py-2 rounded-lg w-full hidden">
-              Practice Mistakes
-            </button>
-          </div>
-        </div>
+      <div
+        id="keyboard"
+        role="group"
+        aria-label="Virtual keyboard · ကွက်တက်လိက်"
+      ></div>
+      <div id="hands">
+        <div id="left"></div>
+        <div id="hint"></div>
+        <div id="right"></div>
       </div>
-    </div>
-
-    <!-- History/Profile Modal -->
-    <div id="historyModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
-      <div class="bg-white rounded-lg p-6 w-[min(900px,92vw)] max-h-[86vh] overflow-auto">
-        <div class="flex items-center justify-between mb-2">
-          <h3 class="text-xl font-bold">Profile & History</h3>
-          <button onclick="closeHistory()" class="text-gray-600 hover:text-black"><i class="fa fa-times"></i></button>
-        </div>
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          <div class="border rounded-lg p-3">
-            <canvas id="historyChart" width="420" height="220"></canvas>
-          </div>
-          <div class="border rounded-lg p-3">
-            <h4 class="font-semibold mb-2">Recent Sessions</h4>
-            <div class="overflow-auto max-h-56">
-              <table class="w-full text-sm">
-                <thead class="sticky top-0 bg-white">
-                  <tr class="text-left border-b">
-                    <th class="py-1 pr-2">Date</th>
-                    <th class="py-1 pr-2">Lesson</th>
-                    <th class="py-1 pr-2">WPM</th>
-                    <th class="py-1">Accuracy</th>
-                  </tr>
-                </thead>
-                <tbody id="historyTable"></tbody>
-              </table>
-            </div>
-          </div>
-          <div class="border rounded-lg p-3 lg:col-span-2">
-            <h4 class="font-semibold mb-2">Achievements</h4>
-            <div id="badgesWrap"></div>
-          </div>
-        </div>
+    </main>
+    <dialog id="options" aria-labelledby="optionsTitle">
+      <button class="close" data-icon="close"></button>
+      <h2 id="optionsTitle">Settings <small lang="mnw">ပလေဝ်ပလေတ်</small></h2>
+      <label
+        >Shuffle lines <small lang="mnw">ဖျေံဗီုပြၚ်ကဵုသၠဲ</small
+        ><input type="checkbox" id="shuffle"
+      /></label>
+      <label
+        >Show shifted keys <small lang="mnw">ထ္ၜးအက္ခရ် Shift</small
+        ><input type="checkbox" id="upper"
+      /></label>
+      <label
+        >Key sounds <small lang="mnw">ရမျာၚ်</small
+        ><input type="checkbox" id="audio"
+      /></label>
+      <p>
+        Shuffle applies to new lessons. Paragraphs and articles stay in order. <span lang="mnw">သွက်ဗ္တောန်တၟိ။</span>
+      </p>
+      <button id="again">Restart this lesson</button>
+      <a
+        href="https://keyman.com/en/keyboards/mon_anonta"
+        target="_blank"
+        rel="noopener"
+        >Mon Anonta · © Anonta Mon ↗</a
+      >
+      <a
+        href="https://mnw.wikipedia.org/"
+        target="_blank"
+        rel="noopener"
+        >Lesson texts: Mon Wikipedia · CC BY-SA 4.0 ↗</a
+      >
+    </dialog>
+    <dialog id="course" aria-labelledby="courseTitle">
+      <button class="close" data-icon="close"></button>
+      <h2 id="courseTitle">Lessons <small lang="mnw">ဗ္တောန်</small></h2>
+      <div class="chooser">
+        <label
+          ><select id="courseStage" aria-label="Course · ဗ္တောန်"></select
+          ><span data-icon="down"></span
+        ></label>
+        <span id="courseLevel"></span>
+        <b id="courseDone"></b>
       </div>
-    </div>
-  </div>
-
-  <div id="testChip" style="display:none"></div>
-
-  <script src="./keymaps.js"></script>
-  <script src="./app.js"></script>
-</body>
+      <div id="lessonList"></div>
+    </dialog>
+    <dialog id="records" aria-labelledby="historyTitle">
+      <button class="close" data-icon="close"></button>
+      <h2 id="historyTitle">History <small lang="mnw">လၟေၚ်</small></h2>
+      <div id="badges"></div>
+      <div id="entries"></div>
+    </dialog>
+    <dialog id="results" aria-labelledby="resultTitle">
+      <h2 id="resultTitle" tabindex="-1" autofocus>
+        Lesson complete <small lang="mnw">တုဲဒှ်အာရ</small>
+      </h2>
+      <div id="scores"></div>
+      <p id="best"></p>
+      <button id="practice">Practice mistakes · ဗ္တောန်အက္ခရ်ဗၠေတ်</button>
+      <button id="retry">Try again · စတၟိ</button>
+      <button id="next">Next level · ကဆံၚ်ဂတ</button>
+    </dialog>
+  </body>
 </html>

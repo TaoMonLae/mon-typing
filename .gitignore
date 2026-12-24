@@ -1,0 +1,8 @@
+.DS_Store
+*.ttf
+*.otf
+*.ttc
+*.woff
+*.woff2
+Claude outputs/
+backup-before-*/

@@ -1,0 +1,17 @@
+{
+  "name": "mon-typing-desktop",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "sync": "node scripts/sync.mjs",
+    "test": "node scripts/sync.mjs && node --test tests/*.test.mjs",
+    "untranslated": "node scripts/untranslated.mjs",
+    "preview": "node scripts/preview.mjs",
+    "dev": "tauri dev",
+    "build:mac": "tauri build --target universal-apple-darwin"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2"
+  }
+}

@@ -4,6 +4,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import en from "../ui/languages/en.js";
 import mnw from "../ui/languages/mnw.js";
 
+const MISPLACED_MARK = /[ိ-ူ]်|်[ိ-ူ]|[ါ-း]္|(?<!ၚ)်္/u;
 const folder = (path) => new URL(`../ui/${path}`, import.meta.url);
 
 test("Mon labels match English ones", () => {
@@ -11,6 +12,10 @@ test("Mon labels match English ones", () => {
     assert.ok(key in en, `${key} is not used in English`);
     assert.equal(typeof value, typeof en[key], key);
   }
+});
+
+test("Mon labels keep vowel signs and marks in order", () => {
+  for (const [key, value] of Object.entries(mnw)) assert.ok(!MISPLACED_MARK.test(String(value)), key);
 });
 
 test("no file contains the Burmese nga", () => {

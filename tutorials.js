@@ -22,17 +22,16 @@ function tutorialVideo(guide) {
       label: guide.captionLabel || "English",
     }));
   }
-  function showError() {
-    const retry = el("button", { type: "button", class: "button" }, "Try again");
-    const message = el("div", { class: "video-error", role: "alert" },
-      "Video unavailable. Check your connection.", retry);
-    video.replaceWith(message);
-    retry.onclick = () => {
+  function showError(source) {
+    const focused = document.activeElement === video;
+    const message = videoError(source, () => {
       message.replaceWith(video);
       tutorialPlayback = prepareVideo(video, guide.video, showError);
       video.focus();
       tutorialPlayback.play();
-    };
+    });
+    video.replaceWith(message);
+    if (focused) message.querySelector("a").focus();
   }
   tutorialPlayback = prepareVideo(video, guide.video, showError);
   return video;

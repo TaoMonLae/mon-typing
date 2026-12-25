@@ -19,7 +19,7 @@ function stopIntro() {
   video.onended = video.onplay = null;
   introPlayback.dispose();
   introPlayback = null;
-  video.remove();
+  introPlayer.replaceChildren();
 }
 
 function playIntro() {
@@ -27,11 +27,10 @@ function playIntro() {
   drawLayoutChoices(introLayouts, previewLayout, WORD);
   const previous = introPlayer.querySelector("video");
   const autoplay = !previous || previous.hidden || previous.ended || !previous.paused;
-  const focusPlayer = !previous || document.activeElement === $("introRetry");
+  const focusPlayer = !previous || introPlayer.contains(document.activeElement);
   introPlayback?.dispose();
+  introPlayer.querySelector(".video-error")?.remove();
   $("introNext").hidden = true;
-  $("introError").hidden = true;
-  $("introRetry").hidden = true;
   const video = previous || $("introMedia").content.querySelector("video").cloneNode(true);
   video.hidden = false;
   video.setAttribute("aria-labelledby", "introTitle " + choice.id);
@@ -44,13 +43,13 @@ function playIntro() {
   video.onplay = () => {
     $("introNext").hidden = true;
   };
-  function showError() {
+  function showError(source) {
     if (!video.isConnected || video.hidden) return;
     video.hidden = true;
-    $("introNext").hidden = false;
-    $("introError").hidden = false;
-    $("introRetry").hidden = false;
-    $("introRetry").focus();
+    $("introNext").hidden = true;
+    const message = videoError(source, playIntro);
+    introPlayer.append(message);
+    message.querySelector("a").focus();
   }
   if (!previous) introPlayer.append(video);
   introPlayback = prepareVideo(video, choice.dataset.video, showError);
@@ -69,7 +68,6 @@ for (const button of introLayouts.children)
     previewLayout = button.value;
     playIntro();
   };
-$("introRetry").onclick = playIntro;
 $("closeIntro").onclick = () => introDialog.close();
 introDialog.onclose = stopIntro;
 $("introDemo").onclick = () => {

@@ -137,7 +137,7 @@
   line-height: 1.45;
   text-align: center;
 }
-#tutorial .primary {
+#tutorialBody > .primary {
   margin-top: 26px;
 }
 .next-tutorial {
@@ -160,12 +160,8 @@
   text-decoration: underline;
 }
 .video-error {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 20px;
-  padding: 32px;
+  margin-block: 22px 26px;
+  border-radius: 16px;
   background: var(--wash);
 }
 @media (max-width: 760px) {

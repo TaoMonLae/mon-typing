@@ -284,9 +284,20 @@ html:has(#introDialog[open]) {
   gap: 12px;
   text-align: center;
 }
-#introError {
+.video-error {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  padding: 24px 16px;
+  text-align: center;
+}
+.video-error p {
   flex-basis: 100%;
   text-wrap: balance;
+}
+.video-error .button {
+  padding-inline: 16px;
 }
 .hero-art {
   position: absolute;

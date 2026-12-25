@@ -88,6 +88,27 @@ test("a bad download or unplayable blob offers retry without a request loop", as
     await video.onerror();
     if (respond === movie) await video.onerror();
     assert.equal(error.mock.callCount(), 1);
+    assert.equal(error.mock.calls[0].arguments[0], origin + "/media/introduction.mp4");
     assert.equal(fetch.mock.callCount(), 1);
   }
+});
+
+test("Mon A1 recovery links to the original MP4 even after a blob fails", async (t) => {
+  const { video, error, open, playback } = player(t);
+  playback.dispose();
+  const next = open("introduction-a1.mp4");
+  t.after(next.dispose);
+  await video.onerror();
+  assert.match(video.src, /^blob:/);
+  await video.onerror();
+  const direct = error.mock.calls[0].arguments[0];
+  assert.equal(direct, origin + "/media/introduction-a1.mp4");
+  const retry = t.mock.fn();
+  const render = runInNewContext(source + "\nvideoError", {
+    el: (tag, props, ...children) => ({ tag, props, children }),
+  });
+  const { children } = render(direct, retry);
+  assert.equal(children.find((node) => node.tag === "a").props.href, direct);
+  children.find((node) => node.tag === "button").props.onclick();
+  assert.equal(retry.mock.callCount(), 1);
 });

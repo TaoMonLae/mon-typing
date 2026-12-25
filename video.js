@@ -1,3 +1,11 @@
+function videoError(source, retry) {
+  return el("div", { class: "video-error" },
+    el("p", { role: "alert" }, "The video couldn’t play on this page."),
+    el("a", { class: "button primary", href: source }, "Open video directly"),
+    el("button", { class: "button", type: "button", onclick: retry }, "Try again"),
+  );
+}
+
 function prepareVideo(video, source, showError) {
   const url = new URL(source, document.baseURI);
   const controller = new AbortController();
@@ -18,7 +26,7 @@ function prepareVideo(video, source, showError) {
   function failed() {
     if (signal.aborted) return;
     dispose();
-    showError();
+    showError(url.href);
   }
 
   function play() {

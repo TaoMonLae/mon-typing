@@ -75,12 +75,12 @@ components:
 
 The colours come from the logo: a black ink engraving of the ဟံသာ on flat amber. White paper and a warm background frame the Mon text. Pastel keys show where each finger belongs.
 
-A shared ink-black cue connects the current letter, its key and the finger to use. The interface speaks one language at a time, English or Mon.
+A shared ink-black cue connects the current letter, its key and the finger to use. Web and Tauri show one language at a time. The native Mac app pairs Mon and English on navigation and practice controls by default.
 
 **Key Characteristics:**
 - Generous space for stacked Mon glyphs
 - Synchronized key and finger cues
-- One interface language at a time, with Mon digits in Mon
+- Mon digits in Mon mode. In the native bilingual mode, place Mon above English on the sidebar and finger hint, with one set of numbers for both languages.
 
 ## Colors
 
@@ -107,7 +107,9 @@ Follow the device until the visitor presses the switch, then remember the choice
 
 The bird sinks behind the page, the Mac window rises, and the last က lights up. The tutor and the text pages don't animate on scroll. The new theme spreads out from the switch.
 
-With reduced motion, show every line finished and change the theme at once. If the pinned section doesn't fit the window, show it finished too.
+On the Download page, "Put it on your Mac" stays in place while the visitor scrolls through the three steps: the file opens, the icon goes into Applications, then the app opens and U goes down for က. The number of the current step uses the cue colours. On small windows the picture follows the scroll without staying in place. The app window rises once when the page opens, and the arrow on a Download button drops when it is pressed.
+
+With reduced motion, show the installer window as a still picture, show every line finished and change the theme at once. If the pinned section doesn't fit the window, show it finished too.
 
 ## Typography
 

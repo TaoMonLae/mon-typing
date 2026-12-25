@@ -4,12 +4,12 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Download Mon Typing</title>
-    <meta name="description" content="Mon Typing for Mac, with the same lessons as the website in a window of its own." />
+    <meta name="description" content="Download Mon Typing for Mac. Practise 421 lessons offline with Mon and English guidance on Apple silicon or Intel Macs running macOS 12 or later." />
     <meta name="theme-color" content="#f5a81c" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Mon Typing" />
     <meta property="og:title" content="Download Mon Typing" />
-    <meta property="og:description" content="Mon Typing for Mac, with the same lessons as the website in a window of its own." />
+    <meta property="og:description" content="Practise 421 lessons offline with Mon and English guidance on Apple silicon or Intel Macs running macOS 12 or later." />
     <meta property="og:url" content="https://montypingtutor.com/download.html" />
     <meta property="og:image" content="https://montypingtutor.com/images/share.jpg" />
     <meta property="og:image:width" content="1200" />
@@ -22,6 +22,7 @@
     <script defer src="dom.js"></script>
     <script defer src="keymaps.js"></script>
     <script defer src="download-page.js"></script>
+    <script defer src="install-motion.js"></script>
     <link rel="icon" type="image/png" href="images/favicon.png" />
     <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
     <link rel="canonical" href="https://montypingtutor.com/download.html" />
@@ -50,23 +51,26 @@
         </header>
         <div class="app-hero-row">
           <div class="app-hero-text">
-            <h1><span class="if-soon">The Mac app is on the way</span><span class="if-out">Mon Typing for Mac</span></h1>
-            <div class="if-soon">
-              <p class="app-lead">It is still being built, so there is no download yet. The same lessons are ready in your browser.</p>
-              <div class="app-actions">
-                <a class="button dark" href="practice.html">Practise in your browser</a>
-              </div>
+            <h1>Mon Typing for Mac</h1>
+            <p class="app-lead">All 421 lessons work offline. Follow the highlighted keys and finger hints in Mon and English.</p>
+            <div class="app-actions if-soon">
+              <a class="button dark" href="https://github.com/TaoMonLae/mon-typing/releases/latest">Download from GitHub</a>
             </div>
             <div class="if-out">
-              <p class="app-lead">All 421 lessons in a window of their own, in English or in Mon. It works without internet.</p>
               <div class="app-actions">
-                <a class="button dark on-computer" data-download download>Download for Mac</a>
+                <div class="on-computer on-mac">
+                  <a class="button dark" data-download download><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path class="arrow" d="M12 4v11M7.5 10.5 12 15l4.5-4.5" /><path d="M5 19.5h14" /></svg>Download for Mac</a>
+                </div>
+                <div class="on-computer on-other">
+                  <a class="button dark" href="practice.html">Practise in your browser</a>
+                  <p>This app is for Mac. A Windows version is planned. <a data-download download>Download for Mac</a></p>
+                </div>
                 <div class="on-touch">
                   <a class="button dark" href="practice.html">Practise on this phone</a>
                   <p>The app needs a Mac. Open this page on your computer to download it.</p>
                 </div>
               </div>
-              <p id="downloadStatus" class="app-status" role="status">Version <span data-fill="version"></span>, <span data-fill="size"></span>. Needs macOS 12 or later, on an Apple or Intel chip.</p>
+              <p id="downloadStatus" class="app-status" role="status">Version <span data-fill="version"></span> · <span data-fill="size"></span> · macOS 12 or later<br />One download for Apple silicon and Intel.</p>
             </div>
           </div>
           <div class="app-shot">
@@ -75,23 +79,44 @@
           </div>
         </div>
       </div>
-      <section class="count if-soon" aria-labelledby="no-count-title">
+      <section id="install" class="install if-out" aria-labelledby="install-title">
         <div class="wrap">
-          <div class="count-keys" role="img" aria-label="0 downloads">
-            <span class="key count-key finger-RP"><span class="count-digit">0</span><span lang="mnw">၀</span></span>
+          <div class="install-text">
+            <h2 id="install-title">Put it on your Mac</h2>
+            <ol id="installSteps">
+              <li><span class="step-key" lang="mnw" aria-hidden="true">၁</span><span>Open the file you downloaded.</span></li>
+              <li><span class="step-key" lang="mnw" aria-hidden="true">၂</span><span>Drag Mon Typing onto the Applications folder.</span></li>
+              <li><span class="step-key" lang="mnw" aria-hidden="true">၃</span><span>Open Mon Typing and press U for <span lang="mnw">က</span>. To switch from Mon Anonta to Mon A1, open Settings.</span></li>
+            </ol>
           </div>
-          <div class="count-text">
-            <h2 id="no-count-title">No downloads yet</h2>
-            <p>This key goes down when the first person downloads the app.</p>
-          </div>
-        </div>
-      </section>
-      <section id="count" class="count if-out" aria-labelledby="count-title" data-needs-count hidden>
-        <div class="wrap">
-          <div id="countKeys" class="count-keys" role="img"></div>
-          <div class="count-text">
-            <h2 id="count-title" data-fill="heading"></h2>
-            <p data-fill="recent"></p>
+          <div id="installStage" class="install-stage" role="img" aria-label="The Mon Typing icon being dragged onto the Applications folder">
+            <div id="diskFile" class="disk-file">
+              <svg viewBox="0 0 64 76" aria-hidden="true"><path class="file-page" d="M8 4h32l16 16v48a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4Z" /><path class="file-fold" d="M40 4v12a4 4 0 0 0 4 4h12" /><path class="file-disk" d="M19 44h26l4 10v6H15v-6ZM15 54h34M42 57h2" /></svg>
+              <span>Mon Typing.dmg</span>
+            </div>
+            <div id="installWindow" class="install-window">
+              <div class="window-bar">Mon Typing</div>
+              <div class="window-icons">
+                <div>
+                  <div id="appIcon" class="app-icon">
+                    <img src="images/app-icon.webp" width="296" height="296" loading="lazy" alt="" />
+                    <img class="dragged-icon" src="images/app-icon.webp" width="296" height="296" loading="lazy" alt="" />
+                  </div>
+                  Mon Typing
+                </div>
+                <svg class="window-arrow" viewBox="0 0 120 40" aria-hidden="true"><path pathLength="1" d="M8 26C36 8 76 8 106 22" /><path d="M92 10l15 12-18 8" /></svg>
+                <div>
+                  <svg id="appsFolder" class="apps-folder" viewBox="0 0 148 148" aria-hidden="true"><path class="folder-back" d="M14 40a10 10 0 0 1 10-10h32l12 14h56a10 10 0 0 1 10 10v66a10 10 0 0 1-10 10H24a10 10 0 0 1-10-10Z" /><path class="folder-front" d="M14 60h120v60a10 10 0 0 1-10 10H24a10 10 0 0 1-10-10Z" /><path class="folder-letter" d="M56 114 74 78l18 36M62 102h24" /></svg>
+                  Applications
+                </div>
+              </div>
+            </div>
+            <div id="openedApp" class="opened-app">
+              <img class="in-light" src="images/mac-app.webp" width="1440" height="900" loading="lazy" alt="" />
+              <img class="in-dark" src="images/mac-app-dark.webp" width="1440" height="900" loading="lazy" alt="" />
+            </div>
+            <div class="first-key"><span class="key finger-RI">U <span lang="mnw">က</span></span></div>
+            <svg class="pointer" viewBox="0 0 24 30" aria-hidden="true"><path d="M3 2v21l5.5-5 3.6 8.4 4-1.8-3.6-8.1 7.5-.6Z" /></svg>
           </div>
         </div>
       </section>
@@ -102,20 +127,16 @@
             <li>
               <div class="computer">
                 <h3>Mac</h3>
-                <p class="if-soon">Being built now. It will need macOS 12 or later, on an Apple or Intel chip.</p>
-                <p class="if-out">Version <span data-fill="version"></span>. Needs macOS 12 or later, on an Apple or Intel chip.</p>
+                <p>Requires macOS 12 or later. Signed with Developer ID and notarized by Apple.</p>
               </div>
-              <div class="figure if-soon"><strong>Not out yet</strong> the count starts at release</div>
-              <div class="figure if-out"><div data-needs-count hidden><strong data-fill="total"></strong> <span data-fill="noun"></span></div></div>
-              <div class="computer-action if-out on-computer"><a class="button dark" data-download download>Download</a></div>
+              <div class="computer-action if-out on-computer"><a class="button dark" data-download download><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path class="arrow" d="M12 4v11M7.5 10.5 12 15l4.5-4.5" /><path d="M5 19.5h14" /></svg>Download</a></div>
               <div class="computer-action if-soon"></div>
             </li>
             <li>
               <div class="computer">
                 <h3>Windows</h3>
-                <p>Comes after the Mac app.</p>
+                <p>A Windows version is planned.</p>
               </div>
-              <div class="figure"><strong>Not out yet</strong> the count starts at release</div>
               <div class="computer-action if-out"><a href="practice.html">Use the browser for now</a></div>
               <div class="computer-action if-soon"></div>
             </li>
@@ -124,31 +145,17 @@
                 <h3>Any browser</h3>
                 <p>The online tutor, with the same lessons. Nothing to install.</p>
               </div>
-              <div class="figure"><strong>Not counted</strong> we don’t count visitors</div>
               <div class="computer-action"><a class="button practise" href="practice.html">Start typing</a></div>
             </li>
           </ul>
         </div>
       </section>
-      <section class="install if-out" aria-labelledby="install-title">
+      <section id="count" class="count if-out" aria-labelledby="count-title" data-needs-count hidden>
         <div class="wrap">
-          <div class="install-text">
-            <h2 id="install-title">Put it on your Mac</h2>
-            <ol>
-              <li><span class="step-key" lang="mnw" aria-hidden="true">၁</span><span>Open the file you downloaded.</span></li>
-              <li><span class="step-key" lang="mnw" aria-hidden="true">၂</span><span>Drag Mon Typing onto the Applications folder.</span></li>
-              <li><span class="step-key" lang="mnw" aria-hidden="true">၃</span><span>Open it, then choose English or Mon and your keyboard.</span></li>
-            </ol>
-          </div>
-          <div class="install-window" role="img" aria-label="The Mon Typing icon being dragged onto the Applications folder">
-            <div class="window-bar">Mon Typing</div>
-            <div class="window-icons">
-              <div><img src="images/app-icon.webp" width="296" height="296" loading="lazy" alt="" />Mon Typing</div>
-              <svg class="window-arrow" viewBox="0 0 120 40" aria-hidden="true"><path d="M8 26C36 8 76 8 106 22M92 10l15 12-18 8" /></svg>
-              <div>
-                <svg viewBox="0 0 148 148" aria-hidden="true"><path class="folder-back" d="M14 40a10 10 0 0 1 10-10h32l12 14h56a10 10 0 0 1 10 10v66a10 10 0 0 1-10 10H24a10 10 0 0 1-10-10Z" /><path class="folder-front" d="M14 60h120v60a10 10 0 0 1-10 10H24a10 10 0 0 1-10-10Z" /><path class="folder-letter" d="M56 114 74 78l18 36M62 102h24" /></svg>Applications
-              </div>
-            </div>
+          <div id="countKeys" class="count-keys" role="img"></div>
+          <div class="count-text">
+            <h2 id="count-title" data-fill="heading"></h2>
+            <p data-fill="recent"></p>
           </div>
         </div>
       </section>

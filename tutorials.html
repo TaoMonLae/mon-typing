@@ -4,12 +4,12 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Tutorials · Mon Typing</title>
-    <meta name="description" content="Watch the introduction and follow step-by-step guides to typing Mon, switching keyboards, creating lessons and saving progress." />
+    <meta name="description" content="Learn to type with Mon Anonta or Mon A1. Watch the video for your layout and follow the steps to practise, create lessons and save progress." />
     <meta name="theme-color" content="#f5a81c" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Mon Typing" />
     <meta property="og:title" content="Tutorials · Mon Typing" />
-    <meta property="og:description" content="Watch the introduction and follow step-by-step guides to typing Mon, switching keyboards, creating lessons and saving progress." />
+    <meta property="og:description" content="Learn to type with Mon Anonta or Mon A1. Watch the video for your layout and follow the steps to practise, create lessons and save progress." />
     <meta property="og:url" content="https://montypingtutor.com/tutorials.html" />
     <meta property="og:image" content="https://montypingtutor.com/images/share.jpg" />
     <meta property="og:image:width" content="1200" />
@@ -27,6 +27,9 @@
     <link rel="stylesheet" href="site.css" />
     <link rel="stylesheet" href="tutorials.css" />
     <script defer src="dom.js"></script>
+    <script defer src="store.js"></script>
+    <script defer src="keymaps.js"></script>
+    <script defer src="keyboard.js"></script>
     <script defer src="tutorials/content.js"></script>
     <script defer src="tutorials.js"></script>
   </head>
@@ -55,8 +58,14 @@
           <select id="tutorialPicker" aria-label="Choose a tutorial" hidden></select>
         </div>
         <article id="tutorial" aria-labelledby="tutorialTitle">
-          <h2 id="tutorialTitle">Learn to use Mon Typing</h2>
-          <p>Can’t see the tutorials? Enable JavaScript and reload the page, or <a href="practice.html">open the tutor</a>.</p>
+          <h2 id="tutorialTitle" tabindex="-1">Learn to use Mon Typing</h2>
+          <div id="tutorialLayouts" class="segmented" role="group" aria-label="Keyboard layout" hidden>
+            <button type="button" value="anonta">Mon Anonta <span></span></button>
+            <button type="button" value="a1">Mon A1 <span></span></button>
+          </div>
+          <div id="tutorialBody">
+            <p>Can’t see the tutorials? Enable JavaScript and reload the page, or <a href="practice.html">open the tutor</a>.</p>
+          </div>
         </article>
       </div>
     </main>

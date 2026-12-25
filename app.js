@@ -36,7 +36,7 @@ const prefs = {
   passageKeyboard: onTouch(),
   ...read(STORAGE.settings, {}),
 };
-if (!Object.hasOwn(layouts, prefs.layout)) prefs.layout = "anonta";
+prefs.layout = linkedLayout(prefs.layout);
 if (!Object.hasOwn(TEXT, prefs.language)) prefs.language = "en";
 let ownLessons = mergeOwnLessons([], read(STORAGE.own, []));
 registerOwnLessons(ownLessons);

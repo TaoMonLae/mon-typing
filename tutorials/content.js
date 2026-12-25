@@ -1,27 +1,49 @@
+const lessonTips = [
+  "Follow the highlighted keys. If you make a mistake, press the suggested key to continue. You don’t need [Backspace].",
+  "Finish all five lines to see your speed and accuracy. Choose Try again or Next lesson.",
+];
+
 const TUTORIALS = [
   {
     id: "first-word",
     title: "Type your first Mon word",
+    example: "မန်",
     video: "media/introduction.mp4",
-    poster: "media/introduction.webp",
+    poster: "media/first-word-anonta.webp",
     captions: "media/introduction.vtt",
     steps: [
-      "Open the first-word exercise and choose Mon Anonta. You can use a regular keyboard or tap the keys on screen.",
-      "Press [R] for မ, then [E] for န. The highlighted key shows what to press next.",
-      "Press [F] to finish မန်. It means “Mon”. Choose Type it again to repeat the exercise.",
+      "Open the exercise with Mon Anonta selected. Use your keyboard or tap the keys on screen.",
+      "Press [R] for မ with your left index finger, then [E] for န with your left middle finger.",
+      "Press [F] with your left index finger to finish မန်. It means “Mon”. Choose Type it again to practise.",
     ],
+    a1: {
+      video: "media/introduction-a1.mp4",
+      poster: "media/first-word-a1.webp",
+      steps: [
+        "Open the exercise with Mon A1 selected. Use your keyboard or tap the keys on screen.",
+        "Use your right index finger for all three keys. Press [M] for မ, then [N] for န.",
+        "Press [J] to finish မန်. It means “Mon”. Choose Type it again to practise.",
+      ],
+    },
     action: "Try your first word",
     link: "index.html#demo",
   },
   {
     id: "first-lesson",
     title: "Start your first lesson",
+    example: "က",
     steps: [
-      "Open the first Alphabet lesson. If the keyboard is hidden, choose Show keyboard.",
-      "Follow the finger hint below the letters. On Mon Anonta, press [U] with your right index finger for က.",
-      "Press [Space] when the tutor highlights it. If you make a mistake, press the suggested key to continue. You don’t need [Backspace].",
-      "Finish all five lines to see your speed and accuracy. Choose Try again or Next lesson.",
+      "Open the first Alphabet lesson with Mon Anonta selected. If the keyboard is hidden, choose Show keyboard.",
+      "Press [U] with your right index finger for က. Press [Space], then [C] for ခ.",
+      ...lessonTips,
     ],
+    a1: {
+      steps: [
+        "Open the first Alphabet lesson with Mon A1 selected. If the keyboard is hidden, choose Show keyboard.",
+        "Press [K] with your right middle finger for က. Press [Space], then hold [Shift] and press [K] for ခ.",
+        ...lessonTips,
+      ],
+    },
     action: "Open the first lesson",
     link: "practice.html#alphabet-1",
   },
@@ -31,7 +53,7 @@ const TUTORIALS = [
     steps: [
       "Open a lesson and find the two layout names above the keyboard.",
       "Choose Mon Anonta or Mon A1. The key for က is [U] on Mon Anonta and [K] on Mon A1.",
-      "Follow the new key hints. You can change layouts partway through a line without losing your place.",
+      "Follow the new key hints. In a lesson, switching layouts keeps your place. In the first-word exercise, it restarts the word.",
     ],
     action: "Try both layouts",
     link: "practice.html#alphabet-1",

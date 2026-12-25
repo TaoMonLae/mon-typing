@@ -8,7 +8,11 @@ Edit [content.js](content.js). Each block inside the list is one tutorial. The f
 4. For a video, put the MP4 and optional WebP poster and WebVTT captions in [media](../media). Use paths from the site root, such as `media/my-lesson.mp4`. Use a new filename when replacing a video. Omit the three video fields for a written guide, or omit `steps` for a video alone. For Mon captions add `language: "mnw", captionLabel: "ဘာသာမန်",`.
 5. Set `action` to the button text and `link` to a page on this site. Omit both for a tutorial without a button.
 
-A written tutorial can be as short as this example.
+For a tutorial that changes with the keyboard layout, copy the `first-word` or `first-lesson` block. Write the Mon Anonta instructions in `steps` and the Mon A1 instructions in `a1.steps`. Set `example` to a short Mon word or letter. The tutor looks up the keys for each layout automatically. The A1 version uses the same video, poster and captions unless you replace those fields inside `a1`.
+
+You can link directly to [Mon Anonta](https://montypingtutor.com/tutorials.html?layout=anonta#first-word) or [Mon A1](https://montypingtutor.com/tutorials.html?layout=a1#first-word). Without a layout in the link, the tutorial uses the learner’s saved keyboard or defaults to Mon Anonta.
+
+A written tutorial that works the same way on both keyboards can be as short as this example.
 
 ```js
   {

@@ -14,3 +14,9 @@ const KEY_NAMES = {
 const keyName = (code) => KEY_NAMES[code] || code.replace(/Key|Digit/, "");
 const fingerOf = (code) => window.CODE_TO_FINGER[code];
 const isLeft = (finger) => finger[0] === "L";
+
+function linkedLayout(preferred) {
+  const requested = new URLSearchParams(location.search).get("layout");
+  if (Object.hasOwn(layouts, requested)) return requested;
+  return Object.hasOwn(layouts, preferred) ? preferred : "anonta";
+}

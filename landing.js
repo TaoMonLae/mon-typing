@@ -5,7 +5,7 @@ const LAYOUT_NOTES = {
   anonta: "The default. က is on U.",
   a1: "Letters follow English sounds, so က is on K.",
 };
-const demo = { layout: "anonta", typed: 0, wrong: "" };
+const demo = { layout: linkedLayout(), typed: 0, wrong: "" };
 const introDialog = $("introDialog");
 const introPlayer = $("introPlayer");
 

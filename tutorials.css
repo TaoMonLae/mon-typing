@@ -61,6 +61,7 @@
   display: block;
   aspect-ratio: 16 / 9;
   width: 100%;
+  margin-block: 22px 26px;
   background: var(--night);
   border-radius: 16px;
 }
@@ -68,8 +69,48 @@
   font-size: clamp(32px, 3.1vw, 46px);
   line-height: 1.3;
 }
-#tutorial h2:not(:first-child) {
-  margin-top: 32px;
+#tutorialLayouts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  max-width: 480px;
+  margin-top: 18px;
+  background: var(--stone);
+  container-type: inline-size;
+}
+#tutorialLayouts button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 12px;
+  font-size: 17px;
+}
+#tutorialLayouts [aria-pressed="false"]:hover {
+  background: var(--wash);
+}
+#tutorialLayouts [aria-pressed="true"] {
+  background: var(--strong);
+  color: var(--on-strong);
+}
+#tutorialLayouts span {
+  display: flex;
+  gap: 4px;
+  font-size: 15px;
+}
+#tutorialLayouts span kbd {
+  background: var(--raised);
+  color: var(--ink);
+}
+#tutorialLayouts [aria-pressed="true"] kbd {
+  background: var(--on-cue);
+  color: var(--cue);
+  box-shadow: 0 2px var(--tint-edge);
+}
+@container (max-width: 430px) {
+  #tutorialLayouts button {
+    flex-direction: column;
+    gap: 4px;
+  }
 }
 #tutorial ol {
   list-style: decimal;

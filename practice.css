@@ -298,8 +298,9 @@ progress::-moz-progress-bar {
 }
 .settings nav {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
-  gap: 22px;
+  gap: 0 16px;
   margin-top: 6px;
   font-size: 15px;
   line-height: 44px;

@@ -795,6 +795,14 @@ html:has(#introDialog[open]) {
   }
 }
 
+@media (max-width: 480px) {
+  .site-header nav {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    justify-content: space-between;
+    line-height: 44px;
+  }
+}
 @media (max-width: 460px) {
   .hero-actions {
     gap: 12px 8px;

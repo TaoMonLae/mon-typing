@@ -1,4 +1,4 @@
-const BUILD = {"core":"131c5359f158","pictures":"6da84a5688d9","files":["about.html","app.js","app.webmanifest","backup.js","board.js","course.js","dom.js","download-page.js","download.css","download.html","goals.js","index.html","key-stats.js","keyboard.js","keymaps.js","keys-page.js","landing.js","lessons.js","mon-text.js","offline.js","own-lessons.js","own-page.js","practice.css","practice.html","privacy.html","privacy.js","progress-file.js","release.js","scroll.js","site.css","store.js","styles.css","terms.html","text.js","theme.js","timed-test.js","fonts/MyanSans-Regular.woff2","fonts/NotoSansMyanmar.woff2","images/favicon.png"]};
+const BUILD = {"core":"f0243a3f6a55","pictures":"6da84a5688d9","files":["about.html","app.js","app.webmanifest","backup.js","board.js","course.js","dom.js","download-page.js","download.css","download.html","goals.js","index.html","key-stats.js","keyboard.js","keymaps.js","keys-page.js","landing.js","lessons.js","mon-text.js","offline.js","own-lessons.js","own-page.js","practice.css","practice.html","privacy.html","privacy.js","progress-file.js","release.js","scroll.js","site.css","store.js","styles.css","terms.html","text.js","theme.js","timed-test.js","tutorials.css","tutorials.html","tutorials.js","fonts/MyanSans-Regular.woff2","fonts/NotoSansMyanmar.woff2","images/favicon.png"]};
 
 const NAME = "mon-typing";
 const CORE = `${NAME}-core-${BUILD.core}`;
@@ -6,6 +6,7 @@ const PICTURES = `${NAME}-pictures-${BUILD.pictures}`;
 const SCOPE = new URL(self.registration.scope);
 const PICTURE_FOLDER = new URL("images/", SCOPE).href;
 const addressOf = (file) => new URL(file, SCOPE).href;
+const TUTORIALS_FILE = "tutorials/content.js";
 
 function withoutRedirect(response) {
   if (!response.redirected) return response;
@@ -22,7 +23,7 @@ async function save(cache, address, options) {
 async function saveCore() {
   const cache = await caches.open(CORE);
   await Promise.all(
-    BUILD.files.map((file) =>
+    [...BUILD.files, TUTORIALS_FILE].map((file) =>
       save(cache, addressOf(file), { cache: "no-cache" }),
     ),
   );
@@ -63,6 +64,19 @@ async function answerFromCore(file, request) {
   return (await cache.match(addressOf(file))) ?? fetch(request);
 }
 
+async function latestTutorials() {
+  const cache = await caches.open(CORE);
+  const address = addressOf(TUTORIALS_FILE);
+  try {
+    await save(cache, address, { cache: "no-cache" });
+  } catch (error) {
+    const previous = await cache.match(address);
+    if (previous) return previous;
+    throw error;
+  }
+  return cache.match(address);
+}
+
 async function answerWithPicture(request) {
   const cache = await caches.open(PICTURES);
   const saved = await cache.match(request);
@@ -89,7 +103,8 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(request.url);
   if (request.method !== "GET" || !url.href.startsWith(SCOPE.href)) return;
   const file = coreFileAt(url);
-  if (file) event.respondWith(answerFromCore(file, request));
+  if (url.href === addressOf(TUTORIALS_FILE)) event.respondWith(latestTutorials());
+  else if (file) event.respondWith(answerFromCore(file, request));
   else if (url.href.startsWith(PICTURE_FOLDER))
     event.respondWith(answerWithPicture(request));
 });

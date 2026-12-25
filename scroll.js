@@ -2,16 +2,17 @@ const TYPING_START = 0.94;
 const TYPING_END = 0.5;
 const ORDER_MARGIN = 80;
 const BROWSER_BAR = 160;
-const ORDER_CAPTIONS = [
-  "W types တ",
-  "Shift R adds ၟ below it",
-  "A types ေ, and it moves to the front",
-  "I types ၚ",
-  "F adds ်",
+const ORDER_ACTIONS = [
+  "types တ",
+  "adds ၟ below တ",
+  "places ေ on the left",
+  "types ၚ",
+  "adds ်",
 ];
 const orderSection = document.querySelector(".order-section");
 const orderWord = document.querySelector(".order-word");
-const orderKeys = [...document.querySelectorAll(".order-example li")];
+const orderList = $("orderKeys");
+const orderKeys = [...orderList.children];
 const orderCaption = document.querySelector(".order-caption");
 const orderText = orderWord.textContent;
 const heroArt = document.querySelectorAll(".hero-art");
@@ -66,7 +67,30 @@ const measured = { width: 0, height: 0 };
 function pinOrder() {
   measured.width = window.innerWidth;
   measured.height = window.innerHeight;
-  orderSection.classList.toggle("pinned", !lessMotion.matches && orderFits());
+  orderCaption.hidden = false;
+  const pinned = !lessMotion.matches && orderFits();
+  orderSection.classList.toggle("pinned", pinned);
+  orderCaption.hidden = !pinned;
+}
+
+let orderLayout;
+let orderLabels;
+function drawOrderLayout() {
+  orderLayout = previewLayout;
+  for (const button of orderLayouts.children) {
+    const selected = button.value === orderLayout;
+    button.setAttribute("aria-pressed", selected);
+    if (selected)
+      orderList.setAttribute("aria-label", `Keys for ${orderText} on ${button.textContent}`);
+  }
+  orderLabels = keySteps(orderText).map(({ glyph, at }) => {
+    const { code, shifted } = findKey(orderLayout, glyph);
+    const label = (shifted ? "Shift " : "") + keyName(code);
+    const key = orderKeys[at];
+    key.className = "key finger-" + fingerOf(code);
+    key.replaceChildren(label + " ", mon(glyph));
+    return label;
+  });
 }
 
 let orderStep = -1;
@@ -74,14 +98,13 @@ function drawOrder() {
   const { top, height } = orderSection.getBoundingClientRect();
   const distance = height - window.innerHeight;
   const pinned = orderSection.classList.contains("pinned");
-  const step = pinned
-    ? Math.min(4, Math.floor(clamp(-top / distance) * 5))
-    : null;
-  if (step === orderStep) return;
+  const count = orderKeys.length;
+  const step = pinned ? Math.min(count - 1, Math.floor(clamp(-top / distance) * count)) : null;
+  if (step === orderStep && orderLayout === previewLayout) return;
+  if (orderLayout !== previewLayout) drawOrderLayout();
   orderStep = step;
-  orderCaption.hidden = !pinned;
   orderWord.textContent = pinned ? orderText.slice(0, step + 1) : orderText;
-  if (pinned) orderCaption.textContent = ORDER_CAPTIONS[step];
+  if (pinned) orderCaption.textContent = orderLabels[step] + " " + ORDER_ACTIONS[step];
   orderKeys.forEach((key, i) => {
     key.classList.toggle("active", i === (pinned ? step : 2));
     key.classList.toggle("ahead", pinned && i > step);
@@ -118,6 +141,10 @@ function requestDraw() {
 }
 
 window.addEventListener("scroll", requestDraw, { passive: true });
+for (const group of [introLayouts, $("demoLayouts"), orderLayouts])
+  group.addEventListener("click", requestDraw);
+orderLayouts.hidden = false;
+
 function layOut() {
   pinOrder();
   requestDraw();

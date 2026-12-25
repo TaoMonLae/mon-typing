@@ -12,11 +12,12 @@ const PAGES = filesEnding(".html");
 const SITE = "https://montypingtutor.com/";
 const addressOf = (page) => SITE + (page === "index.html" ? "" : page);
 const SCRIPTS = filesEnding(".js");
-const { layouts, lessons, stages, pages, keySteps, clusters, findKey, codes } = runInNewContext(
+const { layouts, lessons, stages, pages, keySteps, clusters, findKey, keyName, codes } = runInNewContext(
   [
     source("keymaps.js"),
+    source("keyboard.js"),
     source("lessons.js"),
-    "({ layouts, lessons, stages, pages, keySteps, clusters, findKey, codes:window.ROWS.flat() })",
+    "({ layouts, lessons, stages, pages, keySteps, clusters, findKey, keyName, codes:window.ROWS.flat() })",
   ].join("\n"),
   { window: {} },
 );
@@ -66,6 +67,24 @@ test("ေ is typed in its Unicode place, after the consonant", () => {
   assert.equal(order("တၟေၚ်"), "တ|ၟ|ေ|ၚ|်");
   assert.equal(order("ကြွေ"), "က|ြ|ွ|ေ");
   assert.equal(order("ဗ္တောန်"), "ဗ|္|တ|ေ|ာ|န|်");
+});
+
+test("How Mon is typed shows the same word on both keyboard layouts", () => {
+  const section = source("index.html").match(/<section id="order"[\s\S]*?<\/section>/)[0];
+  const word = section.match(/class="order-word"[^>]*>([^<]+)/)[1];
+  assert.equal(word, "တၟေၚ်");
+  const sequences = {
+    anonta: ["W", "Shift R", "A", "I", "F"],
+    a1: ["T", "Shift M", "E", "C", "J"],
+  };
+  for (const [layout, expected] of Object.entries(sequences)) {
+    assert.ok(section.includes(`value="${layout}"`));
+    const keys = [...word].map((glyph) => {
+      const { code, shifted } = findKey(layout, glyph);
+      return (shifted ? "Shift " : "") + keyName(code);
+    });
+    assert.deepEqual(keys, expected);
+  }
 });
 
 test("syllables stay whole, including independent vowels", () => {

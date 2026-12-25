@@ -9,7 +9,8 @@ const demo = { layout: linkedLayout(read(STORAGE.settings, {}).layout), typed: 0
 const introDialog = $("introDialog");
 const introPlayer = $("introPlayer");
 const introLayouts = $("introLayouts");
-let introLayout = demo.layout;
+const orderLayouts = $("orderLayouts");
+let previewLayout = demo.layout;
 
 function stopIntro() {
   const video = introPlayer.querySelector("video");
@@ -22,8 +23,8 @@ function stopIntro() {
 }
 
 function playIntro() {
-  const choice = introLayouts.querySelector(`[value="${introLayout}"]`);
-  drawLayoutChoices(introLayouts, introLayout, WORD);
+  const choice = introLayouts.querySelector(`[value="${previewLayout}"]`);
+  drawLayoutChoices(introLayouts, previewLayout, WORD);
   const previous = introPlayer.querySelector("video");
   const autoplay = !previous || previous.hidden || previous.ended || !previous.paused;
   const focusPlayer = !previous || document.activeElement === $("introRetry");
@@ -68,8 +69,8 @@ $("watchIntro").onclick = () => {
 };
 for (const button of introLayouts.children)
   button.onclick = () => {
-    if (button.value === introLayout) return;
-    introLayout = button.value;
+    if (button.value === previewLayout) return;
+    previewLayout = button.value;
     playIntro();
   };
 $("introRetry").onclick = playIntro;
@@ -77,7 +78,7 @@ $("closeIntro").onclick = () => introDialog.close();
 introDialog.onclose = stopIntro;
 $("introDemo").onclick = () => {
   introDialog.close();
-  demo.layout = introLayout;
+  demo.layout = previewLayout;
   restartDemo();
 };
 
@@ -152,8 +153,17 @@ $("demoAgain").onclick = restartDemo;
 for (const button of $("demoLayouts").children)
   button.onclick = () => {
     demo.layout = button.value;
-    introLayout = demo.layout;
+    previewLayout = demo.layout;
     restartDemo();
+  };
+
+for (const button of orderLayouts.children)
+  button.onclick = () => {
+    previewLayout = button.value;
+    if (!demo.typed && !demo.wrong) {
+      demo.layout = previewLayout;
+      drawDemo();
+    }
   };
 
 let demoVisible = false;

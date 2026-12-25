@@ -509,6 +509,24 @@ html:has(#introDialog[open]) {
   border-radius: 18px;
   background: var(--wash);
 }
+#orderLayouts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  max-width: 284px;
+  margin: 0 auto 12px;
+}
+#orderLayouts button {
+  min-height: 44px;
+  padding: 8px 10px 6px;
+  font-size: 16px;
+}
+#orderLayouts [aria-pressed="true"] {
+  background: var(--strong);
+  color: var(--on-strong);
+}
+#orderLayouts [aria-pressed="false"]:hover {
+  background: var(--wash);
+}
 .order-example > .order-word {
   min-height: 1.75em;
   text-align: center;
@@ -517,7 +535,7 @@ html:has(#introDialog[open]) {
 }
 .order-example ol {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: 1fr minmax(64px, 1fr) repeat(3, 1fr);
   gap: clamp(5px, 0.8vw, 12px);
   margin-top: 14px;
 }
@@ -538,6 +556,7 @@ html:has(#introDialog[open]) {
 
 .order-example > .order-caption {
   margin-top: 20px;
+  min-height: 1.6em;
   color: var(--muted);
   text-align: center;
 }
@@ -550,7 +569,7 @@ html:has(#introDialog[open]) {
   translate: 0 4px;
 }
 .scrolls .order-example .ahead {
-  color: var(--faint);
+  color: color-mix(in srgb, var(--ink) 90%, var(--face));
 }
 .order-section.pinned {
   height: 300vh;

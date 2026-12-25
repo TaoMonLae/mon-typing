@@ -107,7 +107,7 @@ Follow the device until the visitor presses the switch, then remember the choice
 
 The bird sinks behind the page, the Mac window rises, and the last က lights up. The tutor and the text pages don't animate on scroll. The new theme spreads out from the switch.
 
-On the Download page, "Put it on your Mac" stays in place while the visitor scrolls through the three steps: the file opens, the icon goes into Applications, then the app opens and U goes down for က. The number of the current step uses the cue colours. On small windows the picture follows the scroll without staying in place. The app window rises once when the page opens, and the arrow on a Download button drops when it is pressed.
+On the Download page, "Put it on your Mac" stays in place while the visitor scrolls through the three steps: the file opens, the icon goes into Applications, then the app opens and U goes down for က. The number of the current step uses the cue colours. On small windows the picture follows the scroll without staying in place. Visitors on Windows see "Install it on Windows" instead, with a still picture of the two choices in the Windows warning, marked in the cue colours. Computers that are neither show both. The app window rises once when the page opens, and the arrow on a Download button drops when it is pressed.
 
 With reduced motion, show the installer window as a still picture, show every line finished and change the theme at once. If the pinned section doesn't fit the window, show it finished too.
 

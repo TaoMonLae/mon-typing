@@ -4,12 +4,12 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Download Mon Typing</title>
-    <meta name="description" content="Download Mon Typing for Mac. Practise 421 lessons offline with Mon and English guidance on Apple silicon or Intel Macs running macOS 12 or later." />
+    <meta name="description" content="Download Mon Typing for Mac, or try the Windows beta. Practise 421 lessons offline with Mon and English guidance." />
     <meta name="theme-color" content="#f5a81c" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Mon Typing" />
     <meta property="og:title" content="Download Mon Typing" />
-    <meta property="og:description" content="Practise 421 lessons offline with Mon and English guidance on Apple silicon or Intel Macs running macOS 12 or later." />
+    <meta property="og:description" content="Practise 421 lessons offline with Mon and English guidance, on a Mac or with the Windows beta." />
     <meta property="og:url" content="https://montypingtutor.com/download.html" />
     <meta property="og:image" content="https://montypingtutor.com/images/share.jpg" />
     <meta property="og:image:width" content="1200" />
@@ -18,6 +18,7 @@
     <meta name="twitter:card" content="summary_large_image" />
     <script src="theme.js"></script>
     <script src="visit-source.js"></script>
+    <script src="computer.js"></script>
     <script src="release.js"></script>
     <script defer src="offline.js"></script>
     <script defer src="dom.js"></script>
@@ -52,31 +53,43 @@
         </header>
         <div class="app-hero-row">
           <div class="app-hero-text">
-            <h1>Mon Typing for Mac</h1>
-            <p class="app-lead">All 421 lessons work offline. Follow the highlighted keys and finger hints in Mon and English.</p>
+            <h1>Mon Typing for <span class="on-mac">Mac</span><span class="on-windows">Windows</span><span class="on-other">Mac and Windows</span></h1>
+            <p class="app-lead">All 421 lessons work offline. Follow the highlighted keys and finger hints in Mon <span class="on-mac">and</span><span class="on-windows">or</span><span class="on-other">or</span> English.</p>
             <div class="app-actions if-soon">
               <a class="button dark" href="https://github.com/TaoMonLae/mon-typing/releases/latest">Download from GitHub</a>
             </div>
             <div class="if-out">
               <div class="app-actions">
                 <div class="on-computer on-mac">
-                  <a class="button dark" data-download download><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path class="arrow" d="M12 4v11M7.5 10.5 12 15l4.5-4.5" /><path d="M5 19.5h14" /></svg>Download for Mac</a>
+                  <a class="button dark" data-download="mac" download><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path class="arrow" d="M12 4v11M7.5 10.5 12 15l4.5-4.5" /><path d="M5 19.5h14" /></svg>Download for Mac</a>
+                </div>
+                <div class="on-computer on-windows">
+                  <a class="button dark" data-download="windows" download><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path class="arrow" d="M12 4v11M7.5 10.5 12 15l4.5-4.5" /><path d="M5 19.5h14" /></svg>Download for Windows</a>
                 </div>
                 <div class="on-computer on-other">
                   <a class="button dark" href="practice.html">Practise in your browser</a>
-                  <p>This app is for Mac. A Windows version is planned. <a data-download download>Download for Mac</a></p>
+                  <p>The app runs on Mac and Windows. <a data-download="mac" download>Download for Mac</a> or <a data-download="windows" download>download the Windows beta</a>.</p>
                 </div>
                 <div class="on-touch">
                   <a class="button dark" href="practice.html">Practise on this phone</a>
-                  <p>The app needs a Mac. Open this page on your computer to download it.</p>
+                  <p>The app needs a Mac or a Windows computer. Open this page on your computer to download it.</p>
                 </div>
               </div>
-              <p id="downloadStatus" class="app-status" role="status">Version <span data-fill="version"></span> · <span data-fill="size"></span> · macOS 12 or later<br />One download for Apple silicon and Intel.</p>
+              <p id="downloadStatus" class="app-status" role="status">
+                <span class="on-mac">Version <span data-fill="mac-version"></span> · <span data-fill="mac-size"></span> · macOS 12 or later<br />One download for Apple silicon and Intel.</span>
+                <span class="on-windows">Version <span data-fill="windows-version"></span> · <span data-fill="windows-size"></span> · 64-bit Windows 10 or 11<br />This beta is not signed yet, so Windows warns you before it opens. <a href="#install-windows">How to install it</a></span>
+              </p>
             </div>
           </div>
           <div class="app-shot">
-            <img class="in-light" src="images/mac-app.webp" width="1440" height="900" alt="A proverb lesson in the Mac app, with the next key and finger marked" />
-            <img class="in-dark" src="images/mac-app-dark.webp" width="1440" height="900" alt="A proverb lesson in the Mac app, with the next key and finger marked" />
+            <div class="for-mac">
+              <img class="in-light" src="images/mac-app.webp" width="1440" height="900" alt="A proverb lesson in the Mac app, with the next key and finger marked" />
+              <img class="in-dark" src="images/mac-app-dark.webp" width="1440" height="900" alt="A proverb lesson in the Mac app, with the next key and finger marked" />
+            </div>
+            <div class="on-windows">
+              <img class="in-light" src="images/windows-app.webp" width="1440" height="900" loading="lazy" alt="A proverb lesson in the Windows app, with the next key and finger marked" />
+              <img class="in-dark" src="images/windows-app-dark.webp" width="1440" height="900" loading="lazy" alt="A proverb lesson in the Windows app, with the next key and finger marked" />
+            </div>
           </div>
         </div>
       </div>
@@ -121,6 +134,32 @@
           </div>
         </div>
       </section>
+      <section id="install-windows" class="install if-out" aria-labelledby="install-windows-title">
+        <div class="wrap">
+          <div class="install-text">
+            <h2 id="install-windows-title">Install it on Windows</h2>
+            <ol>
+              <li><span class="step-key" lang="mnw" aria-hidden="true">၁</span><span>Open the file you downloaded.</span></li>
+              <li><span class="step-key" lang="mnw" aria-hidden="true">၂</span><span>If Windows says it protected your PC, choose More info, then Run anyway. It says this because the beta is not signed yet. Only do this with the file from this page.</span></li>
+              <li><span class="step-key" lang="mnw" aria-hidden="true">၃</span><span>Follow the installer and open Mon Typing. Choose Mon Anonta or Mon A1 to start.</span></li>
+            </ol>
+          </div>
+          <div class="warning-steps" role="img" aria-label="The Windows warning. First choose More info, then Run anyway.">
+            <div class="warning">
+              <strong>Windows protected your PC</strong>
+              <span class="warning-line"></span>
+              <span class="warning-line short"></span>
+              <span class="warning-choice link">More info</span>
+            </div>
+            <div class="warning">
+              <strong>Windows protected your PC</strong>
+              <span class="warning-line"></span>
+              <span class="warning-line short"></span>
+              <span class="warning-choice">Run anyway</span>
+            </div>
+          </div>
+        </div>
+      </section>
       <section class="choose" aria-labelledby="choose-title">
         <div class="wrap">
           <h2 id="choose-title">Choose your computer</h2>
@@ -130,15 +169,15 @@
                 <h3>Mac</h3>
                 <p>Requires macOS 12 or later. Signed with Developer ID and notarized by Apple.</p>
               </div>
-              <div class="computer-action if-out on-computer"><a class="button dark" data-download download><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path class="arrow" d="M12 4v11M7.5 10.5 12 15l4.5-4.5" /><path d="M5 19.5h14" /></svg>Download</a></div>
+              <div class="computer-action if-out on-computer"><a class="button dark" data-download="mac" aria-label="Download for Mac" download><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path class="arrow" d="M12 4v11M7.5 10.5 12 15l4.5-4.5" /><path d="M5 19.5h14" /></svg>Download</a></div>
               <div class="computer-action if-soon"></div>
             </li>
             <li>
               <div class="computer">
-                <h3>Windows</h3>
-                <p>A Windows version is planned.</p>
+                <h3>Windows <span class="beta">beta</span></h3>
+                <p>Requires 64-bit Windows 10 or 11, and tested only on Windows 11 so far. Not signed yet, so Windows warns you before it opens.</p>
               </div>
-              <div class="computer-action if-out"><a href="practice.html">Use the browser for now</a></div>
+              <div class="computer-action if-out on-computer"><a class="button dark" data-download="windows" aria-label="Download for Windows" download><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path class="arrow" d="M12 4v11M7.5 10.5 12 15l4.5-4.5" /><path d="M5 19.5h14" /></svg>Download</a></div>
               <div class="computer-action if-soon"></div>
             </li>
             <li>

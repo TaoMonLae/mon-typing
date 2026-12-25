@@ -1,6 +1,3 @@
-const computer = navigator.userAgentData?.platform || navigator.platform;
-page.dataset.computer = /mac/i.test(computer) ? "mac" : "other";
-
 const COUNT_ADDRESS = "download-count.php";
 const KEY_TIME = 150;
 const REFRESH_TIME = 10000;
@@ -161,34 +158,50 @@ async function showCount() {
   }
 }
 
-const downloadDetails = () =>
+const APPS = {
+  mac: { release: MAC_RELEASE, guide: "#install", next: "put it on your Mac" },
+  windows: { release: WINDOWS_RELEASE, guide: "#install-windows", next: "install it on Windows" },
+};
+
+function showGuide(app) {
+  page.dataset.install = app;
+  layOutInstall();
+}
+
+const downloadDetails = (app) =>
   JSON.stringify({
     timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,
     source: cameFrom,
+    app,
   });
 
 async function countDownload({ currentTarget }) {
+  const app = currentTarget.dataset.download;
+  const { guide, next } = APPS[app];
   dropArrow(currentTarget);
+  showGuide(app);
   $("downloadStatus").replaceChildren(
     "Thank you. Your download has started. Next, ",
-    el("a", { href: "#install" }, "put it on your Mac"),
+    el("a", { href: guide }, next),
     ".",
   );
   try {
-    await updateCount(await askCount({ method: "POST", keepalive: true, body: downloadDetails() }));
+    await updateCount(await askCount({ method: "POST", keepalive: true, body: downloadDetails(app) }));
   } catch (error) {
     console.warn(error);
   }
 }
 
-function showRelease({ file, version, size }) {
-  fillIn("version", version);
-  fillIn("size", size);
-  for (const link of document.querySelectorAll("[data-download]")) {
+function showRelease(app, { file, version, size }) {
+  fillIn(`${app}-version`, version.replace("-beta.", " beta "));
+  fillIn(`${app}-size`, size);
+  for (const link of document.querySelectorAll(`[data-download="${app}"]`)) {
     link.href = file;
     link.addEventListener("click", countDownload);
   }
-  showCount();
 }
 
-if (MAC_RELEASE.file) showRelease(MAC_RELEASE);
+if (MAC_RELEASE.file) {
+  for (const [app, { release }] of Object.entries(APPS)) showRelease(app, release);
+  showCount();
+}

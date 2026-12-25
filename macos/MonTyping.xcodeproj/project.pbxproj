@@ -1,0 +1,634 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		02F5BE1E657F7B5A1EB69634 /* hongsa.webp in Resources */ = {isa = PBXBuildFile; fileRef = 177E3667EBA451BD9A7CCB20 /* hongsa.webp */; };
+		0BB96A18478E2D6D16144027 /* KeyboardTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2B1D70F48F57F8E141C5707 /* KeyboardTests.swift */; };
+		117249613065005A5D3AF8E3 /* SOURCES.md in Resources */ = {isa = PBXBuildFile; fileRef = 20EBAA6C3313879864EFDB2E /* SOURCES.md */; };
+		127873BBAB6824EB95BC3960 /* MyanSans-Regular.woff2 in Resources */ = {isa = PBXBuildFile; fileRef = DE1D1695057555245807F2B9 /* MyanSans-Regular.woff2 */; };
+		153B463EDC64C938470D2F37 /* ProgressTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7D265E9353640D731F18651 /* ProgressTests.swift */; };
+		1D4599BC9BDE12C93F172A75 /* KeyReportTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27B1F691F1FF50CD18A29FEB /* KeyReportTests.swift */; };
+		2016CC19C0C35027B466EC6D /* LICENSE in Resources */ = {isa = PBXBuildFile; fileRef = 0AA8A5AF40543E810F3785A6 /* LICENSE */; };
+		2886939984F45D678EF6893A /* MonTypingApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1351F548DA92195AB736C7BD /* MonTypingApp.swift */; };
+		2DEFD3C08BC02045621D56E5 /* TutorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2CFEF884012DCDEDE90577BE /* TutorTests.swift */; };
+		350E58A14FDBA4D60293E271 /* Course.json in Resources */ = {isa = PBXBuildFile; fileRef = 0E78D761C676E93FA77887A2 /* Course.json */; };
+		37BE9F8040DDD9EBC9EDF170 /* KeyReport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 79EB58DAE6DFC7E97A788627 /* KeyReport.swift */; };
+		38D6083D36DB36A9B64C3182 /* HongsaOpening.swift in Sources */ = {isa = PBXBuildFile; fileRef = A166DBA885F83CA794BC981A /* HongsaOpening.swift */; };
+		3CB30AEA6BEF0FC78E44023D /* KeyHeatmap.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26F287D43D8227A206D06052 /* KeyHeatmap.swift */; };
+		3E78F4ED97686F554BB3B37E /* hongsa-rail.webp in Resources */ = {isa = PBXBuildFile; fileRef = 10B2AB497F11D475AB3FEEC9 /* hongsa-rail.webp */; };
+		41943236A5D914C09A12874F /* Progress.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93C2BC5ACD2DC777F3D89850 /* Progress.swift */; };
+		52E5A525552EBABBB69844D9 /* ResultView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 78356D28E9782C3B7F977C14 /* ResultView.swift */; };
+		550744FF2F4698F585F4FB30 /* LocalizedControls.swift in Sources */ = {isa = PBXBuildFile; fileRef = C40F087190D3A7119BD22D3C /* LocalizedControls.swift */; };
+		5A1C21C031545129651AEE04 /* notosansmyanmar.txt in Resources */ = {isa = PBXBuildFile; fileRef = E9125DF2480757F8B321A42C /* notosansmyanmar.txt */; };
+		70258E863B3986B4538BE717 /* icon.icns in Resources */ = {isa = PBXBuildFile; fileRef = DF78577F4F28B2FEC98FE59A /* icon.icns */; };
+		7144C3553DEF91E894FE591C /* KeysView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9BA9220CE4C9A3BCFA927450 /* KeysView.swift */; };
+		7707023DBA372BB924791FA9 /* NotoSansMyanmar.woff2 in Resources */ = {isa = PBXBuildFile; fileRef = 94F59284C8A32C8578F50F35 /* NotoSansMyanmar.woff2 */; };
+		7C17B1677923CAF57F68E135 /* CourseView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AFA033C974C6D89733443929 /* CourseView.swift */; };
+		8AB3A0D9A6B3556DC025D0B2 /* WindowTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 764B36B670B6CA90A1C54D9A /* WindowTests.swift */; };
+		8CF66DC131E96ABD260412E3 /* Tutor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3CE4E80E1E60508B668C48BE /* Tutor.swift */; };
+		9738CE250EC9054F85C8419A /* Engine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96A9D956CE7EDE143E9D17DE /* Engine.swift */; };
+		9747E0EC67CE2066BD643A34 /* Keyboard.swift in Sources */ = {isa = PBXBuildFile; fileRef = E96AD30054256B5792C5CCB3 /* Keyboard.swift */; };
+		9CCFC6F0AE8EE11AEAF9C784 /* PracticeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 59AFB631B8EA1A95010AC31E /* PracticeView.swift */; };
+		AAC996E0669CD7B3FAA972D4 /* Course.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5D0DCA2FF351CBA1E0E6F8C /* Course.swift */; };
+		C56EE6D73DA4266F3A332610 /* LICENSE-Anonta.txt in Resources */ = {isa = PBXBuildFile; fileRef = 481F241863B49213F0AA9E81 /* LICENSE-Anonta.txt */; };
+		CBE930E7E9B219FBE727C15C /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAECE8EE76941EE3C5D8BFB9 /* SettingsView.swift */; };
+		FABC48C790AE283B246405BC /* EngineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 935CEF07D463C46237564E03 /* EngineTests.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		40BA77DB756D2307EE1D196A /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = E5D47717B11DE5C1B6C6E5BF /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 7BB3F6CA2B32E6ABD0A1EBB9;
+			remoteInfo = MonTyping;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		020C161044B37D10792A48BD /* Mon Typing.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Mon Typing.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		0AA8A5AF40543E810F3785A6 /* LICENSE */ = {isa = PBXFileReference; path = LICENSE; sourceTree = "<group>"; };
+		0E78D761C676E93FA77887A2 /* Course.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Course.json; sourceTree = "<group>"; };
+		10B2AB497F11D475AB3FEEC9 /* hongsa-rail.webp */ = {isa = PBXFileReference; path = "hongsa-rail.webp"; sourceTree = "<group>"; };
+		1351F548DA92195AB736C7BD /* MonTypingApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MonTypingApp.swift; sourceTree = "<group>"; };
+		177E3667EBA451BD9A7CCB20 /* hongsa.webp */ = {isa = PBXFileReference; path = hongsa.webp; sourceTree = "<group>"; };
+		20EBAA6C3313879864EFDB2E /* SOURCES.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = SOURCES.md; sourceTree = "<group>"; };
+		26F287D43D8227A206D06052 /* KeyHeatmap.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyHeatmap.swift; sourceTree = "<group>"; };
+		27B1F691F1FF50CD18A29FEB /* KeyReportTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyReportTests.swift; sourceTree = "<group>"; };
+		2CFEF884012DCDEDE90577BE /* TutorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TutorTests.swift; sourceTree = "<group>"; };
+		3CE4E80E1E60508B668C48BE /* Tutor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tutor.swift; sourceTree = "<group>"; };
+		481F241863B49213F0AA9E81 /* LICENSE-Anonta.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "LICENSE-Anonta.txt"; sourceTree = "<group>"; };
+		59AFB631B8EA1A95010AC31E /* PracticeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PracticeView.swift; sourceTree = "<group>"; };
+		764B36B670B6CA90A1C54D9A /* WindowTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WindowTests.swift; sourceTree = "<group>"; };
+		78356D28E9782C3B7F977C14 /* ResultView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResultView.swift; sourceTree = "<group>"; };
+		79EB58DAE6DFC7E97A788627 /* KeyReport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyReport.swift; sourceTree = "<group>"; };
+		935CEF07D463C46237564E03 /* EngineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EngineTests.swift; sourceTree = "<group>"; };
+		93C2BC5ACD2DC777F3D89850 /* Progress.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Progress.swift; sourceTree = "<group>"; };
+		94F59284C8A32C8578F50F35 /* NotoSansMyanmar.woff2 */ = {isa = PBXFileReference; path = NotoSansMyanmar.woff2; sourceTree = "<group>"; };
+		96A9D956CE7EDE143E9D17DE /* Engine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Engine.swift; sourceTree = "<group>"; };
+		9BA9220CE4C9A3BCFA927450 /* KeysView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeysView.swift; sourceTree = "<group>"; };
+		A166DBA885F83CA794BC981A /* HongsaOpening.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HongsaOpening.swift; sourceTree = "<group>"; };
+		AAECE8EE76941EE3C5D8BFB9 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		AD67E6952499378F33B3A9D1 /* MonTypingTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MonTypingTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		AFA033C974C6D89733443929 /* CourseView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CourseView.swift; sourceTree = "<group>"; };
+		C40F087190D3A7119BD22D3C /* LocalizedControls.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalizedControls.swift; sourceTree = "<group>"; };
+		C7D265E9353640D731F18651 /* ProgressTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgressTests.swift; sourceTree = "<group>"; };
+		D2B1D70F48F57F8E141C5707 /* KeyboardTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyboardTests.swift; sourceTree = "<group>"; };
+		DE1D1695057555245807F2B9 /* MyanSans-Regular.woff2 */ = {isa = PBXFileReference; path = "MyanSans-Regular.woff2"; sourceTree = "<group>"; };
+		DF78577F4F28B2FEC98FE59A /* icon.icns */ = {isa = PBXFileReference; lastKnownFileType = image.icns; path = icon.icns; sourceTree = "<group>"; };
+		E5D0DCA2FF351CBA1E0E6F8C /* Course.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Course.swift; sourceTree = "<group>"; };
+		E9125DF2480757F8B321A42C /* notosansmyanmar.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = notosansmyanmar.txt; sourceTree = "<group>"; };
+		E96AD30054256B5792C5CCB3 /* Keyboard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Keyboard.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		09625075A790CF1CA13738EE /* mon-typing */ = {
+			isa = PBXGroup;
+			children = (
+				0AA8A5AF40543E810F3785A6 /* LICENSE */,
+				481F241863B49213F0AA9E81 /* LICENSE-Anonta.txt */,
+				C26382EB589217E3BF084C52 /* corpus */,
+				5FC59ADAA7E672B50948C15D /* desktop */,
+				916C8C3F0B219D12C9FDFABC /* fonts */,
+				F5A51E066E6F0A05CB83BCE1 /* images */,
+			);
+			name = "mon-typing";
+			path = ..;
+			sourceTree = "<group>";
+		};
+		0AA4C713B1124D3385657127 /* icons */ = {
+			isa = PBXGroup;
+			children = (
+				DF78577F4F28B2FEC98FE59A /* icon.icns */,
+			);
+			path = icons;
+			sourceTree = "<group>";
+		};
+		12DF322DD74BDCAB1CACDF5B /* src-tauri */ = {
+			isa = PBXGroup;
+			children = (
+				0AA4C713B1124D3385657127 /* icons */,
+			);
+			path = "src-tauri";
+			sourceTree = "<group>";
+		};
+		186C31A72AE341F2F138DD59 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				020C161044B37D10792A48BD /* Mon Typing.app */,
+				AD67E6952499378F33B3A9D1 /* MonTypingTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		5BE72E038EDB45456F5B25D8 /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				935CEF07D463C46237564E03 /* EngineTests.swift */,
+				D2B1D70F48F57F8E141C5707 /* KeyboardTests.swift */,
+				27B1F691F1FF50CD18A29FEB /* KeyReportTests.swift */,
+				C7D265E9353640D731F18651 /* ProgressTests.swift */,
+				2CFEF884012DCDEDE90577BE /* TutorTests.swift */,
+				764B36B670B6CA90A1C54D9A /* WindowTests.swift */,
+			);
+			path = Tests;
+			sourceTree = "<group>";
+		};
+		5F0FBBE01AE8E0C4709F3BC4 = {
+			isa = PBXGroup;
+			children = (
+				EBD2FA9969C2BA7BC184611A /* Generated */,
+				09625075A790CF1CA13738EE /* mon-typing */,
+				85253D195920758D81499263 /* MonTyping */,
+				5BE72E038EDB45456F5B25D8 /* Tests */,
+				186C31A72AE341F2F138DD59 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		5FC59ADAA7E672B50948C15D /* desktop */ = {
+			isa = PBXGroup;
+			children = (
+				12DF322DD74BDCAB1CACDF5B /* src-tauri */,
+			);
+			path = desktop;
+			sourceTree = "<group>";
+		};
+		85253D195920758D81499263 /* MonTyping */ = {
+			isa = PBXGroup;
+			children = (
+				E5D0DCA2FF351CBA1E0E6F8C /* Course.swift */,
+				AFA033C974C6D89733443929 /* CourseView.swift */,
+				96A9D956CE7EDE143E9D17DE /* Engine.swift */,
+				A166DBA885F83CA794BC981A /* HongsaOpening.swift */,
+				E96AD30054256B5792C5CCB3 /* Keyboard.swift */,
+				26F287D43D8227A206D06052 /* KeyHeatmap.swift */,
+				79EB58DAE6DFC7E97A788627 /* KeyReport.swift */,
+				9BA9220CE4C9A3BCFA927450 /* KeysView.swift */,
+				C40F087190D3A7119BD22D3C /* LocalizedControls.swift */,
+				1351F548DA92195AB736C7BD /* MonTypingApp.swift */,
+				59AFB631B8EA1A95010AC31E /* PracticeView.swift */,
+				93C2BC5ACD2DC777F3D89850 /* Progress.swift */,
+				78356D28E9782C3B7F977C14 /* ResultView.swift */,
+				AAECE8EE76941EE3C5D8BFB9 /* SettingsView.swift */,
+				3CE4E80E1E60508B668C48BE /* Tutor.swift */,
+			);
+			path = MonTyping;
+			sourceTree = "<group>";
+		};
+		916C8C3F0B219D12C9FDFABC /* fonts */ = {
+			isa = PBXGroup;
+			children = (
+				DE1D1695057555245807F2B9 /* MyanSans-Regular.woff2 */,
+				E9125DF2480757F8B321A42C /* notosansmyanmar.txt */,
+				94F59284C8A32C8578F50F35 /* NotoSansMyanmar.woff2 */,
+			);
+			path = fonts;
+			sourceTree = "<group>";
+		};
+		C26382EB589217E3BF084C52 /* corpus */ = {
+			isa = PBXGroup;
+			children = (
+				20EBAA6C3313879864EFDB2E /* SOURCES.md */,
+			);
+			path = corpus;
+			sourceTree = "<group>";
+		};
+		EBD2FA9969C2BA7BC184611A /* Generated */ = {
+			isa = PBXGroup;
+			children = (
+				0E78D761C676E93FA77887A2 /* Course.json */,
+			);
+			path = Generated;
+			sourceTree = "<group>";
+		};
+		F5A51E066E6F0A05CB83BCE1 /* images */ = {
+			isa = PBXGroup;
+			children = (
+				10B2AB497F11D475AB3FEEC9 /* hongsa-rail.webp */,
+				177E3667EBA451BD9A7CCB20 /* hongsa.webp */,
+			);
+			path = images;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		7BB3F6CA2B32E6ABD0A1EBB9 /* MonTyping */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 66FE1069DE9DF2B9D422BACF /* Build configuration list for PBXNativeTarget "MonTyping" */;
+			buildPhases = (
+				F6777D25EBC623628FF6122E /* Build typing core and course */,
+				6F8DAB305849768565902E3A /* Sources */,
+				2250591C78984D1D8270D19F /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = MonTyping;
+			packageProductDependencies = (
+			);
+			productName = MonTyping;
+			productReference = 020C161044B37D10792A48BD /* Mon Typing.app */;
+			productType = "com.apple.product-type.application";
+		};
+		D00134311BCDF5632D16FE50 /* MonTypingTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 9AB9678BF7F1572D140D82E8 /* Build configuration list for PBXNativeTarget "MonTypingTests" */;
+			buildPhases = (
+				372121FFB32EF85B697A54B0 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				DA5B99DC4895EDCB7B4D9E7A /* PBXTargetDependency */,
+			);
+			name = MonTypingTests;
+			packageProductDependencies = (
+			);
+			productName = MonTypingTests;
+			productReference = AD67E6952499378F33B3A9D1 /* MonTypingTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		E5D47717B11DE5C1B6C6E5BF /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					7BB3F6CA2B32E6ABD0A1EBB9 = {
+						ProvisioningStyle = Manual;
+					};
+					D00134311BCDF5632D16FE50 = {
+						ProvisioningStyle = Manual;
+					};
+				};
+			};
+			buildConfigurationList = 61906CF9218AC7AFA9FEB76A /* Build configuration list for PBXProject "MonTyping" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 5F0FBBE01AE8E0C4709F3BC4;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 186C31A72AE341F2F138DD59 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				7BB3F6CA2B32E6ABD0A1EBB9 /* MonTyping */,
+				D00134311BCDF5632D16FE50 /* MonTypingTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		2250591C78984D1D8270D19F /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				350E58A14FDBA4D60293E271 /* Course.json in Resources */,
+				2016CC19C0C35027B466EC6D /* LICENSE in Resources */,
+				C56EE6D73DA4266F3A332610 /* LICENSE-Anonta.txt in Resources */,
+				127873BBAB6824EB95BC3960 /* MyanSans-Regular.woff2 in Resources */,
+				7707023DBA372BB924791FA9 /* NotoSansMyanmar.woff2 in Resources */,
+				117249613065005A5D3AF8E3 /* SOURCES.md in Resources */,
+				3E78F4ED97686F554BB3B37E /* hongsa-rail.webp in Resources */,
+				02F5BE1E657F7B5A1EB69634 /* hongsa.webp in Resources */,
+				70258E863B3986B4538BE717 /* icon.icns in Resources */,
+				5A1C21C031545129651AEE04 /* notosansmyanmar.txt in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		F6777D25EBC623628FF6122E /* Build typing core and course */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Build typing core and course";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(BUILT_PRODUCTS_DIR)/libmon_core.a",
+				"$(SRCROOT)/Generated/Course.json",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "/bin/bash \"$SRCROOT/Scripts/prepare.sh\"";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		372121FFB32EF85B697A54B0 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				FABC48C790AE283B246405BC /* EngineTests.swift in Sources */,
+				1D4599BC9BDE12C93F172A75 /* KeyReportTests.swift in Sources */,
+				0BB96A18478E2D6D16144027 /* KeyboardTests.swift in Sources */,
+				153B463EDC64C938470D2F37 /* ProgressTests.swift in Sources */,
+				2DEFD3C08BC02045621D56E5 /* TutorTests.swift in Sources */,
+				8AB3A0D9A6B3556DC025D0B2 /* WindowTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6F8DAB305849768565902E3A /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AAC996E0669CD7B3FAA972D4 /* Course.swift in Sources */,
+				7C17B1677923CAF57F68E135 /* CourseView.swift in Sources */,
+				9738CE250EC9054F85C8419A /* Engine.swift in Sources */,
+				38D6083D36DB36A9B64C3182 /* HongsaOpening.swift in Sources */,
+				3CB30AEA6BEF0FC78E44023D /* KeyHeatmap.swift in Sources */,
+				37BE9F8040DDD9EBC9EDF170 /* KeyReport.swift in Sources */,
+				9747E0EC67CE2066BD643A34 /* Keyboard.swift in Sources */,
+				7144C3553DEF91E894FE591C /* KeysView.swift in Sources */,
+				550744FF2F4698F585F4FB30 /* LocalizedControls.swift in Sources */,
+				2886939984F45D678EF6893A /* MonTypingApp.swift in Sources */,
+				9CCFC6F0AE8EE11AEAF9C784 /* PracticeView.swift in Sources */,
+				41943236A5D914C09A12874F /* Progress.swift in Sources */,
+				52E5A525552EBABBB69844D9 /* ResultView.swift in Sources */,
+				CBE930E7E9B219FBE727C15C /* SettingsView.swift in Sources */,
+				8CF66DC131E96ABD260412E3 /* Tutor.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		DA5B99DC4895EDCB7B4D9E7A /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 7BB3F6CA2B32E6ABD0A1EBB9 /* MonTyping */;
+			targetProxy = 40BA77DB756D2307EE1D196A /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		59DBDDC225EC6191C50672FD /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 12.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		6B4609C0AE5D9F94B4C2EC47 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.taomonlae.MonTypingTests;
+				SDKROOT = macosx;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Mon Typing.app/Contents/MacOS/Mon Typing";
+			};
+			name = Debug;
+		};
+		A3B2AFD4AB15604D0F53870A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 12.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		B64B9167F42F20FFB6A648C9 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Mon Typing";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.education";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "Tao Mon Lae";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				LIBRARY_SEARCH_PATHS = "$(inherited) \"$(BUILT_PRODUCTS_DIR)\"";
+				OTHER_LDFLAGS = "$(inherited) -lmon_core";
+				PRODUCT_BUNDLE_IDENTIFIER = com.taomonlae.montyping.native;
+				PRODUCT_MODULE_NAME = MonTyping;
+				PRODUCT_NAME = "Mon Typing";
+				SDKROOT = macosx;
+				SWIFT_OBJC_BRIDGING_HEADER = ../core/include/MonCore.h;
+			};
+			name = Release;
+		};
+		DCC78482113C1473309CFC35 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.taomonlae.MonTypingTests;
+				SDKROOT = macosx;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Mon Typing.app/Contents/MacOS/Mon Typing";
+			};
+			name = Release;
+		};
+		FFF359072C5752C2F71F1884 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Mon Typing";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.education";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "Tao Mon Lae";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				LIBRARY_SEARCH_PATHS = "$(inherited) \"$(BUILT_PRODUCTS_DIR)\"";
+				OTHER_LDFLAGS = "$(inherited) -lmon_core";
+				PRODUCT_BUNDLE_IDENTIFIER = com.taomonlae.montyping.native;
+				PRODUCT_MODULE_NAME = MonTyping;
+				PRODUCT_NAME = "Mon Typing";
+				SDKROOT = macosx;
+				SWIFT_OBJC_BRIDGING_HEADER = ../core/include/MonCore.h;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		61906CF9218AC7AFA9FEB76A /* Build configuration list for PBXProject "MonTyping" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A3B2AFD4AB15604D0F53870A /* Debug */,
+				59DBDDC225EC6191C50672FD /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		66FE1069DE9DF2B9D422BACF /* Build configuration list for PBXNativeTarget "MonTyping" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				FFF359072C5752C2F71F1884 /* Debug */,
+				B64B9167F42F20FFB6A648C9 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		9AB9678BF7F1572D140D82E8 /* Build configuration list for PBXNativeTarget "MonTypingTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6B4609C0AE5D9F94B4C2EC47 /* Debug */,
+				DCC78482113C1473309CFC35 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = E5D47717B11DE5C1B6C6E5BF /* Project object */;
+}

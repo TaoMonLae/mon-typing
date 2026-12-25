@@ -11,14 +11,14 @@ const introPlayer = $("introPlayer");
 const introLayouts = $("introLayouts");
 const orderLayouts = $("orderLayouts");
 let previewLayout = demo.layout;
+let introPlayback;
 
 function stopIntro() {
   const video = introPlayer.querySelector("video");
   if (!video) return;
-  video.onended = video.onplay = video.onerror = null;
-  video.pause();
-  video.removeAttribute("src");
-  video.load();
+  video.onended = video.onplay = null;
+  introPlayback.dispose();
+  introPlayback = null;
   video.remove();
 }
 
@@ -28,6 +28,7 @@ function playIntro() {
   const previous = introPlayer.querySelector("video");
   const autoplay = !previous || previous.hidden || previous.ended || !previous.paused;
   const focusPlayer = !previous || document.activeElement === $("introRetry");
+  introPlayback?.dispose();
   $("introNext").hidden = true;
   $("introError").hidden = true;
   $("introRetry").hidden = true;
@@ -35,7 +36,6 @@ function playIntro() {
   video.hidden = false;
   video.setAttribute("aria-labelledby", "introTitle " + choice.id);
   video.poster = choice.dataset.poster;
-  video.src = choice.dataset.video;
   video.onended = () => {
     if (!video.ended) return;
     $("introNext").hidden = false;
@@ -45,21 +45,17 @@ function playIntro() {
     $("introNext").hidden = true;
   };
   function showError() {
-    if (!video.isConnected || video.hidden || video.onerror !== showError) return;
+    if (!video.isConnected || video.hidden) return;
     video.hidden = true;
     $("introNext").hidden = false;
     $("introError").hidden = false;
     $("introRetry").hidden = false;
     $("introRetry").focus();
   }
-  video.onerror = showError;
   if (!previous) introPlayer.append(video);
+  introPlayback = prepareVideo(video, choice.dataset.video, showError);
   if (focusPlayer) video.focus();
-  if (!autoplay) return;
-  video.play().catch((error) => {
-    if (error.name !== "NotAllowedError" && error.name !== "AbortError")
-      showError();
-  });
+  if (autoplay) introPlayback.play();
 }
 
 $("watchIntro").hidden = !introDialog.showModal;

@@ -3,6 +3,7 @@ const tutorialPicker = $("tutorialPicker");
 const tutorial = $("tutorialBody");
 const tutorialLayouts = $("tutorialLayouts");
 let tutorialLayout = linkedLayout(read(STORAGE.settings, {}).layout);
+let tutorialPlayback;
 
 function tutorialVideo(guide) {
   const layoutName = tutorialLayout === "a1" ? "Mon A1" : "Mon Anonta";
@@ -10,7 +11,6 @@ function tutorialVideo(guide) {
     controls: true,
     playsinline: true,
     preload: "none",
-    src: guide.video,
     "aria-label": guide.a1 ? guide.title + " · " + layoutName : guide.title,
   });
   if (guide.poster) video.poster = guide.poster;
@@ -22,17 +22,19 @@ function tutorialVideo(guide) {
       label: guide.captionLabel || "English",
     }));
   }
-  video.onerror = () => {
+  function showError() {
     const retry = el("button", { type: "button", class: "button" }, "Try again");
     const message = el("div", { class: "video-error", role: "alert" },
       "Video unavailable. Check your connection.", retry);
     video.replaceWith(message);
     retry.onclick = () => {
       message.replaceWith(video);
-      video.load();
+      tutorialPlayback = prepareVideo(video, guide.video, showError);
       video.focus();
+      tutorialPlayback.play();
     };
-  };
+  }
+  tutorialPlayback = prepareVideo(video, guide.video, showError);
   return video;
 }
 
@@ -66,7 +68,8 @@ function showTutorial() {
     else link.removeAttribute("aria-current");
   }
 
-  tutorial.querySelector("video")?.pause();
+  tutorialPlayback?.dispose();
+  tutorialPlayback = null;
   tutorial.replaceChildren();
   if (guide.video) tutorial.append(tutorialVideo(guide));
   if (guide.steps?.length) tutorial.append(el("ol", {}, guide.steps.map(tutorialStep)));

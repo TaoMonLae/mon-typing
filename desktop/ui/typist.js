@@ -1,4 +1,5 @@
 import { clusters, findKey, fingers, keySteps, layouts } from "./data/keymaps.js";
+import { isMac } from "./platform.js";
 
 export { layouts };
 export const IDLE = 10000;
@@ -8,7 +9,7 @@ const NAMES = {
 };
 
 export const keyName = (code) => NAMES[code] || code.replace(/Key|Digit/, "");
-export const physicalCode = (code) => (code === "IntlBackslash" ? "Backquote" : code);
+export const physicalCode = (code) => (isMac && code === "IntlBackslash" ? "Backquote" : code);
 
 export function keyFor(layout, glyph) {
   const { code, shifted } = findKey(layout, glyph);

@@ -1,8 +1,11 @@
 use serde::Deserialize;
 use tauri::{
-    menu::{Menu, MenuBuilder, MenuEvent, MenuItemBuilder, SubmenuBuilder},
-    AppHandle, Emitter, Wry,
+    menu::{AboutMetadataBuilder, Menu, MenuBuilder, MenuEvent, MenuItemBuilder, SubmenuBuilder},
+    AppHandle, Emitter, Manager, Wry,
 };
+
+const QUIT: &str = "quit";
+const FULL_SCREEN: &str = "full-screen";
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -35,21 +38,45 @@ fn build(app: &AppHandle, labels: &Labels) -> tauri::Result<Menu<Wry>> {
         .accelerator("CmdOrCtrl+3")
         .build(app)?;
 
-    let main = SubmenuBuilder::new(app, &labels.app)
-        .about_with_text(&labels.about, None)
-        .separator()
-        .item(&settings)
-        .separator()
-        .hide_with_text(&labels.hide)
-        .quit_with_text(&labels.quit)
-        .build()?;
+    let main = if cfg!(target_os = "macos") {
+        SubmenuBuilder::new(app, &labels.app)
+            .about_with_text(&labels.about, None)
+            .separator()
+            .item(&settings)
+            .separator()
+            .hide_with_text(&labels.hide)
+            .quit_with_text(&labels.quit)
+            .build()?
+    } else {
+        let details = AboutMetadataBuilder::new()
+            .name(Some(&labels.app))
+            .version(Some(app.package_info().version.to_string()))
+            .website(Some("https://montypingtutor.com"))
+            .build();
+        SubmenuBuilder::new(app, &labels.app)
+            .about_with_text(&labels.about, Some(details))
+            .separator()
+            .item(&settings)
+            .separator()
+            .text(QUIT, &labels.quit)
+            .build()?
+    };
     let go = SubmenuBuilder::new(app, &labels.go)
         .items(&[&course, &my_keys, &timed_test])
         .build()?;
-    let window = SubmenuBuilder::new(app, &labels.window)
-        .minimize_with_text(&labels.minimise)
-        .fullscreen_with_text(&labels.full_screen)
-        .build()?;
+    let window = if cfg!(target_os = "macos") {
+        SubmenuBuilder::new(app, &labels.window)
+            .minimize_with_text(&labels.minimise)
+            .fullscreen_with_text(&labels.full_screen)
+            .build()?
+    } else {
+        let full_screen = MenuItemBuilder::with_id(FULL_SCREEN, &labels.full_screen)
+            .accelerator("F11")
+            .build(app)?;
+        SubmenuBuilder::new(app, &labels.window)
+            .item(&full_screen)
+            .build()?
+    };
 
     MenuBuilder::new(app).items(&[&main, &go, &window]).build()
 }
@@ -61,6 +88,31 @@ pub fn set_menu(app: AppHandle, labels: Labels) -> Result<(), String> {
     Ok(())
 }
 
+fn close_window(app: &AppHandle) -> Result<(), String> {
+    let Some(window) = app.get_webview_window("main") else {
+        return Ok(());
+    };
+    window.close().map_err(|error| error.to_string())
+}
+
+#[tauri::command]
+pub fn toggle_full_screen(app: AppHandle) -> Result<(), String> {
+    let Some(window) = app.get_webview_window("main") else {
+        return Ok(());
+    };
+    window
+        .is_fullscreen()
+        .and_then(|full| window.set_fullscreen(!full))
+        .map_err(|error| error.to_string())
+}
+
 pub fn forward(app: &AppHandle, event: MenuEvent) {
-    let _ = app.emit("menu", event.id().as_ref());
+    let handled = match event.id().as_ref() {
+        QUIT => close_window(app),
+        FULL_SCREEN => toggle_full_screen(app.clone()),
+        view => app.emit("menu", view).map_err(|error| error.to_string()),
+    };
+    if let Err(error) = handled {
+        eprintln!("{error}");
+    }
 }

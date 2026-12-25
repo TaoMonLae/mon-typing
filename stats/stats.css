@@ -1,0 +1,135 @@
+.stats {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: clamp(28px, 4vw, 56px) var(--edge-space) 80px;
+}
+.stats-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 30px;
+}
+.stats h1 {
+  font-size: 40px;
+  line-height: 1.2;
+}
+.stats h2 {
+  font-size: 22px;
+  line-height: 1.4;
+}
+.stats p,
+.stats dt,
+.stats time {
+  color: var(--muted);
+}
+.stats-totals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px clamp(30px, 6vw, 80px);
+  margin: 26px 0 40px;
+}
+.stats-totals dd {
+  font-size: 34px;
+  line-height: 1.3;
+}
+.stats-totals dd,
+.stats-number,
+.stats li span:nth-child(2) {
+  font-variant-numeric: tabular-nums;
+}
+.stats-days {
+  display: grid;
+  grid-template-columns: repeat(30, minmax(0, 1fr));
+  gap: 3px;
+  margin: 10px 0 44px;
+  font-size: 13px;
+  text-align: center;
+}
+.stats-days li {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 22px 140px auto;
+}
+.stats-days svg {
+  width: 100%;
+  height: 100%;
+  border-bottom: 1px solid var(--outline);
+  fill: var(--amber);
+}
+.stats-days time span {
+  display: block;
+}
+.stats-days li:not(:nth-child(5n + 1)) time span {
+  visibility: hidden;
+}
+.stats .segmented {
+  display: inline-flex;
+  background: var(--stone);
+}
+.stats .segmented a {
+  min-height: 44px;
+  padding: 9px 16px 6px;
+  border-radius: 9px;
+  color: inherit;
+  text-decoration: none;
+}
+.stats .segmented [aria-current] {
+  background: var(--strong);
+  color: var(--on-strong);
+}
+.stats-kinds {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+  gap: 36px clamp(36px, 6vw, 72px);
+  margin-top: 26px;
+}
+.stats-kinds li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px 16px;
+  padding: 9px 0;
+  overflow-wrap: anywhere;
+}
+.stats progress {
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 6px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 3px;
+  appearance: none;
+  background: var(--stone);
+}
+.stats progress::-webkit-progress-bar {
+  background: var(--stone);
+}
+.stats progress::-webkit-progress-value {
+  border-radius: 3px;
+  background: var(--amber);
+}
+.stats progress::-moz-progress-bar {
+  border-radius: 3px;
+  background: var(--amber);
+}
+.stats-note {
+  max-width: 68ch;
+  margin-top: 44px;
+  font-size: 16px;
+}
+@media (max-width: 760px) {
+  .stats-days {
+    gap: 2px;
+    font-size: 11px;
+  }
+  .stats-days .stats-number {
+    visibility: hidden;
+  }
+  .stats-days time {
+    white-space: nowrap;
+  }
+  .stats-days li:not(:nth-child(5n + 1)) time {
+    visibility: hidden;
+  }
+}

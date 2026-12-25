@@ -161,6 +161,12 @@ async function showCount() {
   }
 }
 
+const downloadDetails = () =>
+  JSON.stringify({
+    timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+    source: cameFrom,
+  });
+
 async function countDownload({ currentTarget }) {
   dropArrow(currentTarget);
   $("downloadStatus").replaceChildren(
@@ -169,7 +175,7 @@ async function countDownload({ currentTarget }) {
     ".",
   );
   try {
-    await updateCount(await askCount({ method: "POST", keepalive: true }));
+    await updateCount(await askCount({ method: "POST", keepalive: true, body: downloadDetails() }));
   } catch (error) {
     console.warn(error);
   }

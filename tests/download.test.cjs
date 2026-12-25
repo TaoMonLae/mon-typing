@@ -1,7 +1,7 @@
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
 const { spawn, spawnSync } = require("node:child_process");
-const { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } = require("node:fs");
+const { copyFileSync, cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } = require("node:fs");
 const { tmpdir } = require("node:os");
 const { join } = require("node:path");
 const { runInNewContext } = require("node:vm");
@@ -46,6 +46,7 @@ test("downloads are counted by day", { skip: noPhp }, async () => {
   const saved = join(folder, "mon-typing-downloads.json");
   mkdirSync(join(web, "downloads"), { recursive: true });
   copyFileSync(join(ROOT, "download-count.php"), join(web, "download-count.php"));
+  cpSync(join(ROOT, "stats"), join(web, "stats"), { recursive: true });
   const { server, address } = await startServer(web);
   const add = (headers) => fetch(address, { method: "POST", headers });
   try {
@@ -69,3 +70,81 @@ test("downloads are counted by day", { skip: noPhp }, async () => {
     rmSync(folder, { recursive: true });
   }
 });
+
+async function withWebsite(run) {
+  const folder = mkdtempSync(join(tmpdir(), "mon-typing-"));
+  const web = join(folder, "web");
+  mkdirSync(web);
+  cpSync(join(ROOT, "stats"), join(web, "stats"), { recursive: true });
+  for (const name of ["download-count.php", "release.js"])
+    copyFileSync(join(ROOT, name), join(web, name));
+  const { server, address } = await startServer(web);
+  const inFolder = (name) => join(folder, name);
+  try {
+    await run({ address, statistics: address.replace("download-count.php", "stats/"), inFolder });
+  } finally {
+    server.kill();
+    rmSync(folder, { recursive: true });
+  }
+}
+
+const MAC = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)";
+const WINDOWS = "Mozilla/5.0 (Windows NT 10.0; Win64; x64)";
+
+test("download details are kept as daily totals only", { skip: noPhp }, () =>
+  withWebsite(async ({ address, inFolder }) => {
+    const add = (body, agent = MAC) =>
+      fetch(address, { method: "POST", headers: { "User-Agent": agent }, body: typeof body === "string" ? body : JSON.stringify(body) });
+    const details = () => JSON.parse(readFileSync(inFolder("mon-typing-download-details.json"), "utf8"));
+    await add({ timeZone: "Asia/Rangoon", source: "l.facebook.com" });
+    await add({ timeZone: "Asia/Yangon", source: "www.google.com.my" }, WINDOWS);
+    await add({ timeZone: "Asia/Kuala_Lumpur", source: "www.monproverbs.com" });
+    await add({ timeZone: "<script>", source: "=1+1", name: "Tao" });
+    await add({ timeZone: ["x"], source: "montypingtutor.com" });
+    const { total } = await (await add("not json")).json();
+    assert.equal(total, 6);
+    const saved = details();
+    assert.deepEqual(Object.keys(saved), [daysAgo(0)]);
+    const { version } = runInNewContext(`const page = { dataset: {} }; ${source("release.js")}; MAC_RELEASE`);
+    assert.deepEqual(saved[daysAgo(0)], {
+      country: { MM: 2, MY: 1, Unknown: 3 },
+      version: { [version]: 6 },
+      computer: { Mac: 5, Windows: 1 },
+      source: { Facebook: 1, Google: 1, "monproverbs.com": 1, "Direct or unknown": 3 },
+    });
+    for (let i = 0; i < 55; i++) await add({ source: `site-${i}.example.com` });
+    const { source: sources } = details()[daysAgo(0)];
+    assert.equal(Object.keys(sources).length, 51);
+    assert.equal(sources["Other website"], 9);
+    writeFileSync(inFolder("mon-typing-download-details.json"), "damaged");
+    assert.deepEqual(await (await add({})).json(), { total: 62, recent: 62 });
+    assert.equal(readFileSync(inFolder("mon-typing-download-details.json"), "utf8"), "damaged");
+  }),
+);
+
+test("download statistics need the password", { skip: noPhp }, () =>
+  withWebsite(async ({ address, statistics, inFolder }) => {
+    const passwordFile = inFolder("mon-typing-stats-password.txt");
+    const open = (password, query = "") =>
+      fetch(statistics + query, { headers: password == null ? {} : { Authorization: `Basic ${Buffer.from(`tao:${password}`).toString("base64")}` } });
+    assert.equal((await open("")).status, 503);
+    writeFileSync(passwordFile, "short");
+    assert.equal((await open("short")).status, 503);
+    writeFileSync(passwordFile, "correct:horse battery\n");
+    assert.equal((await open()).status, 401);
+    assert.equal((await open("wrong")).status, 401);
+    await fetch(address, { method: "POST", headers: { "User-Agent": MAC }, body: JSON.stringify({ timeZone: "Asia/Yangon", source: "facebook.com" }) });
+    const page = await open("correct:horse battery");
+    assert.equal(page.status, 200);
+    assert.equal(page.headers.get("cache-control"), "no-store");
+    assert.match(page.headers.get("x-robots-tag"), /noindex/);
+    assert.match(await page.text(), /Facebook/);
+    assert.match(readFileSync(passwordFile, "utf8"), /^\$2y\$/);
+    assert.equal((await open("correct:horse battery")).status, 200);
+    assert.equal((await open(readFileSync(passwordFile, "utf8"))).status, 401);
+    const table = await (await open("correct:horse battery", "?format=csv")).text();
+    assert.ok(table.includes(`${daysAgo(0)},Country,MM,1`));
+    for (const part of ["page.php", "head.php", "message.php", "store.php", "password.php", "details.php"])
+      assert.equal(await (await fetch(statistics + part)).text(), "", part);
+  }),
+);

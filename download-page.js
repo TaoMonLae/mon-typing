@@ -3,6 +3,8 @@ page.dataset.computer = /mac/i.test(computer) ? "mac" : "other";
 
 const COUNT_ADDRESS = "download-count.php";
 const KEY_TIME = 150;
+const REFRESH_TIME = 10000;
+const LONGEST_WAIT = 300000;
 const FIRST_MON_DIGIT = 0x1040;
 const countSection = $("count");
 const countKeys = $("countKeys");
@@ -28,7 +30,6 @@ function digitKey(digit) {
 function drawKeys(total) {
   const signs = [...grouped(total)];
   countKeys.style.setProperty("--places", String(total).length);
-  countKeys.setAttribute("aria-label", `${grouped(total)} downloads`);
   countKeys.replaceChildren(
     ...signs.map((sign) =>
       sign === "," ? el("span", { class: "count-comma" }, sign) : digitKey(sign),
@@ -67,6 +68,7 @@ async function typeKeys(keys) {
 
 function drawCount({ total, recent }) {
   const noun = total === 1 ? "download" : "downloads";
+  countKeys.setAttribute("aria-label", `${grouped(total)} ${noun}`);
   fillIn("total", grouped(total));
   fillIn("noun", noun);
   fillIn("heading", `${noun} so far`);
@@ -101,9 +103,59 @@ async function askCount(options) {
   return response.json();
 }
 
+async function pressChanged(before, after, keys) {
+  if (lessMotion.matches) return;
+  const digits = String(after);
+  const previous = String(before).padStart(digits.length);
+  for (const [i, key] of keys.entries())
+    if (digits[i] !== previous[i]) await press(key);
+}
+
+let latest;
+async function updateCount(answer) {
+  const previous = latest;
+  if (previous && answer.total < previous.total) return;
+  latest = answer;
+  if (previous?.total === answer.total && previous.recent === answer.recent) return;
+  const keys = drawCount(answer);
+  if (previous) await pressChanged(previous.total, answer.total, keys);
+  else await typeKeys(keys);
+}
+
+function keepCountFresh() {
+  let onScreen = false;
+  let checked = Date.now();
+  let delay = REFRESH_TIME;
+  let timer;
+
+  function schedule() {
+    clearTimeout(timer);
+    if (!onScreen || document.hidden) return;
+    timer = setTimeout(refresh, Math.max(0, checked + delay - Date.now()));
+  }
+  async function refresh() {
+    checked = Date.now();
+    try {
+      updateCount(await askCount());
+      delay = REFRESH_TIME;
+    } catch (error) {
+      console.warn(error);
+      delay = Math.min(delay * 2, LONGEST_WAIT);
+    }
+    schedule();
+  }
+
+  new IntersectionObserver(([{ isIntersecting }]) => {
+    onScreen = isIntersecting;
+    schedule();
+  }).observe(countSection);
+  document.addEventListener("visibilitychange", schedule);
+}
+
 async function showCount() {
+  keepCountFresh();
   try {
-    await typeKeys(drawCount(await askCount()));
+    await updateCount(await askCount());
   } catch (error) {
     console.warn(error);
   }
@@ -117,8 +169,7 @@ async function countDownload({ currentTarget }) {
     ".",
   );
   try {
-    const keys = drawCount(await askCount({ method: "POST", keepalive: true }));
-    await press(keys.at(-1));
+    await updateCount(await askCount({ method: "POST", keepalive: true }));
   } catch (error) {
     console.warn(error);
   }

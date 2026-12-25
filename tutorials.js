@@ -41,20 +41,6 @@ function tutorialStep(step) {
   return el("li", {}, parts.map((part, i) => i % 2 ? el("kbd", {}, part) : part));
 }
 
-function showLayouts(guide) {
-  tutorialLayouts.hidden = !guide.a1;
-  if (!guide.a1) return;
-  for (const button of tutorialLayouts.children) {
-    button.setAttribute("aria-pressed", button.value === tutorialLayout);
-    const keys = keySteps(guide.example || "").flatMap(({ glyph }) => {
-      const key = findKey(button.value, glyph);
-      if (!key) return [];
-      return el("kbd", {}, (key.shifted ? "Shift + " : "") + keyName(key.code));
-    });
-    button.querySelector("span").replaceChildren(...keys);
-  }
-}
-
 function tutorialAction(guide) {
   const link = el("a", { class: "button primary", href: guide.link }, guide.action);
   if (guide.a1) {
@@ -72,7 +58,8 @@ function showTutorial() {
   const guide = tutorialLayout === "a1" && base.a1 ? { ...base, ...base.a1 } : base;
   document.title = guide.title + " · Tutorials · Mon Typing";
   $("tutorialTitle").textContent = guide.title;
-  showLayouts(guide);
+  tutorialLayouts.hidden = !guide.a1;
+  if (guide.a1) drawLayoutChoices(tutorialLayouts, tutorialLayout, guide.example);
   tutorialPicker.value = guide.id;
   for (const link of tutorialList.children) {
     if (link.hash === "#" + guide.id) link.setAttribute("aria-current", "location");

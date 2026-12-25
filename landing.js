@@ -5,13 +5,16 @@ const LAYOUT_NOTES = {
   anonta: "The default. က is on U.",
   a1: "Letters follow English sounds, so က is on K.",
 };
-const demo = { layout: linkedLayout(), typed: 0, wrong: "" };
+const demo = { layout: linkedLayout(read(STORAGE.settings, {}).layout), typed: 0, wrong: "" };
 const introDialog = $("introDialog");
 const introPlayer = $("introPlayer");
+const introLayouts = $("introLayouts");
+let introLayout = demo.layout;
 
 function stopIntro() {
   const video = introPlayer.querySelector("video");
   if (!video) return;
+  video.onended = video.onplay = video.onerror = null;
   video.pause();
   video.removeAttribute("src");
   video.load();
@@ -19,11 +22,21 @@ function stopIntro() {
 }
 
 function playIntro() {
+  const choice = introLayouts.querySelector(`[value="${introLayout}"]`);
+  drawLayoutChoices(introLayouts, introLayout, WORD);
+  const previous = introPlayer.querySelector("video");
+  const autoplay = !previous || previous.hidden || previous.ended || !previous.paused;
+  const focusPlayer = !previous || document.activeElement === $("introRetry");
   $("introNext").hidden = true;
   $("introError").hidden = true;
   $("introRetry").hidden = true;
-  const video = $("introMedia").content.querySelector("video").cloneNode(true);
+  const video = previous || $("introMedia").content.querySelector("video").cloneNode(true);
+  video.hidden = false;
+  video.setAttribute("aria-labelledby", "introTitle " + choice.id);
+  video.poster = choice.dataset.poster;
+  video.src = choice.dataset.video;
   video.onended = () => {
+    if (!video.ended) return;
     $("introNext").hidden = false;
     $("introDemo").focus();
   };
@@ -31,7 +44,7 @@ function playIntro() {
     $("introNext").hidden = true;
   };
   function showError() {
-    if (!video.isConnected || video.hidden) return;
+    if (!video.isConnected || video.hidden || video.onerror !== showError) return;
     video.hidden = true;
     $("introNext").hidden = false;
     $("introError").hidden = false;
@@ -39,8 +52,9 @@ function playIntro() {
     $("introRetry").focus();
   }
   video.onerror = showError;
-  introPlayer.replaceChildren(video);
-  video.focus();
+  if (!previous) introPlayer.append(video);
+  if (focusPlayer) video.focus();
+  if (!autoplay) return;
   video.play().catch((error) => {
     if (error.name !== "NotAllowedError" && error.name !== "AbortError")
       showError();
@@ -52,12 +66,18 @@ $("watchIntro").onclick = () => {
   introDialog.showModal();
   playIntro();
 };
+for (const button of introLayouts.children)
+  button.onclick = () => {
+    if (button.value === introLayout) return;
+    introLayout = button.value;
+    playIntro();
+  };
 $("introRetry").onclick = playIntro;
 $("closeIntro").onclick = () => introDialog.close();
 introDialog.onclose = stopIntro;
 $("introDemo").onclick = () => {
   introDialog.close();
-  demo.layout = "anonta";
+  demo.layout = introLayout;
   restartDemo();
 };
 
@@ -132,6 +152,7 @@ $("demoAgain").onclick = restartDemo;
 for (const button of $("demoLayouts").children)
   button.onclick = () => {
     demo.layout = button.value;
+    introLayout = demo.layout;
     restartDemo();
   };
 

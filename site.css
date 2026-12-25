@@ -161,10 +161,11 @@ html:has(#introDialog[open]) {
   overflow: hidden;
 }
 #introDialog {
-  width: min(100% - 24px, 1080px, (100dvh - 84px) * 16 / 9);
+  width: min(100% - 24px, 1080px, (100dvh - 94px) * 16 / 9);
   min-width: min(100% - 24px, 300px);
   max-width: none;
   max-height: calc(100dvh - 24px);
+  container-type: inline-size;
   border: 0;
   border-radius: 16px;
   padding: 0;
@@ -173,7 +174,7 @@ html:has(#introDialog[open]) {
   color-scheme: dark;
 }
 #introDialog:has(#introNext:not([hidden])) {
-  width: min(100% - 24px, 1080px, (100dvh - 166px) * 16 / 9);
+  width: min(100% - 24px, 1080px, (100dvh - 174px) * 16 / 9);
 }
 #introDialog:has(#introPlayer video[hidden]) {
   width: min(100% - 24px, 480px);
@@ -185,12 +186,74 @@ html:has(#introDialog[open]) {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 6px 8px 6px 20px;
+  gap: 12px;
+  padding: 10px 12px 10px 20px;
 }
 #introTitle {
   font-size: 20px;
+  margin-right: auto;
+}
+#introLayouts {
+  background: rgb(255 255 255 / 10%);
+  color: #fff;
+}
+#introLayouts button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 8px 14px 6px;
+  font-size: 16px;
+}
+#introLayouts [aria-pressed="false"]:hover {
+  background: rgb(255 255 255 / 10%);
+}
+#introLayouts [aria-pressed="true"] {
+  background: var(--amber);
+  color: var(--on-amber);
+}
+#introLayouts span {
+  display: flex;
+  gap: 3px;
+  margin-top: -2px;
+}
+#introLayouts kbd {
+  min-width: 22px;
+  padding-top: 2px;
+  border-radius: 5px;
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.5;
+  background: rgb(255 255 255 / 12%);
+}
+#introLayouts [aria-pressed="true"] kbd {
+  background: var(--night);
+  color: var(--amber);
+}
+@container (max-width: 680px) {
+  #introLayouts span {
+    display: none;
+  }
+}
+@container (max-width: 480px) {
+  #introTitle {
+    display: none;
+  }
+  #introDialog header {
+    padding-inline: 10px;
+    gap: 8px;
+  }
+  #introLayouts {
+    flex: 1;
+  }
+  #introLayouts button {
+    flex: 1;
+    padding-inline: 8px;
+  }
 }
 #closeIntro {
+  flex: none;
   display: grid;
   place-items: center;
   width: 44px;

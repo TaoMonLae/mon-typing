@@ -38,6 +38,7 @@
     <link rel="stylesheet" href="styles.css" />
     <link rel="stylesheet" href="site.css" />
     <script defer src="dom.js"></script>
+    <script defer src="store.js"></script>
     <script defer src="keymaps.js"></script>
     <script defer src="keyboard.js"></script>
     <script defer src="landing.js"></script>
@@ -100,12 +101,20 @@
       <dialog id="introDialog" aria-labelledby="introTitle" closedby="any">
         <header>
           <h2 id="introTitle">Mon Typing Tutor</h2>
+          <div id="introLayouts" class="segmented" role="group" aria-label="Keyboard layout">
+            <button id="introAnonta" type="button" value="anonta" aria-pressed="true" data-video="media/introduction.mp4" data-poster="media/first-word-anonta.webp">
+              Mon Anonta <span aria-hidden="true"></span>
+            </button>
+            <button id="introA1" type="button" value="a1" aria-pressed="false" data-video="media/introduction-a1.mp4" data-poster="media/first-word-a1.webp">
+              Mon A1 <span aria-hidden="true"></span>
+            </button>
+          </div>
           <button id="closeIntro" type="button" aria-label="Close introduction">
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19" /></svg>
           </button>
         </header>
         <template id="introMedia">
-          <video controls playsinline preload="none" aria-label="Mon Typing Tutor introduction" poster="media/introduction.webp" src="media/introduction.mp4">
+          <video controls playsinline preload="none">
             <track kind="captions" label="English" srclang="en" src="media/introduction.vtt" />
           </video>
         </template>

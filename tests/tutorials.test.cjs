@@ -73,6 +73,23 @@ test("both first-word videos and lesson instructions match the tutor keyboards",
   }
 });
 
+test("the homepage offers the same two introductions and captions as Tutorials", () => {
+  const home = source("index.html");
+  const dialog = home.match(/<dialog id="introDialog"[\s\S]*?<\/dialog>/)[0];
+  const word = guides.find((guide) => guide.id === "first-word");
+  const choices = [...dialog.matchAll(/<button\b[^>]*\bdata-video="[^"]+"[^>]*>/g)];
+  assert.equal(choices.length, 2);
+  for (const [layout, guide] of [["anonta", word], ["a1", word.a1]]) {
+    const button = choices.find(([tag]) => tag.includes(`value="${layout}"`));
+    assert.ok(button, layout);
+    assert.ok(button[0].includes(`data-video="${guide.video}"`), layout);
+    assert.ok(button[0].includes(`data-poster="${guide.poster}"`), layout);
+    assert.ok(dialog.includes(`src="${guide.captions || word.captions}"`), layout);
+  }
+  assert.match(dialog, /<video\b[^>]*preload="none"/);
+  assert.doesNotMatch(dialog, /<video\b[^>]*\bsrc=/);
+});
+
 test("layout previews use letters available on both keyboards", () => {
   for (const guide of guides.filter((item) => item.a1)) {
     assert.ok(guide.example?.length, guide.id);

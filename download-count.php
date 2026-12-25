@@ -2,10 +2,13 @@
 
 declare(strict_types=1);
 
-const COUNT_FILE = __DIR__ . '/../mon-typing-downloads.json';
+require __DIR__ . '/stats/store.php';
+require __DIR__ . '/stats/details.php';
+
 const APP_FILES = __DIR__ . '/downloads/*.dmg';
 const RELEASE_FILE = __DIR__ . '/release.js';
-const RECENT_DAYS = 30;
+const RELEASES = 'https://github.com/TaoMonLae/mon-typing/releases/download/';
+const LONGEST_MESSAGE = 1000;
 
 function answer(int $status, array $body): never
 {
@@ -15,46 +18,21 @@ function answer(int $status, array $body): never
     exit(json_encode($body));
 }
 
-function openCounts()
+function sentDetails(): array
 {
-    $file = @fopen(COUNT_FILE, 'c+');
-    if (!$file || !flock($file, LOCK_EX)) {
-        answer(500, ['error' => 'The count can’t be opened.']);
-    }
-    return $file;
+    $sent = json_decode((string) file_get_contents('php://input', length: LONGEST_MESSAGE), true);
+    return is_array($sent) ? $sent : [];
 }
 
-function readDays($file): array
+function saveDetails(string $day, string $release): void
 {
-    $saved = stream_get_contents($file);
-    if ($saved === '') {
-        return [];
+    $agent = $_SERVER['HTTP_USER_AGENT'] ?? '';
+    $details = describeDownload(sentDetails(), $agent, $release);
+    try {
+        changeDays(DETAIL_FILE, fn(array $days): array => addDetails($days, $day, $details));
+    } catch (Throwable $error) {
+        error_log('Download details: ' . $error->getMessage());
     }
-    $days = json_decode($saved, true);
-    if (!is_array($days)) {
-        answer(500, ['error' => 'The count can’t be read.']);
-    }
-    return $days;
-}
-
-function writeDays($file, array $days): void
-{
-    $text = json_encode($days);
-    rewind($file);
-    if (fwrite($file, $text) !== strlen($text)) {
-        answer(500, ['error' => 'The count can’t be saved.']);
-    }
-    ftruncate($file, strlen($text));
-}
-
-function summary(array $days): array
-{
-    $firstRecentDay = gmdate('Y-m-d', time() - (RECENT_DAYS - 1) * 86400);
-    $isRecent = fn(string $day): bool => $day >= $firstRecentDay;
-    return [
-        'total' => array_sum($days),
-        'recent' => array_sum(array_filter($days, $isRecent, ARRAY_FILTER_USE_KEY)),
-    ];
 }
 
 $adding = $_SERVER['REQUEST_METHOD'] === 'POST';
@@ -62,17 +40,23 @@ $sentFrom = $_SERVER['HTTP_SEC_FETCH_SITE'] ?? 'same-origin';
 if ($adding && $sentFrom !== 'same-origin') {
     answer(403, ['error' => 'Downloads are only counted from this website.']);
 }
-$release = is_file(RELEASE_FILE) ? file_get_contents(RELEASE_FILE) : '';
-if (!glob(APP_FILES) && !str_contains((string) $release, 'https://github.com/TaoMonLae/mon-typing/releases/download/')) {
+$release = is_file(RELEASE_FILE) ? (string) file_get_contents(RELEASE_FILE) : '';
+if (!glob(APP_FILES) && !str_contains($release, RELEASES)) {
     answer(404, ['error' => 'There is no app to download yet.']);
 }
 
-$file = openCounts();
-$days = readDays($file);
-if ($adding) {
-    $today = gmdate('Y-m-d');
-    $days[$today] = ($days[$today] ?? 0) + 1;
-    writeDays($file, $days);
+try {
+    if ($adding) {
+        $today = gmdate('Y-m-d');
+        $days = changeDays(COUNT_FILE, function (array $days) use ($today): array {
+            $days[$today] = ($days[$today] ?? 0) + 1;
+            return $days;
+        });
+        saveDetails($today, $release);
+    } else {
+        $days = loadDays(COUNT_FILE);
+    }
+} catch (RuntimeException $error) {
+    answer(500, ['error' => $error->getMessage()]);
 }
-fclose($file);
-answer(200, summary($days));
+answer(200, ['total' => array_sum($days), 'recent' => array_sum(recentOnly($days))]);

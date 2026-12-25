@@ -3,6 +3,8 @@ AddType application/manifest+json .webmanifest
 AddType video/mp4 .mp4
 AddType text/vtt .vtt
 
+SetEnvIf Authorization "^(.+)$" HTTP_AUTHORIZATION=$1
+
 RewriteEngine On
 RewriteRule ^\.well-known/ - [L]
 RewriteRule (^|/)\. - [R=404,L]

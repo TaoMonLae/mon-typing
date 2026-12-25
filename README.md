@@ -74,9 +74,13 @@ The [download page](https://montypingtutor.com/download.html) links to a version
 3. Publish both files on the GitHub release tagged `vX.Y.Z` at the matching source commit. Download the public asset and verify its checksum.
 4. Set the release asset URL, version and file size in `release.js`. Run `node tools/build-offline.cjs` and `node --test tests/*.cjs`, then publish the website changes on `main`.
 
-`download-count.php` adds one to the day's number each time someone presses Download on this website. While the count is on screen, the page asks for the number again every ten seconds. It keeps `mon-typing-downloads.json` one folder above the website, so publishing the website again never resets the count and nobody can open the file. The file holds dates and numbers only. If the count can't be reached, the page hides the number and the download still works.
+`download-count.php` adds one to the day's number each time someone presses Download on this website. While the count is on screen, the page asks for the number again every ten seconds. It keeps `mon-typing-downloads.json` one folder above the website, so publishing the website again never resets the count and nobody can open the file. The file holds dates and numbers only. `mon-typing-download-details.json`, in the same place, holds each day's totals for country, kind of computer, version and source. `visit-source.js` remembers which website brought the visitor, until the tab is closed. If the count can't be reached, the page hides the number and the download still works.
 
-To try it on your computer, run `php -S localhost:8000`.
+### Download statistics
+
+`stats/` is a private page with these totals and a `.csv` file for Excel. To set it up, use the host's file manager to make `mon-typing-stats-password.txt` one folder above the website, with a password of at least 12 characters in it. Open `/stats/`, type any user name and that password. The first time, the website replaces the password in the file with a hash. To change the password, write a new one in the file.
+
+To try the website on your computer, run `php -S localhost:8000`.
 
 ### Working without internet
 

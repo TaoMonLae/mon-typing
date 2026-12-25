@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-24T06:54:44.939Z",
+  "generatedAt": "2026-12-25T04:46:26.000Z",
   "title": "Design System: Mon Typing Tutor",
   "extensions": {
     "colorMeta": {
@@ -281,18 +281,57 @@
     "shadows": [
       {
         "name": "key-edge",
-        "value": "inset 0 -3px 0 var(--edge)",
-        "purpose": "Lesson key depth"
+        "value": "inset 0 -4px 0 var(--edge)",
+        "purpose": "Lower edge of a keyboard key"
+      },
+      {
+        "name": "app-window",
+        "value": "0 0 0 1px var(--line), 0 18px 50px var(--shadow)",
+        "purpose": "App and installer windows shown on the website"
       }
     ],
     "motion": [
       {
-        "name": "link",
+        "name": "arrive",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Easing for keys and windows settling into place"
+      },
+      {
+        "name": "key-press",
+        "value": "translate 0.13s cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "A key going down, on the download count and the U key"
+      },
+      {
+        "name": "typed-syllable",
         "value": "color 0.18s",
-        "purpose": "Landing page link feedback"
+        "purpose": "Mon lines typing themselves as the landing page scrolls"
+      },
+      {
+        "name": "window-arrives",
+        "value": "0.8s cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "The app window rising once when the Download page opens"
+      },
+      {
+        "name": "arrow-drop",
+        "value": "0.65s",
+        "purpose": "The arrow on a Download button dropping when pressed"
+      },
+      {
+        "name": "theme-spread",
+        "value": "0.55s cubic-bezier(0.3, 0, 0.1, 1)",
+        "purpose": "The new theme spreading out from the switch"
+      },
+      {
+        "name": "install-steps",
+        "value": "scroll position over 300vh",
+        "purpose": "The three install steps on the Download page, both ways"
       }
     ],
     "breakpoints": [
+      {
+        "name": "tutor-narrow",
+        "value": "1160px"
+      },
       {
         "name": "max-width-760",
         "value": "760px"
@@ -300,6 +339,10 @@
       {
         "name": "desktop-max-height",
         "value": "800px"
+      },
+      {
+        "name": "small-phone",
+        "value": "480px"
       }
     ]
   },
@@ -308,57 +351,76 @@
       "name": "Start typing",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "Start typing",
-      "html": "<button>Start typing</button>",
-      "css": "button{font:400 16px MyanSans,MonFallback,sans-serif;min-height:48px;padding:4px 24px 0;border:0;border-radius:12px;background:#f5a81c;color:#1e1a16}"
+      "description": "Moves the learner forward.",
+      "html": "<button class=\"ds-primary\">Start typing</button>",
+      "css": ".ds-primary{font:400 17px MyanSans,MonFallback,sans-serif;min-height:52px;padding:4px 24px 0;border:0;border-radius:12px;background:#f5a81c;color:#1e1a16;cursor:pointer}.ds-primary:hover{background:#e39110}.ds-primary:active{background:#e39110}.ds-primary:focus-visible{outline:3px solid #875000;outline-offset:3px}"
     },
     {
       "name": "Try again",
       "kind": "button",
       "refersTo": "button-secondary",
-      "description": "Try again",
-      "html": "<button>Try again</button>",
-      "css": "button{font:400 16px MyanSans,MonFallback,sans-serif;min-height:48px;padding:4px 24px 0;border:0;border-radius:12px;background:#f1ebde;color:#1e1a16}"
+      "description": "Repeats a lesson.",
+      "html": "<button class=\"ds-secondary\">Try again</button>",
+      "css": ".ds-secondary{font:400 17px MyanSans,MonFallback,sans-serif;min-height:52px;padding:4px 24px 0;border:0;border-radius:12px;background:#f1ebde;color:#1e1a16;cursor:pointer}.ds-secondary:hover{background:#e2d8c5}.ds-secondary:active{background:#e2d8c5}.ds-secondary:focus-visible{outline:3px solid #875000;outline-offset:3px}"
+    },
+    {
+      "name": "Download for Mac",
+      "kind": "button",
+      "description": "Main action on an amber surface.",
+      "html": "<button class=\"ds-dark\">Download for Mac</button>",
+      "css": ".ds-dark{font:400 17px MyanSans,MonFallback,sans-serif;min-height:52px;padding:4px 24px 0;border:0;border-radius:12px;background:#1e1a16;color:#ffffff;cursor:pointer}.ds-dark:hover{background:#3a332b}.ds-dark:active{background:#3a332b}.ds-dark:focus-visible{outline:3px solid #875000;outline-offset:3px}"
     },
     {
       "name": "Alphabet",
-      "kind": "button",
+      "kind": "nav",
       "refersTo": "stage-selected",
-      "description": "Alphabet",
-      "html": "<button>Alphabet</button>",
-      "css": "button{font:400 16px MyanSans,MonFallback,sans-serif;min-height:48px;padding:4px 24px 0;border:0;border-radius:10px;background:#ffffff;color:#1e1a16}"
+      "description": "The current stage in the side panel.",
+      "html": "<button class=\"ds-stage\">Alphabet</button>",
+      "css": ".ds-stage{font:400 17px MyanSans,MonFallback,sans-serif;min-height:52px;padding:4px 24px 0;border:0;border-radius:10px;background:#ffffff;color:#1e1a16;cursor:pointer}.ds-stage:hover{background:#ffffff}.ds-stage:active{background:#ffffff}.ds-stage:focus-visible{outline:3px solid #875000;outline-offset:3px}"
     },
     {
       "name": "U က",
-      "kind": "button",
+      "kind": "custom",
       "refersTo": "active-key",
-      "description": "U က",
-      "html": "<button>U က</button>",
-      "css": "button{font:400 16px MyanSans,MonFallback,sans-serif;min-height:48px;padding:4px 24px 0;border:0;border-radius:9px;background:#1e1a16;color:#ffc24a}"
+      "description": "The next key to press.",
+      "html": "<span class=\"ds-cue\">U <span lang=\"mnw\">က</span></span>",
+      "css": ".ds-cue{font:400 17px MyanSans,MonFallback,sans-serif;display:inline-block;padding:10px 18px 14px;border-radius:9px;background:#1e1a16;color:#ffc24a;box-shadow:inset 0 -4px 0 #000}"
+    },
+    {
+      "name": "Finger key",
+      "kind": "custom",
+      "description": "A key in the colour of the finger that types it.",
+      "html": "<span class=\"ds-key\">U <span lang=\"mnw\">က</span></span>",
+      "css": ".ds-key{font:400 17px MyanSans,MonFallback,sans-serif;display:inline-block;padding:10px 18px 14px;border-radius:9px;background:#e6e1ff;color:#1e1a16;box-shadow:inset 0 -4px 0 #c3b9e3}"
     }
   ],
   "narrative": {
     "northStar": "Ink on amber",
-    "overview": "The colours come from the logo: a black ink engraving of the ဟံသာ on flat amber. White paper and a warm background frame the Mon text. Pastel keys show where each finger belongs.\n\nA shared ink-black cue connects the current letter, its key and the finger to use. The interface speaks one language at a time, English or Mon.",
+    "overview": "The colours come from the logo: a black ink engraving of the ဟံသာ on flat amber. White paper and a warm background frame the Mon text. Pastel keys show where each finger belongs.\n\nA shared ink-black cue connects the current letter, its key and the finger to use. Web and Tauri show one language at a time. The native Mac app pairs Mon and English on navigation and practice controls by default.",
     "keyCharacteristics": [
       "Generous space for stacked Mon glyphs",
       "Synchronized key and finger cues",
-      "One interface language at a time, with Mon digits in Mon"
+      "Mon digits in Mon mode. In the native bilingual mode, place Mon above English on the sidebar and finger hint, with one set of numbers for both languages."
     ],
     "rules": [
       {
-        "name": "Shared cue",
-        "body": "Highlight the next key and finger together.",
+        "name": "The shared cue rule",
+        "body": "Update the active key and finger together without a color fade.",
         "section": "colors"
       }
     ],
     "dos": [
-      "Keep Mon clusters together.",
-      "Pair hand diagrams with a written hint."
+      "Do keep the full Mon cluster together when highlighting a keystroke.",
+      "Do pair each hand diagram with a written finger hint."
     ],
     "donts": [
-      "Rely on color alone.",
-      "Animate stage selections."
+      "Don't rely on color alone to identify a key.",
+      "Don't animate the change between stage selections."
     ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "410052a59fbd812bd7c6bd0a3abdf8aac7f5fba912bcbc20e9ef7295af79b707"
   }
 }

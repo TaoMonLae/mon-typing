@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 const COUNT_FILE = __DIR__ . '/../mon-typing-downloads.json';
 const APP_FILES = __DIR__ . '/downloads/*.dmg';
+const RELEASE_FILE = __DIR__ . '/release.js';
 const RECENT_DAYS = 30;
 
 function answer(int $status, array $body): never
@@ -61,7 +62,8 @@ $sentFrom = $_SERVER['HTTP_SEC_FETCH_SITE'] ?? 'same-origin';
 if ($adding && $sentFrom !== 'same-origin') {
     answer(403, ['error' => 'Downloads are only counted from this website.']);
 }
-if (!glob(APP_FILES)) {
+$release = is_file(RELEASE_FILE) ? file_get_contents(RELEASE_FILE) : '';
+if (!glob(APP_FILES) && !str_contains((string) $release, 'https://github.com/TaoMonLae/mon-typing/releases/download/')) {
     answer(404, ['error' => 'There is no app to download yet.']);
 }
 

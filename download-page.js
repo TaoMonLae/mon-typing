@@ -1,3 +1,6 @@
+const computer = navigator.userAgentData?.platform || navigator.platform;
+page.dataset.computer = /mac/i.test(computer) ? "mac" : "other";
+
 const COUNT_ADDRESS = "download-count.php";
 const KEY_TIME = 150;
 const FIRST_MON_DIGIT = 0x1040;
@@ -78,6 +81,20 @@ function drawCount({ total, recent }) {
   return drawKeys(total);
 }
 
+function dropArrow(link) {
+  const arrow = link.querySelector(".arrow");
+  if (!arrow || lessMotion.matches) return;
+  arrow.animate(
+    [
+      { transform: "none", opacity: 1, easing: "cubic-bezier(0.5, 0, 0.9, 0.5)" },
+      { transform: "translateY(9px)", opacity: 0, offset: 0.4 },
+      { transform: "translateY(-9px)", opacity: 0, offset: 0.41, easing: "cubic-bezier(0.16, 1, 0.3, 1)" },
+      { transform: "none", opacity: 1 },
+    ],
+    { duration: 650 },
+  );
+}
+
 async function askCount(options) {
   const response = await fetch(COUNT_ADDRESS, { cache: "no-store", ...options });
   if (!response.ok) throw new Error(`${response.status} ${COUNT_ADDRESS}`);
@@ -92,8 +109,13 @@ async function showCount() {
   }
 }
 
-async function countDownload() {
-  $("downloadStatus").textContent = "Thank you. Your download has started.";
+async function countDownload({ currentTarget }) {
+  dropArrow(currentTarget);
+  $("downloadStatus").replaceChildren(
+    "Thank you. Your download has started. Next, ",
+    el("a", { href: "#install" }, "put it on your Mac"),
+    ".",
+  );
   try {
     const keys = drawCount(await askCount({ method: "POST", keepalive: true }));
     await press(keys.at(-1));

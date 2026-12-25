@@ -27,9 +27,12 @@ test("a release names its file, version and size", () => {
   const { file, version, size } = runInNewContext(
     `const page = { dataset: {} }; ${source("release.js")}; MAC_RELEASE`,
   );
-  if (!file) return;
-  assert.match(file, /^downloads\/[\w.-]+\.dmg$/);
-  assert.ok(version && size);
+  assert.match(version, /^\d+\.\d+\.\d+$/);
+  assert.match(size, /^\d+(\.\d+)? MB$/);
+  assert.equal(
+    file,
+    `https://github.com/TaoMonLae/mon-typing/releases/download/v${version}/Mon-Typing-${version}-Universal.dmg`,
+  );
 });
 
 test("the download page names the right number of lessons", () => {
@@ -47,12 +50,16 @@ test("downloads are counted by day", { skip: noPhp }, async () => {
   const add = (headers) => fetch(address, { method: "POST", headers });
   try {
     assert.equal((await add()).status, 404);
-    writeFileSync(join(web, "downloads", "Mon-Typing.dmg"), "app");
+    copyFileSync(join(ROOT, "release.js"), join(web, "release.js"));
     assert.deepEqual(await (await fetch(address)).json(), { total: 0, recent: 0 });
     writeFileSync(saved, JSON.stringify({ [daysAgo(40)]: 5, [daysAgo(3)]: 2 }));
     assert.deepEqual(await (await add()).json(), { total: 8, recent: 3 });
     assert.equal((await add({ "Sec-Fetch-Site": "cross-site" })).status, 403);
     await Promise.all(Array.from({ length: 20 }, () => add()));
+    assert.deepEqual(await (await fetch(address)).json(), { total: 28, recent: 23 });
+    writeFileSync(join(web, "release.js"), 'const MAC_RELEASE = { file: "" };');
+    assert.equal((await add()).status, 404);
+    writeFileSync(join(web, "downloads", "Mon-Typing.dmg"), "app");
     assert.deepEqual(await (await fetch(address)).json(), { total: 28, recent: 23 });
     writeFileSync(saved, "damaged");
     assert.equal((await add()).status, 500);

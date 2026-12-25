@@ -12,11 +12,11 @@ Mon Typing is a typing tutor for the Mon language (ဘာသာမန်). It sh
 There are two versions, and both use the same lessons:
 
 - **Web:** opens in a browser, with an English or Mon interface, in light or dark.
-- **Mac:** a desktop app with an English or Mon interface. It is still in development and has no public download yet. Windows is planned next.
+- **Mac** runs offline on Apple silicon and Intel Macs with macOS 12 or later. [Download Mon Typing for Mac](https://montypingtutor.com/download.html) or read the [native build guide](macos/README.md). Windows is planned next.
 
-![The first screen of the Mac app, where you choose a keyboard](docs/first-run.webp)
+The native app opens in practice with Mon Anonta selected and guidance in Mon and English.
 
-![A proverb lesson in the Mac app, with the next key and finger marked](docs/practice.webp)
+![A proverb lesson in the native Mac app, with the next key and finger marked](images/mac-app.webp)
 
 ## The course
 
@@ -67,15 +67,12 @@ Learners can save their progress to a file and open it in another browser or in 
 
 ### Download page
 
-`download.html` says the Mac app is on the way until `release.js` names a file. To release a version:
+The [download page](https://montypingtutor.com/download.html) links to a versioned [GitHub release](https://github.com/TaoMonLae/mon-typing/releases). Hostinger can redeploy the site without removing the installer.
 
-1. Put the `.dmg` in a `downloads` folder beside the pages, with no spaces in its name, such as `downloads/Mon-Typing-1.0.dmg`. Git ignores this folder.
-2. Fill in the file, version and size in `release.js`.
-3. Update the sentences in `index.html` and `about.html` that say the app is still being built.
-4. Run `node tools/build-offline.cjs` and merge the changes into `main`.
-5. When the website is updated, put the `downloads` folder in `public_html` with Hostinger's File Manager.
-
-Hostinger empties `public_html` each time it publishes `main`, so repeat step 5 after every merge.
+1. Follow the [Mac release instructions](macos/README.md#release) to sign, notarize and staple the app and disk image.
+2. Name the final disk image `Mon-Typing-X.Y.Z-Universal.dmg` and generate `SHA256SUMS` from that file after stapling.
+3. Publish both files on the GitHub release tagged `vX.Y.Z` at the matching source commit. Download the public asset and verify its checksum.
+4. Set the release asset URL, version and file size in `release.js`. Run `node tools/build-offline.cjs` and `node --test tests/*.cjs`, then publish the website changes on `main`.
 
 `download-count.php` adds one to the day's number each time someone presses Download on this website. It keeps `mon-typing-downloads.json` one folder above the website, so publishing the website again never resets the count and nobody can open the file. The file holds dates and numbers only. If the count can't be reached, the page hides the number and the download still works.
 
@@ -93,7 +90,11 @@ node tools/build-offline.cjs
 
 This needs `https`. It stays off when you open the files yourself or use `localhost`, so you always see your latest changes.
 
-## Run the Mac app
+## Run the native Mac app
+
+Open `macos/MonTyping.xcodeproj` in Xcode and run the MonTyping scheme. Node generates the bundled course and Rust builds the typing engine. See the [native build guide](macos/README.md) for prerequisites, tests and local packaging.
+
+## Run the Tauri app
 
 You need Node, Rust and the Xcode command line tools (`xcode-select --install`).
 
@@ -107,7 +108,7 @@ npm run dev
 
 ## Fonts
 
-The fonts are included, in `fonts` for the web version and `desktop/ui/fonts` for the Mac app:
+The web and native Mac apps use the Mon fonts in `fonts`. The Tauri app uses `desktop/ui/fonts`.
 
 - `MyanSans-Regular.woff2`: all text
 - `NotoSansMyanmar.woff2`: only the letters MyanSans does not have, such as ၑ
@@ -148,12 +149,15 @@ They are in `desktop/ui/languages/mnw.js`.
 |---|---|
 | `index.html`, `about.html`, `terms.html`, `privacy.html` | The website pages, styled by `site.css` |
 | `download.html`, `download.css`, `download-page.js` | The download page |
+| `install-motion.js` | The three install steps that play as the download page scrolls |
 | `release.js`, `download-count.php` | Which version of the Mac app is out, and the download count |
 | `practice.html`, `practice.css` | The online tutor |
 | `app.js`, `board.js`, `course.js`, `text.js` | The tutor: screens, keyboard, saved progress and labels |
 | `scroll.js` | The scrolling animations on the landing page |
 | `dom.js`, `store.js`, `keyboard.js`, `theme.js`, `styles.css` | What the tutor and the other pages share, including the light and dark colours |
-| `desktop` | The Mac app, built with Tauri 2 |
+| `macos` | Native Mac app and Xcode project |
+| `core` | Rust typing engine and course tests |
+| `desktop` | Tauri 2 desktop app |
 | `robots.txt`, `sitemap.xml`, `.htaccess` | What search engines read, and the settings for the web host |
 | `offline.js`, `sw.js`, `app.webmanifest` | Working without internet, and the home screen icon |
 | `keys-page.js`, `own-page.js` | The My keys and My lessons pages |

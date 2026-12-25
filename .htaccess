@@ -6,7 +6,7 @@ AddType text/vtt .vtt
 RewriteEngine On
 RewriteRule ^\.well-known/ - [L]
 RewriteRule (^|/)\. - [R=404,L]
-RewriteRule ^(brand|corpus|desktop|docs|promo|tests|tools)(/|$) - [R=404,L]
+RewriteRule ^(brand|core|corpus|desktop|docs|macos|promo|tests|tools)(/|$) - [R=404,L]
 RewriteRule ^(DESIGN|PRODUCT|README)\.md$ - [R=404,L]
 RewriteRule ^mon-labels-to-translate\.txt$ - [R=404,L]
 RewriteCond %{HTTP_HOST} ^www\.montypingtutor\.com$ [NC]

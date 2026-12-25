@@ -6,6 +6,60 @@ const LAYOUT_NOTES = {
   a1: "Letters follow English sounds, so က is on K.",
 };
 const demo = { layout: "anonta", typed: 0, wrong: "" };
+const introDialog = $("introDialog");
+const introPlayer = $("introPlayer");
+
+function stopIntro() {
+  const video = introPlayer.querySelector("video");
+  if (!video) return;
+  video.pause();
+  video.removeAttribute("src");
+  video.load();
+  video.remove();
+}
+
+function playIntro() {
+  $("introNext").hidden = true;
+  $("introError").hidden = true;
+  $("introRetry").hidden = true;
+  const video = $("introMedia").content.querySelector("video").cloneNode(true);
+  video.onended = () => {
+    $("introNext").hidden = false;
+    $("introDemo").focus();
+  };
+  video.onplay = () => {
+    $("introNext").hidden = true;
+  };
+  function showError() {
+    if (!video.isConnected || video.hidden) return;
+    video.hidden = true;
+    $("introNext").hidden = false;
+    $("introError").hidden = false;
+    $("introRetry").hidden = false;
+    $("introRetry").focus();
+  }
+  video.onerror = showError;
+  introPlayer.replaceChildren(video);
+  video.focus();
+  video.play().catch((error) => {
+    if (error.name !== "NotAllowedError" && error.name !== "AbortError")
+      showError();
+  });
+}
+
+$("watchIntro").hidden = !introDialog.showModal;
+$("watchIntro").onclick = () => {
+  introDialog.showModal();
+  playIntro();
+};
+$("introRetry").onclick = playIntro;
+$("closeIntro").onclick = () => introDialog.close();
+introDialog.onclose = stopIntro;
+$("introDemo").onclick = () => {
+  introDialog.close();
+  demo.layout = "anonta";
+  restartDemo();
+};
 
 const demoKeys = DEMO_ROWS.map((codes) =>
   codes.map((code) =>
@@ -89,7 +143,7 @@ new IntersectionObserver(([entry]) => {
 document.addEventListener("keydown", (event) => {
   const modified =
     event.metaKey || event.ctrlKey || event.altKey || event.shiftKey;
-  if (!demoVisible || modified || event.repeat) return;
+  if (introDialog.open || !demoVisible || modified || event.repeat) return;
   if (!DEMO_ROWS.flat().includes(event.code)) return;
   event.preventDefault();
   pressDemo(event.code);

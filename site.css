@@ -102,7 +102,7 @@ body {
   position: relative;
   z-index: 1;
   max-width: 780px;
-  padding: clamp(20px, 3.6vw, 60px) var(--edge-space) 0;
+  padding: clamp(20px, 3.6vw, 60px) var(--edge-space) calc(17vw + 30px);
 }
 .hero h1 {
   font-size: clamp(54px, 7.7vw, 124px);
@@ -118,19 +118,112 @@ body {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 14px 26px;
+  gap: 14px;
   margin-top: clamp(14px, 1.4vw, 24px);
 }
 .hero-actions p {
-  max-width: 300px;
+  flex-basis: 100%;
+  max-width: min(48vw, 460px);
   color: var(--stage-soft);
   font-size: 17px;
   line-height: 1.45;
 }
 .hero .button {
   min-height: 58px;
-  padding: 4px 30px 0;
+  padding: 4px clamp(12px, 2vw, 30px) 0;
+  font-size: clamp(16px, 2.15vw, 20px);
+}
+.hero .watch-intro {
+  padding-inline: clamp(12px, 1.45vw, 22px);
+  border: 1.5px solid;
+  color: inherit;
+  background: transparent;
+}
+.watch-intro .icon {
+  width: 18px;
+  height: 18px;
+  margin-top: -4px;
+  fill: currentColor;
+}
+.intro-duration {
+  font-size: 0.83em;
+  color: var(--stage-soft);
+}
+.hero .watch-intro:hover {
+  background: var(--strong);
+  color: var(--on-strong);
+  border-color: var(--strong);
+}
+.watch-intro:hover .intro-duration {
+  color: inherit;
+}
+html:has(#introDialog[open]) {
+  overflow: hidden;
+}
+#introDialog {
+  width: min(100% - 24px, 1080px, (100dvh - 84px) * 16 / 9);
+  min-width: min(100% - 24px, 300px);
+  max-width: none;
+  max-height: calc(100dvh - 24px);
+  border: 0;
+  border-radius: 16px;
+  padding: 0;
+  background: var(--night);
+  color: #fff;
+  color-scheme: dark;
+}
+#introDialog:has(#introNext:not([hidden])) {
+  width: min(100% - 24px, 1080px, (100dvh - 166px) * 16 / 9);
+}
+#introDialog:has(#introPlayer video[hidden]) {
+  width: min(100% - 24px, 480px);
+}
+#introDialog::backdrop {
+  background: rgb(12 9 6 / 80%);
+}
+#introDialog header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 8px 6px 20px;
+}
+#introTitle {
   font-size: 20px;
+}
+#closeIntro {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+}
+#closeIntro:hover {
+  color: var(--amber);
+}
+#introPlayer video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000;
+}
+#introDialog :focus-visible {
+  outline-color: var(--amber);
+}
+#introPlayer video:focus-visible {
+  outline-offset: -3px;
+}
+#introNext {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  gap: 12px;
+  text-align: center;
+}
+#introError {
+  flex-basis: 100%;
+  text-wrap: balance;
 }
 .hero-art {
   position: absolute;
@@ -663,6 +756,12 @@ body {
     column-gap: clamp(10px, 3vw, 24px);
     font-size: 16px;
   }
+  .hero-text {
+    padding-bottom: 0;
+  }
+  .hero-actions p {
+    max-width: 460px;
+  }
   .hero-art {
     position: static;
     margin-top: auto;
@@ -693,5 +792,26 @@ body {
   .document td::before {
     content: attr(data-label) ": ";
     color: var(--ink);
+  }
+}
+
+@media (max-width: 460px) {
+  .hero-actions {
+    gap: 12px 8px;
+  }
+  .hero .button {
+    min-height: 50px;
+    gap: 5px;
+  }
+}
+@media (max-width: 389px) {
+  .intro-duration {
+    display: none;
+  }
+}
+@media (max-width: 345px) {
+  .hero .button {
+    padding-inline: 8px;
+    font-size: 15px;
   }
 }

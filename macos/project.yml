@@ -1,0 +1,78 @@
+name: MonTyping
+options:
+  bundleIdPrefix: com.taomonlae
+  deploymentTarget:
+    macOS: "12.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    CODE_SIGN_STYLE: Manual
+    CODE_SIGN_IDENTITY: "-"
+    ENABLE_USER_SCRIPT_SANDBOXING: NO
+    ENABLE_HARDENED_RUNTIME: YES
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  MonTyping:
+    productName: Mon Typing
+    type: application
+    platform: macOS
+    sources:
+      - MonTyping
+      - path: ../desktop/src-tauri/icons/icon.icns
+      - path: ../images/hongsa.webp
+        buildPhase: resources
+      - path: ../images/hongsa-rail.webp
+        buildPhase: resources
+      - path: ../fonts/MyanSans-Regular.woff2
+        buildPhase: resources
+      - path: ../fonts/NotoSansMyanmar.woff2
+        buildPhase: resources
+      - path: ../fonts/notosansmyanmar.txt
+      - path: ../LICENSE-Anonta.txt
+      - path: ../LICENSE
+        buildPhase: resources
+      - path: ../corpus/SOURCES.md
+        buildPhase: resources
+      - path: Generated/Course.json
+        buildPhase: resources
+    preBuildScripts:
+      - name: Build typing core and course
+        script: /bin/bash "$SRCROOT/Scripts/prepare.sh"
+        basedOnDependencyAnalysis: false
+        outputFiles:
+          - $(BUILT_PRODUCTS_DIR)/libmon_core.a
+          - $(SRCROOT)/Generated/Course.json
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.taomonlae.montyping.native
+        PRODUCT_NAME: Mon Typing
+        PRODUCT_MODULE_NAME: MonTyping
+        SWIFT_OBJC_BRIDGING_HEADER: ../core/include/MonCore.h
+        OTHER_LDFLAGS: $(inherited) -lmon_core
+        LIBRARY_SEARCH_PATHS: $(inherited) "$(BUILT_PRODUCTS_DIR)"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_FILE: Info.plist
+        INFOPLIST_KEY_CFBundleDisplayName: Mon Typing
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.education
+        INFOPLIST_KEY_NSHumanReadableCopyright: "Tao Mon Lae"
+  MonTypingTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources: [Tests]
+    dependencies:
+      - target: MonTyping
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        MACOSX_DEPLOYMENT_TARGET: "14.0"
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/Mon Typing.app/Contents/MacOS/Mon Typing"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+schemes:
+  MonTyping:
+    build:
+      targets:
+        MonTyping: all
+    test:
+      targets: [MonTypingTests]

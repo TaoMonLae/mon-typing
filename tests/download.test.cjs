@@ -35,6 +35,27 @@ test("a release names its file, version and size", () => {
   );
 });
 
+test("the Windows release names its file, version and size", () => {
+  const { file, version, size } = runInNewContext(
+    `const page = { dataset: {} }; ${source("release.js")}; WINDOWS_RELEASE`,
+  );
+  const [, number, beta] = version.match(/^(\d+\.\d+\.\d+)-(beta\.\d+)$/);
+  assert.match(size, /^\d+(\.\d+)? MB$/);
+  assert.equal(
+    file,
+    `https://github.com/TaoMonLae/mon-typing/releases/download/v${number}-windows-${beta}/Mon-Typing-${version}-Windows-x64.exe`,
+  );
+});
+
+test("each computer is recognised", () => {
+  const kindOf = (navigator) => runInNewContext(`${source("computer.js")}; page.dataset.computer`, { navigator, page: { dataset: {} } });
+  assert.equal(kindOf({ platform: "MacIntel" }), "mac");
+  assert.equal(kindOf({ platform: "Win32" }), "windows");
+  assert.equal(kindOf({ platform: "Win32", userAgentData: { platform: "Windows" } }), "windows");
+  assert.equal(kindOf({ platform: "Linux x86_64" }), "other");
+  assert.equal(kindOf({ platform: "iPhone" }), "other");
+});
+
 test("the download page names the right number of lessons", () => {
   const lessons = runInNewContext(`${source("lessons.js")}; lessons`, { window: {} });
   assert.ok(source("download.html").includes(`All ${Object.keys(lessons).length} lessons`));
@@ -97,7 +118,7 @@ test("download details are kept as daily totals only", { skip: noPhp }, () =>
       fetch(address, { method: "POST", headers: { "User-Agent": agent }, body: typeof body === "string" ? body : JSON.stringify(body) });
     const details = () => JSON.parse(readFileSync(inFolder("mon-typing-download-details.json"), "utf8"));
     await add({ timeZone: "Asia/Rangoon", source: "l.facebook.com" });
-    await add({ timeZone: "Asia/Yangon", source: "www.google.com.my" }, WINDOWS);
+    await add({ timeZone: "Asia/Yangon", source: "www.google.com.my", app: "windows" }, WINDOWS);
     await add({ timeZone: "Asia/Kuala_Lumpur", source: "www.monproverbs.com" });
     await add({ timeZone: "<script>", source: "=1+1", name: "Tao" });
     await add({ timeZone: ["x"], source: "montypingtutor.com" });
@@ -105,10 +126,10 @@ test("download details are kept as daily totals only", { skip: noPhp }, () =>
     assert.equal(total, 6);
     const saved = details();
     assert.deepEqual(Object.keys(saved), [daysAgo(0)]);
-    const { version } = runInNewContext(`const page = { dataset: {} }; ${source("release.js")}; MAC_RELEASE`);
+    const [mac, windows] = runInNewContext(`const page = { dataset: {} }; ${source("release.js")}; [MAC_RELEASE.version, WINDOWS_RELEASE.version]`);
     assert.deepEqual(saved[daysAgo(0)], {
       country: { MM: 2, MY: 1, Unknown: 3 },
-      version: { [version]: 6 },
+      version: { [mac]: 5, [`Windows ${windows}`]: 1 },
       computer: { Mac: 5, Windows: 1 },
       source: { Facebook: 1, Google: 1, "monproverbs.com": 1, "Direct or unknown": 3 },
     });

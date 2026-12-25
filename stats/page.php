@@ -46,7 +46,7 @@
         </section>
 <?php endforeach; ?>
       </div>
-      <p class="stats-note">Counts presses of Download on the website, not downloads made straight from GitHub. Older downloads have no details. The country comes from the time zone of the computer. A day starts at midnight UTC, which is 8 am in Malaysia.</p>
+      <p class="stats-note">Counts presses of Download on the website, not downloads made straight from GitHub. Older downloads have no details. App versions without a name are for Mac. The country comes from the time zone of the computer. A day starts at midnight UTC, which is 8 am in Malaysia.</p>
     </main>
     <script src="stats.js"></script>
   </body>

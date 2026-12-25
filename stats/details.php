@@ -68,16 +68,22 @@ function sourceOf(mixed $host): string
     return firstMatch(SOURCES, $host) ?? preg_replace('/^(www|m)\./', '', $host);
 }
 
-function versionOf(string $release): string
+function versionOf(string $release, mixed $app): string
 {
-    return preg_match('/version: "(\d+\.\d+\.\d+)"/', $release, $found) ? $found[1] : UNKNOWN;
+    $windows = $app === 'windows';
+    $name = $windows ? 'WINDOWS_RELEASE' : 'MAC_RELEASE';
+    $pattern = '/' . $name . ' = \{[^}]*version: "(\d+\.\d+\.\d+(-beta\.\d+)?)"/';
+    if (!preg_match($pattern, $release, $found)) {
+        return UNKNOWN;
+    }
+    return $windows ? 'Windows ' . $found[1] : $found[1];
 }
 
 function describeDownload(array $sent, string $agent, string $release): array
 {
     return [
         'country' => countryOf($sent['timeZone'] ?? null),
-        'version' => versionOf($release),
+        'version' => versionOf($release, $sent['app'] ?? null),
         'computer' => firstMatch(COMPUTERS, $agent) ?? UNKNOWN,
         'source' => sourceOf($sent['source'] ?? null),
     ];

@@ -9,10 +9,11 @@
 
 Mon Typing is a typing tutor for the Mon language (ဘာသာမန်). It shows which key to press, which finger to use, and which letters you still get wrong. All text is Unicode, and you don't need to install a Mon keyboard to practise.
 
-There are two versions, and both use the same lessons:
+There are three versions, and they all use the same lessons:
 
 - **Web:** opens in a browser, with an English or Mon interface, in light or dark.
-- **Mac** runs offline on Apple silicon and Intel Macs with macOS 12 or later. [Download Mon Typing for Mac](https://montypingtutor.com/download.html) or read the [native build guide](macos/README.md). Windows is planned next.
+- **Mac** runs offline on Apple silicon and Intel Macs with macOS 12 or later. [Download Mon Typing for Mac](https://montypingtutor.com/download.html) or read the [native build guide](macos/README.md).
+- **Windows** is in beta, for 64-bit Windows 10 and 11. [Download the beta](https://montypingtutor.com/download.html) or read the [Windows build guide](desktop/README.md#build-for-windows). It is not signed yet.
 
 The native app opens in practice with Mon Anonta selected and guidance in Mon and English.
 
@@ -63,7 +64,7 @@ On the website, `practice.html#own` opens My lessons, where people paste Mon tex
 
 ### Progress files
 
-Learners can save their progress to a file and open it in another browser or in the Mac app. On the website this is on the History page, and in the app it is in Settings. Opening a file only adds to what is there and keeps the better score. `progress-file.js` defines the format both versions share.
+Learners can save their progress to a file and open it in another browser, or in the Mac or Windows app. On the website this is on the History page, and in the app it is in Settings. Opening a file only adds to what is there and keeps the better score. `progress-file.js` defines the format both versions share.
 
 ### Download page
 
@@ -72,7 +73,7 @@ The [download page](https://montypingtutor.com/download.html) links to a version
 1. Follow the [Mac release instructions](macos/README.md#release) to sign, notarize and staple the app and disk image.
 2. Name the final disk image `Mon-Typing-X.Y.Z-Universal.dmg` and generate `SHA256SUMS` from that file after stapling.
 3. Publish both files on the GitHub release tagged `vX.Y.Z` at the matching source commit. Download the public asset and verify its checksum.
-4. Set the release asset URL, version and file size in `release.js`. Run `node tools/build-offline.cjs` and `node --test tests/*.cjs`, then publish the website changes on `main`.
+4. Set the release asset URL, version and file size in `release.js`. `MAC_RELEASE` is for Mac and `WINDOWS_RELEASE` for Windows. Run `node tools/build-offline.cjs` and `node --test tests/*.cjs`, then publish the website changes on `main`.
 
 `download-count.php` adds one to the day's number each time someone presses Download on this website. While the count is on screen, the page asks for the number again every ten seconds. It keeps `mon-typing-downloads.json` one folder above the website, so publishing the website again never resets the count and nobody can open the file. The file holds dates and numbers only. `mon-typing-download-details.json`, in the same place, holds each day's totals for country, kind of computer, version and source. `visit-source.js` remembers which website brought the visitor, until the tab is closed. If the count can't be reached, the page hides the number and the download still works.
 
@@ -154,7 +155,8 @@ They are in `desktop/ui/languages/mnw.js`.
 | `index.html`, `about.html`, `terms.html`, `privacy.html` | The website pages, styled by `site.css` |
 | `download.html`, `download.css`, `download-page.js` | The download page |
 | `install-motion.js` | The three install steps that play as the download page scrolls |
-| `release.js`, `download-count.php` | Which version of the Mac app is out, and the download count |
+| `release.js`, `download-count.php` | Which versions of the Mac and Windows apps are out, and the download count |
+| `computer.js` | Whether the download page shows Mac or Windows first |
 | `practice.html`, `practice.css` | The online tutor |
 | `app.js`, `board.js`, `course.js`, `text.js` | The tutor: screens, keyboard, saved progress and labels |
 | `scroll.js` | The scrolling animations on the landing page |

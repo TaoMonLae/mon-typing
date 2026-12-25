@@ -10,7 +10,8 @@
     "preview": "node scripts/preview.mjs",
     "dev": "tauri dev",
     "build:mac": "tauri build --target universal-apple-darwin",
-    "build:windows": "tauri build"
+    "build:windows": "tauri build",
+    "build:store": "npm run build:windows && node scripts/store.mjs"
   },
   "devDependencies": {
     "@tauri-apps/cli": "^2"

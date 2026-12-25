@@ -36,6 +36,23 @@ npm run build:windows
 
 The installer is in `src-tauri/target/release/bundle/nsis`. It is not signed, so Windows warns people before they open it. Settings that apply only to Windows are in `src-tauri/tauri.windows.conf.json`, and the installer pictures are in `src-tauri/installer`.
 
+## Microsoft Store
+
+The Microsoft Store signs MSIX packages for free, so people who install from the Store see no warning. The signature covers only the Store copy, not the installer above.
+
+1. Open an individual developer account at [storedeveloper.microsoft.com](https://storedeveloper.microsoft.com). It is free.
+2. In Partner Center, create an MSIX app and reserve the name Mon Typing.
+3. Open Product management, View app identity details, and copy the three values into `src-tauri/store/identity.json`.
+4. Build the package on Windows with the Windows SDK installed:
+
+```sh
+npm run build:store
+```
+
+The package is `src-tauri/target/release/Mon-Typing-1.0.0.msix`. Upload it to Partner Center without signing it. Raise `version` in `src-tauri/tauri.windows.conf.json` for every update. The first number can't be 0. The Store listing icon is `src-tauri/store/images/logo-300.png`.
+
+If `makeappx` is not on your path, set `MSIX_PACKER` to its full path.
+
 ## Build for Mac
 
 1. In Xcode, open Settings, Accounts, Manage Certificates and add a **Developer ID Application** certificate.

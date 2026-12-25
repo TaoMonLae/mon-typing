@@ -1,6 +1,7 @@
 import { h, icon, logo } from "./dom.js";
 import { setLanguage, t } from "./i18n.js";
-import { onMenu, setMenu } from "./native.js";
+import { beforeClose, focusPage, onMenu, setMenu, toggleFullScreen } from "./native.js";
+import { isMac } from "./platform.js";
 import { reportSaveErrors, restore, saveNow, state } from "./store.js";
 import { homeView } from "./views/home.js";
 import { keysView } from "./views/keys.js";
@@ -13,6 +14,7 @@ import { welcomeView } from "./views/welcome.js";
 
 const views = { home: homeView, lessons: lessonsView, practice: practiceView, results: resultsView, keys: keysView, test: testView, settings: settingsView, welcome: welcomeView };
 const NAV = [["home", "course", "course"], ["keys", "myKeys", "keyboard"], ["test", "timedTest", "clock"]];
+const SHORTCUTS = { Digit1: "home", Digit2: "keys", Digit3: "test", Comma: "settings" };
 const app = document.getElementById("app");
 let view = null;
 let route = { name: "home", params: {} };
@@ -76,7 +78,23 @@ function applySettings() {
   else open();
 }
 
+function openFromMenu(name) {
+  if (state.settings.welcomed && name in views) go(name);
+}
+
+function runShortcut(event) {
+  if (isMac || event.altKey || event.metaKey || event.shiftKey) return false;
+  if (event.code === "F11" && !event.ctrlKey) {
+    if (!event.repeat) toggleFullScreen().catch(console.error);
+    return true;
+  }
+  if (!event.ctrlKey || !Object.hasOwn(SHORTCUTS, event.code)) return false;
+  if (!event.repeat) openFromMenu(SHORTCUTS[event.code]);
+  return true;
+}
+
 window.addEventListener("keydown", (event) => {
+  if (runShortcut(event)) return event.preventDefault();
   if (event.metaKey || event.ctrlKey || event.altKey) return;
   const onControl = event.target.closest?.("button");
   if (event.code === "Tab" || (onControl && (event.code === "Space" || event.code === "Enter"))) return;
@@ -94,11 +112,14 @@ function notify(label) {
   if (!document.querySelector(".notice")) document.body.append(h("p", { class: "notice", role: "alert" }, t(label)));
 }
 
+document.documentElement.dataset.platform = isMac ? "mac" : "other";
 reportSaveErrors(() => notify("saveFailed"));
 
 const restored = await restore();
 state.settings.language ??= navigator.languages.some((tag) => tag.startsWith("mnw")) ? "mnw" : "en";
 showSettings();
-await onMenu((name) => { if (state.settings.welcomed && name in views) go(name); });
+await onMenu(openFromMenu);
+await beforeClose(async () => { view?.leave?.(); await saveNow(); });
 go(state.settings.welcomed ? "home" : "welcome");
 if (!restored) notify("restoreFailed");
+focusPage().catch(console.error);

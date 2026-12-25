@@ -48,6 +48,18 @@ export async function onMenu(handler) {
   if (bridge) await bridge.event.listen("menu", ({ payload }) => handler(payload));
 }
 
+export async function beforeClose(handler) {
+  if (bridge) await bridge.window.getCurrentWindow().onCloseRequested(handler);
+}
+
+export async function focusPage() {
+  if (bridge) await bridge.webview.getCurrentWebview().setFocus();
+}
+
+export async function toggleFullScreen() {
+  if (bridge) await bridge.core.invoke("toggle_full_screen");
+}
+
 export function openLink(url) {
   if (bridge) return bridge.opener.openUrl(url);
   window.open(url, "_blank", "noopener");

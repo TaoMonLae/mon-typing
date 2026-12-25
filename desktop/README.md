@@ -1,10 +1,10 @@
-# Mon Typing for Mac
+# Mon Typing for Windows and Mac
 
 The desktop app. It uses `keymaps.js` and `lessons.js` from the folder above, so a change to a lesson reaches the web tutor and the app.
 
 ## Run it
 
-You need Node, Rust and the Xcode command line tools (`xcode-select --install`).
+You need Node and Rust. On a Mac, also install the Xcode command line tools (`xcode-select --install`). On Windows, install the Visual Studio C++ Build Tools.
 
 ```sh
 cd desktop
@@ -25,7 +25,18 @@ Labels are in `ui/languages/en.js` and `ui/languages/mnw.js`. A label without a 
 
 ZinBo allows this app to use MyanSans. The font is still all rights reserved, so ask him before using it elsewhere. Both files are in `ui/fonts`. MyanSans is version 1.003.
 
-## Build for other people
+## Build for Windows
+
+Run this on Windows:
+
+```sh
+npm install
+npm run build:windows
+```
+
+The installer is in `src-tauri/target/release/bundle/nsis`. It is not signed, so Windows warns people before they open it. Settings that apply only to Windows are in `src-tauri/tauri.windows.conf.json`, and the installer pictures are in `src-tauri/installer`.
+
+## Build for Mac
 
 1. In Xcode, open Settings, Accounts, Manage Certificates and add a **Developer ID Application** certificate.
 2. In App Store Connect, open Users and Access, Integrations and create an API key. Download the `.p8` file once and keep it outside this repository.
@@ -54,8 +65,9 @@ The `.dmg` is in `src-tauri/target/universal-apple-darwin/release/bundle/dmg`. I
 - `ui/course.js`: stages, goals, practice lessons
 - `ui/store.js`: settings and progress
 - `ui/views/`: one file for each screen
-- `src-tauri/src/`: the Mac menu and the saved progress file
+- `ui/platform.js` and `ui/platform.css`: differences between Mac and Windows
+- `src-tauri/src/`: the menu and the saved progress file
 
 Settings can save progress to a file and open one, in the same format as the website. `src-tauri/src/files.rs` shows the file windows.
 
-Progress is saved in `~/Library/Application Support/com.taomonlae.montyping/progress.json`. If that file is ever damaged, the app keeps it beside the new one as `progress-damaged-….json`.
+Progress is saved in `~/Library/Application Support/com.taomonlae.montyping/progress.json` on a Mac and `%APPDATA%\com.taomonlae.montyping\progress.json` on Windows. If that file is ever damaged, the app keeps it beside the new one as `progress-damaged-….json`.

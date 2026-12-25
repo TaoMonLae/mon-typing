@@ -9,7 +9,8 @@
     "untranslated": "node scripts/untranslated.mjs",
     "preview": "node scripts/preview.mjs",
     "dev": "tauri dev",
-    "build:mac": "tauri build --target universal-apple-darwin"
+    "build:mac": "tauri build --target universal-apple-darwin",
+    "build:windows": "tauri build"
   },
   "devDependencies": {
     "@tauri-apps/cli": "^2"

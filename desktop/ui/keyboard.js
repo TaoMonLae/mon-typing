@@ -1,20 +1,23 @@
 import { fingers, rows } from "./data/keymaps.js";
 import { h, mon, shape } from "./dom.js";
 import { t } from "./i18n.js";
+import { isMac } from "./platform.js";
 import { keyName, layouts } from "./typist.js";
 
 const hue = (finger) => (finger === "TH" ? "space" : finger[1] === "I" ? finger : finger[1]);
 export const fingerClass = (code) => `finger-${hue(fingers[code])}`;
 const quiet = (name, units) => ({ id: name, name, units });
+const ERASE = isMac ? "Delete" : "Backspace";
+const ENTER = isMac ? "Return" : "Enter";
 const letters = (row) => rows[row].map((code) => ({ id: code, code, units: 1 }));
 
 const plan = () => {
   const second = letters(1);
   second.at(-1).units = 1.5;
   return [
-    [...letters(0), quiet("Delete", 2)],
+    [...letters(0), { ...quiet(ERASE, 2), id: "Delete" }],
     [quiet("Tab", 1.5), ...second],
-    [quiet("Caps", 1.75), ...letters(2), quiet("Return", 2.25)],
+    [quiet("Caps", 1.75), ...letters(2), quiet(ENTER, 2.25)],
     [{ ...quiet("Shift", 2.25), id: "ShiftLeft" }, ...letters(3), { ...quiet("Shift", 2.75), id: "ShiftRight" }],
     [{ id: "Space", code: "Space", units: 6.25 }],
   ];

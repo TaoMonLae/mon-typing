@@ -16,6 +16,7 @@ const OLD_ZONES = [
     'Europe/Kiev' => 'UA',
     'America/Buenos_Aires' => 'AR',
 ];
+const BETA_SYSTEMS = ['windows' => 'Windows', 'linux' => 'Linux'];
 const COMPUTERS = [
     'iPhone or iPad' => '/iPhone|iPad/',
     'Android' => '/Android/',
@@ -70,13 +71,13 @@ function sourceOf(mixed $host): string
 
 function versionOf(string $release, mixed $app): string
 {
-    $windows = $app === 'windows';
-    $name = $windows ? 'WINDOWS_RELEASE' : 'MAC_RELEASE';
+    $system = is_string($app) ? BETA_SYSTEMS[$app] ?? null : null;
+    $name = strtoupper($system ?? 'mac') . '_RELEASE';
     $pattern = '/' . $name . ' = \{[^}]*version: "(\d+\.\d+\.\d+(-beta\.\d+)?)"/';
     if (!preg_match($pattern, $release, $found)) {
         return UNKNOWN;
     }
-    return $windows ? 'Windows ' . $found[1] : $found[1];
+    return $system ? "$system $found[1]" : $found[1];
 }
 
 function describeDownload(array $sent, string $agent, string $release): array

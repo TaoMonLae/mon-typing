@@ -1,4 +1,4 @@
-# Mon Typing for Windows and Mac
+# Mon Typing for Windows, Linux and Mac
 
 The desktop app. It uses `keymaps.js` and `lessons.js` from the folder above, so a change to a lesson reaches the web tutor and the app.
 
@@ -87,4 +87,4 @@ The `.dmg` is in `src-tauri/target/universal-apple-darwin/release/bundle/dmg`. I
 
 Settings can save progress to a file and open one, in the same format as the website. `src-tauri/src/files.rs` shows the file windows.
 
-Progress is saved in `~/Library/Application Support/com.taomonlae.montyping/progress.json` on a Mac and `%APPDATA%\com.taomonlae.montyping\progress.json` on Windows. If that file is ever damaged, the app keeps it beside the new one as `progress-damaged-….json`.
+Progress is saved in `~/Library/Application Support/com.taomonlae.montyping/progress.json` on a Mac, `%APPDATA%\com.taomonlae.montyping\progress.json` on Windows and `~/.local/share/com.taomonlae.montyping/progress.json` on Linux. If that file is ever damaged, the app keeps it beside the new one as `progress-damaged-….json`.

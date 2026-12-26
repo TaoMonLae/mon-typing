@@ -161,6 +161,7 @@ async function showCount() {
 const APPS = {
   mac: { release: MAC_RELEASE, guide: "#install", next: "put it on your Mac" },
   windows: { release: WINDOWS_RELEASE, guide: "#install-windows", next: "install it on Windows" },
+  linux: { release: LINUX_RELEASE, guide: "#install-linux", next: "install it on Linux" },
 };
 
 function showGuide(app) {
@@ -201,7 +202,20 @@ function showRelease(app, { file, version, size }) {
   }
 }
 
+async function copyCommand() {
+  const command = $("installCommand");
+  try {
+    await navigator.clipboard.writeText(command.textContent);
+    $("copyStatus").textContent = "Copied. Paste it in Terminal with Ctrl+Shift+V.";
+  } catch {
+    getSelection().selectAllChildren(command);
+    $("copyStatus").textContent = "The command is selected. Press Ctrl+C to copy it.";
+  }
+}
+
 if (MAC_RELEASE.file) {
   for (const [app, { release }] of Object.entries(APPS)) showRelease(app, release);
+  fillIn("linux-file", LINUX_RELEASE.file.split("/").pop());
+  $("copyCommand").addEventListener("click", copyCommand);
   showCount();
 }

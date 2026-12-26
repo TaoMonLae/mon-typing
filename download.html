@@ -4,12 +4,12 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Download Mon Typing</title>
-    <meta name="description" content="Download Mon Typing for Mac, or try the Windows beta. Practise 421 lessons offline with Mon and English guidance." />
+    <meta name="description" content="Download Mon Typing for Mac, or try the beta for Windows or Linux. Practise 421 lessons offline with Mon and English guidance." />
     <meta name="theme-color" content="#f5a81c" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Mon Typing" />
     <meta property="og:title" content="Download Mon Typing" />
-    <meta property="og:description" content="Practise 421 lessons offline with Mon and English guidance, on a Mac or with the Windows beta." />
+    <meta property="og:description" content="Practise 421 lessons offline with Mon and English guidance, on a Mac or with the beta for Windows or Linux." />
     <meta property="og:url" content="https://montypingtutor.com/download.html" />
     <meta property="og:image" content="https://montypingtutor.com/images/share.jpg" />
     <meta property="og:image:width" content="1200" />
@@ -53,8 +53,8 @@
         </header>
         <div class="app-hero-row">
           <div class="app-hero-text">
-            <h1>Mon Typing for <span class="on-mac">Mac</span><span class="on-windows">Windows</span><span class="on-other">Mac and Windows</span></h1>
-            <p class="app-lead">All 421 lessons work offline. Follow the highlighted keys and finger hints in Mon <span class="on-mac">and</span><span class="on-windows">or</span><span class="on-other">or</span> English.</p>
+            <h1>Mon Typing for <span class="on-mac">Mac</span><span class="on-windows">Windows</span><span class="on-linux">Linux</span><span class="on-other">your computer</span></h1>
+            <p class="app-lead">All 421 lessons work offline. Follow the highlighted keys and finger hints in Mon <span class="on-mac">and</span><span class="on-windows">or</span><span class="on-linux">or</span><span class="on-other">or</span> English.</p>
             <div class="app-actions if-soon">
               <a class="button dark" href="https://github.com/TaoMonLae/mon-typing/releases/latest">Download from GitHub</a>
             </div>
@@ -66,18 +66,22 @@
                 <div class="on-computer on-windows">
                   <a class="button dark" data-download="windows" download><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path class="arrow" d="M12 4v11M7.5 10.5 12 15l4.5-4.5" /><path d="M5 19.5h14" /></svg>Download for Windows</a>
                 </div>
+                <div class="on-computer on-linux">
+                  <a class="button dark" data-download="linux" download><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path class="arrow" d="M12 4v11M7.5 10.5 12 15l4.5-4.5" /><path d="M5 19.5h14" /></svg>Download for Linux</a>
+                </div>
                 <div class="on-computer on-other">
                   <a class="button dark" href="practice.html">Practise in your browser</a>
-                  <p>The app runs on Mac and Windows. <a data-download="mac" download>Download for Mac</a> or <a data-download="windows" download>download the Windows beta</a>.</p>
+                  <p>The app runs on Mac, Windows and Linux. <a href="#choose">Choose your computer</a>.</p>
                 </div>
                 <div class="on-touch">
                   <a class="button dark" href="practice.html">Practise on this phone</a>
-                  <p>The app needs a Mac or a Windows computer. Open this page on your computer to download it.</p>
+                  <p>The app needs a Mac, Windows or Linux computer. Open this page on your computer to download it.</p>
                 </div>
               </div>
               <p id="downloadStatus" class="app-status" role="status">
                 <span class="on-mac">Version <span data-fill="mac-version"></span> · <span data-fill="mac-size"></span> · macOS 12 or later<br />One download for Apple silicon and Intel.</span>
                 <span class="on-windows">Version <span data-fill="windows-version"></span> · <span data-fill="windows-size"></span> · 64-bit Windows 10 or 11<br />This beta is not signed yet, so Windows warns you before it opens. <a href="#install-windows">How to install it</a></span>
+                <span class="on-linux">Version <span data-fill="linux-version"></span> · <span data-fill="linux-size"></span> · 64-bit Ubuntu 24.04 or later<br />This is a beta, installed with one command. <a href="#install-linux">How to install it</a></span>
               </p>
             </div>
           </div>
@@ -89,6 +93,10 @@
             <div class="on-windows">
               <img class="in-light" src="images/windows-app.webp" width="1440" height="900" loading="lazy" alt="A proverb lesson in the Windows app, with the next key and finger marked" />
               <img class="in-dark" src="images/windows-app-dark.webp" width="1440" height="900" loading="lazy" alt="A proverb lesson in the Windows app, with the next key and finger marked" />
+            </div>
+            <div class="on-linux">
+              <img class="in-light" src="images/linux-app.webp" width="1440" height="900" loading="lazy" alt="A proverb lesson in the Linux app, with the next key and finger marked" />
+              <img class="in-dark" src="images/linux-app-dark.webp" width="1440" height="900" loading="lazy" alt="A proverb lesson in the Linux app, with the next key and finger marked" />
             </div>
           </div>
         </div>
@@ -160,7 +168,25 @@
           </div>
         </div>
       </section>
-      <section class="choose" aria-labelledby="choose-title">
+      <section id="install-linux" class="install if-out" aria-labelledby="install-linux-title">
+        <div class="wrap">
+          <div class="install-text">
+            <h2 id="install-linux-title">Install it on Linux</h2>
+            <ol>
+              <li><span class="step-key" lang="mnw" aria-hidden="true">၁</span><span>When the download has finished, open Terminal.</span></li>
+              <li><span class="step-key" lang="mnw" aria-hidden="true">၂</span><span>Paste the command and press Enter. Enter your password when it asks. If you saved the file somewhere else, change <code>~/Downloads</code>.</span></li>
+              <li><span class="step-key" lang="mnw" aria-hidden="true">၃</span><span>Open Mon Typing from your applications. Choose Mon Anonta or Mon A1 to start.</span></li>
+            </ol>
+          </div>
+          <div class="command">
+            <h3 id="command-title">Terminal command</h3>
+            <code id="installCommand">sudo apt install ~/Downloads/<span data-fill="linux-file"></span></code>
+            <button id="copyCommand" class="button dark" type="button">Copy the command</button>
+            <p id="copyStatus" role="status"></p>
+          </div>
+        </div>
+      </section>
+      <section id="choose" class="choose" aria-labelledby="choose-title">
         <div class="wrap">
           <h2 id="choose-title">Choose your computer</h2>
           <ul class="computers">
@@ -175,9 +201,17 @@
             <li>
               <div class="computer">
                 <h3>Windows <span class="beta">beta</span></h3>
-                <p>Requires 64-bit Windows 10 or 11, and tested only on Windows 11 so far. Not signed yet, so Windows warns you before it opens.</p>
+                <p>Requires 64-bit Windows 10 or 11. Tested on Windows 11. Not signed yet, so Windows warns you before it opens.</p>
               </div>
               <div class="computer-action if-out on-computer"><a class="button dark" data-download="windows" aria-label="Download for Windows" download><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path class="arrow" d="M12 4v11M7.5 10.5 12 15l4.5-4.5" /><path d="M5 19.5h14" /></svg>Download</a></div>
+              <div class="computer-action if-soon"></div>
+            </li>
+            <li>
+              <div class="computer">
+                <h3>Linux <span class="beta">beta</span></h3>
+                <p>Requires 64-bit Ubuntu 24.04 or later, on Intel or AMD. Other distributions are not tested yet.</p>
+              </div>
+              <div class="computer-action if-out on-computer"><a class="button dark" data-download="linux" aria-label="Download for Linux" download><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path class="arrow" d="M12 4v11M7.5 10.5 12 15l4.5-4.5" /><path d="M5 19.5h14" /></svg>Download</a></div>
               <div class="computer-action if-soon"></div>
             </li>
             <li>

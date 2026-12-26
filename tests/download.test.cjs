@@ -47,12 +47,29 @@ test("the Windows release names its file, version and size", () => {
   );
 });
 
+test("the Linux release names its file, version and size", () => {
+  const { file, version, size } = runInNewContext(
+    `const page = { dataset: {} }; ${source("release.js")}; LINUX_RELEASE`,
+  );
+  const [, number, beta] = version.match(/^(\d+\.\d+\.\d+)-(beta\.\d+)$/);
+  assert.match(size, /^\d+(\.\d+)? MB$/);
+  assert.equal(
+    file,
+    `https://github.com/TaoMonLae/mon-typing/releases/download/v${number}-linux-${beta}/Mon-Typing-${version}-Linux-amd64.deb`,
+  );
+});
+
 test("each computer is recognised", () => {
   const kindOf = (navigator) => runInNewContext(`${source("computer.js")}; page.dataset.computer`, { navigator, page: { dataset: {} } });
   assert.equal(kindOf({ platform: "MacIntel" }), "mac");
   assert.equal(kindOf({ platform: "Win32" }), "windows");
   assert.equal(kindOf({ platform: "Win32", userAgentData: { platform: "Windows" } }), "windows");
-  assert.equal(kindOf({ platform: "Linux x86_64" }), "other");
+  assert.equal(kindOf({ platform: "Linux x86_64", userAgent: "X11; Linux x86_64" }), "linux");
+  assert.equal(kindOf({ platform: "Linux x86_64", userAgent: "X11; Linux x86_64", userAgentData: { platform: "Linux" } }), "linux");
+  assert.equal(kindOf({ platform: "Linux aarch64", userAgent: "X11; Linux aarch64" }), "other");
+  assert.equal(kindOf({ platform: "Linux armv8l", userAgent: "Linux; Android 14" }), "other");
+  assert.equal(kindOf({ platform: "Linux x86_64", userAgent: "Linux; Android 14" }), "other");
+  assert.equal(kindOf({ platform: "Linux x86_64", userAgent: "X11; CrOS x86_64 14541.0.0" }), "other");
   assert.equal(kindOf({ platform: "iPhone" }), "other");
 });
 
@@ -111,6 +128,7 @@ async function withWebsite(run) {
 
 const MAC = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)";
 const WINDOWS = "Mozilla/5.0 (Windows NT 10.0; Win64; x64)";
+const LINUX = "Mozilla/5.0 (X11; Linux x86_64)";
 
 test("download details are kept as daily totals only", { skip: noPhp }, () =>
   withWebsite(async ({ address, inFolder }) => {
@@ -122,23 +140,25 @@ test("download details are kept as daily totals only", { skip: noPhp }, () =>
     await add({ timeZone: "Asia/Kuala_Lumpur", source: "www.monproverbs.com" });
     await add({ timeZone: "<script>", source: "=1+1", name: "Tao" });
     await add({ timeZone: ["x"], source: "montypingtutor.com" });
+    await add({ timeZone: "Asia/Bangkok", app: "linux" }, LINUX);
+    await add({ app: ["linux"] });
     const { total } = await (await add("not json")).json();
-    assert.equal(total, 6);
+    assert.equal(total, 8);
     const saved = details();
     assert.deepEqual(Object.keys(saved), [daysAgo(0)]);
-    const [mac, windows] = runInNewContext(`const page = { dataset: {} }; ${source("release.js")}; [MAC_RELEASE.version, WINDOWS_RELEASE.version]`);
+    const [mac, windows, linux] = runInNewContext(`const page = { dataset: {} }; ${source("release.js")}; [MAC_RELEASE.version, WINDOWS_RELEASE.version, LINUX_RELEASE.version]`);
     assert.deepEqual(saved[daysAgo(0)], {
-      country: { MM: 2, MY: 1, Unknown: 3 },
-      version: { [mac]: 5, [`Windows ${windows}`]: 1 },
-      computer: { Mac: 5, Windows: 1 },
-      source: { Facebook: 1, Google: 1, "monproverbs.com": 1, "Direct or unknown": 3 },
+      country: { MM: 2, MY: 1, TH: 1, Unknown: 4 },
+      version: { [mac]: 6, [`Windows ${windows}`]: 1, [`Linux ${linux}`]: 1 },
+      computer: { Mac: 6, Windows: 1, Linux: 1 },
+      source: { Facebook: 1, Google: 1, "monproverbs.com": 1, "Direct or unknown": 5 },
     });
     for (let i = 0; i < 55; i++) await add({ source: `site-${i}.example.com` });
     const { source: sources } = details()[daysAgo(0)];
     assert.equal(Object.keys(sources).length, 51);
     assert.equal(sources["Other website"], 9);
     writeFileSync(inFolder("mon-typing-download-details.json"), "damaged");
-    assert.deepEqual(await (await add({})).json(), { total: 62, recent: 62 });
+    assert.deepEqual(await (await add({})).json(), { total: 64, recent: 64 });
     assert.equal(readFileSync(inFolder("mon-typing-download-details.json"), "utf8"), "damaged");
   }),
 );

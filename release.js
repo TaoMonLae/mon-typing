@@ -10,4 +10,10 @@ const WINDOWS_RELEASE = {
   size: "2.3 MB",
 };
 
+const LINUX_RELEASE = {
+  file: "https://github.com/TaoMonLae/mon-typing/releases/download/v0.1.0-linux-beta.1/Mon-Typing-0.1.0-beta.1-Linux-amd64.deb",
+  version: "0.1.0-beta.1",
+  size: "3.9 MB",
+};
+
 page.dataset.release = MAC_RELEASE.file ? "out" : "soon";

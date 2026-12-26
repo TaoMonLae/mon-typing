@@ -5,10 +5,12 @@
 .on-touch,
 :root:not([data-computer="mac"]) .on-mac,
 :root:not([data-computer="windows"]) .on-windows,
-:root:is([data-computer="mac"], [data-computer="windows"]) .on-other,
-:root[data-computer="windows"] .for-mac,
-:root[data-install="mac"] #install-windows,
-:root[data-install="windows"] #install {
+:root:not([data-computer="linux"]) .on-linux,
+:root:not([data-computer="other"]) .on-other,
+:root:is([data-computer="windows"], [data-computer="linux"]) .for-mac,
+:root:not([data-install="mac"]) #install,
+:root:not([data-install="windows"]) #install-windows,
+:root:not([data-install="linux"]) #install-linux {
   display: none;
 }
 
@@ -384,6 +386,33 @@
 }
 .warning-choice.link {
   justify-self: start;
+}
+
+.command {
+  flex: 1.25 1 min(100%, 420px);
+  min-width: 0;
+  padding: clamp(20px, 3vw, 44px);
+  border-radius: 18px;
+  background: var(--stone);
+}
+.command h3 {
+  font-size: 18px;
+  font-weight: 400;
+}
+.command code {
+  display: block;
+  margin: 12px 0 22px;
+  padding: clamp(18px, 2.2vw, 30px);
+  border-radius: 12px;
+  background: var(--paper);
+  font-size: clamp(16px, 1.3vw, 19px);
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.command p {
+  min-height: 1.6em;
+  margin-top: 14px;
+  color: var(--muted);
 }
 
 .moving .install-stage {

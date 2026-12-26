@@ -1,4 +1,4 @@
-# Mon Typing for Windows and Mac
+# Mon Typing for Windows, Mac and Linux
 
 The desktop app. It uses `keymaps.js` and `lessons.js` from the folder above, so a change to a lesson reaches the web tutor and the app.
 
@@ -24,6 +24,25 @@ Labels are in `ui/languages/en.js` and `ui/languages/mnw.js`. A label without a 
 - Noto Sans Myanmar, used only for letters MyanSans does not have, such as ၑ.
 
 ZinBo allows this app to use MyanSans. The font is still all rights reserved, so ask him before using it elsewhere. Both files are in `ui/fonts`. MyanSans is version 1.003.
+
+## Build for Linux
+
+On Ubuntu, use Node.js 22 or 24 with npm and Rust 1.94 or newer with Cargo. Install the native build dependencies, then run the build from the repository root.
+
+```sh
+sudo apt install build-essential pkg-config libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev libssl-dev
+cd desktop
+npm ci
+npm run build:linux
+```
+
+The build runs the desktop tests, embeds the course and creates a Debian package for the build machine’s architecture. Run `./src-tauri/target/release/mon-typing` to try it directly. To install it, run the following from `desktop` with just the desired package in the output folder.
+
+```sh
+sudo apt install ./src-tauri/target/release/bundle/deb/*.deb
+```
+
+Open Mon Typing from the applications menu or run `mon-typing`. Progress is saved in `$XDG_DATA_HOME/com.taomonlae.montyping/progress.json`, normally under `~/.local/share`.
 
 ## Build for Windows
 

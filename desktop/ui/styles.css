@@ -283,7 +283,14 @@ button.credit:hover { color: var(--link); text-decoration: underline; }
 .segments { display: inline-flex; gap: 4px; padding: 4px; border-radius: 12px; background: var(--tray); }
 .segments button { min-height: 42px; min-width: 76px; padding: 0 14px; border-radius: 9px; text-align: center; white-space: nowrap; }
 .segments button[aria-pressed="true"] { background: var(--raised); color: var(--link); box-shadow: 0 1px 3px rgb(30 26 22 / 0.22); }
-.settings { max-width: 860px; padding-bottom: 40px; }
+/* Keep overlay scrollbars in the page margin, clear of the controls. */
+.settings {
+  --scroll-space: 24px;
+  max-width: calc(860px + var(--scroll-space));
+  margin-inline-end: calc(-1 * var(--scroll-space));
+  padding-inline-end: var(--scroll-space);
+  padding-bottom: 40px;
+}
 .settings h1 { margin-bottom: 12px; }
 .setting { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 68px; border-top: 1px solid var(--line); }
 .setting p { font-size: 14px; }

@@ -9,11 +9,12 @@
 
 Mon Typing is a typing tutor for the Mon language (ဘာသာမန်). It shows which key to press, which finger to use, and which letters you still get wrong. All text is Unicode, and you don't need to install a Mon keyboard to practise.
 
-There are three versions, and they all use the same lessons:
+All versions share the same lessons.
 
 - **Web:** opens in a browser, with an English or Mon interface, in light or dark.
 - **Mac** runs offline on Apple silicon and Intel Macs with macOS 12 or later. [Download Mon Typing for Mac](https://montypingtutor.com/download.html) or read the [native build guide](macos/README.md).
 - **Windows** is in beta, for 64-bit Windows 10 and 11. [Download the beta](https://montypingtutor.com/download.html) or read the [Windows build guide](desktop/README.md#build-for-windows). It is not signed yet.
+- **Linux** runs offline on Ubuntu. See the [Linux build guide](desktop/README.md#build-for-linux) to make a Debian package.
 
 The native app opens in practice with Mon Anonta selected and guidance in Mon and English.
 
@@ -64,7 +65,7 @@ On the website, `practice.html#own` opens My lessons, where people paste Mon tex
 
 ### Progress files
 
-Learners can save their progress to a file and open it in another browser, or in the Mac or Windows app. On the website this is on the History page, and in the app it is in Settings. Opening a file only adds to what is there and keeps the better score. `progress-file.js` defines the format both versions share.
+Learners can save their progress to a file and open it in another browser, or in the Mac, Windows or Linux app. On the website this is on the History page, and in the app it is in Settings. Opening a file only adds to what is there and keeps the better score. `progress-file.js` defines the format both versions share.
 
 ### Download page
 

@@ -9,6 +9,7 @@
     "untranslated": "node scripts/untranslated.mjs",
     "preview": "node scripts/preview.mjs",
     "dev": "tauri dev",
+    "build:linux": "tauri build --bundles deb",
     "build:mac": "tauri build --target universal-apple-darwin",
     "build:windows": "tauri build",
     "build:store": "npm run build:windows && node scripts/store.mjs"

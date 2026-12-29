@@ -971,4 +971,10 @@
   [data-game] .rail {
     display: none;
   }
+  .crimson .game-intro {
+    right: 12px;
+    left: 12px;
+    width: auto;
+    margin-left: 0;
+  }
 }

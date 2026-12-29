@@ -421,7 +421,7 @@ Mon: စၟတ်မၞးမဂိုၚ်စွံလဝ်ဂှ် ဗှ�
 
 98. fileScores
 English: Added your key and test scores.
-Mon: စုတ်လဝ် မအက္ခရ်မၞး ကေုာံ စၟတ်စမ်ၜတ်ရ။
+Mon: စုတ်လဝ် မအက္ခရ်မၞး ကေုာံ စၟတ်စမ်ၜတ်မၞးတုဲယျ
 
 99. morePractice
 English: More practice
@@ -634,7 +634,7 @@ Mon: ကၠာဗဝ်ဟွံဂွံပဝ်ဗၠးတိတ်အာဂ
 
 149. stackHow
 English: Type the word at the bottom to take it off the pile. New words keep landing on top, faster and faster.
-Mon: 
+Mon: တက်စုတ်မလိက်သၟဝ်တအ်ဂှ်မ္ဂး ဗွဝ်မလိက်ဂှ်ကၠေံရ။ မလိက်တၟိတၟိတအ်ဂှ်ဆက်တုဲ မံက်တိုန်သိုက်က်တုဲ မြက်တိုန်ရ။
 
 150. play
 English: Play
@@ -718,7 +718,7 @@ Mon: ဆက်
 
 170. noBalloon
 English: No balloon has {typed}. Press {key} for {wanted}.
-Mon: ဗဝ်မွဲမဟွံ {typed}။ ဍဵု {key} သွက် {wanted}။
+Mon: ဗဝ်မွဲမဟွံဂွံတက်လဝ်ရ။ {typed}။ ဍဵု {key} သွက် {wanted} ညိ။
 
 171. balloonsFull
 English: Five balloons got away

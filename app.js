@@ -213,6 +213,7 @@ function goToLine(index) {
 function show(name, focusHeading = !["practice", "game"].includes(name)) {
   if (view === "game" && name !== "game") closeGame();
   view = name;
+  $("results").classList.remove("arriving");
   $(name === "game" ? "gameTray" : "practiceTray").append($("board"));
   for (const id of VIEWS) $(id).hidden = id !== name;
   $("settings").hidden = true;
@@ -254,6 +255,7 @@ function countDone(stage) {
 
 function activePlace() {
   if (view === "keys" || view === OWN) return view;
+  if (isRound()) return lessons[session.level].stage;
   if (isGameView()) return "games";
   if (view === "lessons") return shelfId;
   return isTest() && view !== "history" ? TEST : lessons[prefs.lesson].stage;
@@ -751,8 +753,13 @@ function drawResults() {
   if (!result) return;
   $("resultSpeed").textContent = num(result.wpm);
   $("resultAccuracy").textContent = `${num(result.acc)}%`;
+  const celebrated = isCelebrated(session.level);
+  $("results").classList.toggle("celebrating", celebrated);
+  $("party").hidden = $("resultLesson").hidden = !celebrated;
+  $("stars").hidden = $("popLetters").hidden = true;
   if (isTest()) drawTestResult(result);
   else drawLessonResult(result);
+  if (celebrated) drawCelebration();
   $("drill").hidden = !missedWords(session).length;
   say($("transcriptTitle"), errors.length ? "missed" : "noMistakes");
   const reached = session.pos ? index + 1 : index;
@@ -777,19 +784,11 @@ function drawGoalMark(id, goal, value, unit = "") {
   $(id).classList.toggle("reached", value >= goal);
 }
 
-function putFirst(button) {
-  const actions = $("resultActions");
-  for (const each of actions.children)
-    each.classList.toggle("primary", each === button);
-  actions.prepend(button);
-}
-
 function drawLessonResult(result) {
   const { level, order, ms } = session;
-  const { wpm, acc, met } = result;
+  const { wpm, acc } = result;
   const goal = goalOf(level);
-  if (met) say($("resultTitle"), "goalMet", t("goalMet")(lessonTitle(level)));
-  else say($("resultTitle"), "lessonDone");
+  say($("resultCheer"), "lessonDone");
   say(
     $("resultSentence"),
     "finishedIn",
@@ -798,7 +797,6 @@ function drawLessonResult(result) {
   drawGoalMark("speedGoal", goal?.wpm, wpm);
   drawGoalMark("accuracyGoal", goal?.accuracy, acc, "%");
   sayRecord(result);
-  $("resultAdvice").hidden = !goal || met;
   if (isOwn(prefs.lesson)) say($("next"), "myLessons");
   else
     $("next").replaceChildren(
@@ -806,13 +804,12 @@ function drawLessonResult(result) {
       mon(lessonTitle(nextLesson(prefs.lesson))),
     );
   $("retry").hidden = false;
-  putFirst(met || level === PRACTICE ? $("next") : $("retry"));
 }
 
 function drawTestResult(result) {
   const { complete, enough } = result;
   const source = stageName(stageById(prefs.testSource));
-  say($("resultTitle"), "timedTest");
+  say($("resultCheer"), "timedTest");
   $("resultSentence").lang = prefs.language;
   $("resultSentence").textContent =
     `${num(t("minutes")(prefs.testMinutes))} · ${source}`;
@@ -821,9 +818,8 @@ function drawTestResult(result) {
   if (!enough) say($("resultRecord"), "testTooShort");
   else if (!complete) say($("resultRecord"), "testStopped");
   else sayRecord(result);
-  $("resultAdvice").hidden = $("retry").hidden = true;
+  $("retry").hidden = true;
   say($("next"), "newTest");
-  putFirst($("next"));
 }
 
 function unsavedResults() {
@@ -1044,11 +1040,11 @@ function drawAll() {
 }
 
 let audioContext;
-function sound(from, to = from) {
+function sound(from, to = from, delay = 0) {
   if (!prefs.audio || !window.AudioContext) return;
   audioContext ??= new AudioContext();
   if (audioContext.state !== "running") audioContext.resume();
-  const now = audioContext.currentTime;
+  const now = audioContext.currentTime + delay;
   const note = audioContext.createOscillator();
   const gain = audioContext.createGain();
   note.frequency.setValueAtTime(from, now);
@@ -1078,7 +1074,7 @@ function finishLine() {
     stopClock();
     saveSession();
     recordResult();
-    show("results");
+    celebrate();
     return;
   }
   do session.index = (session.index + 1) % order.length;
@@ -1377,7 +1373,7 @@ $("progressFile").onchange = ({ target }) => {
 };
 $("resultTitle").onkeydown = (event) => {
   if (event.key === "Enter" && !event.repeat)
-    $("resultActions").querySelector(".primary").click();
+    $("next").click();
 };
 
 document

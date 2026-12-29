@@ -1,0 +1,396 @@
+.results {
+  display: grid;
+  flex: 1 0 auto;
+  grid-template:
+    "title transcript" auto
+    "scores transcript" auto
+    "actions transcript" 1fr / minmax(0, 1fr) minmax(0, 1.35fr);
+  align-content: center;
+  column-gap: clamp(32px, 5vw, 72px);
+  padding: 24px clamp(16px, 4vw, 60px) 56px;
+}
+.cheer,
+.report {
+  display: contents;
+}
+.cheer-text {
+  grid-area: title;
+}
+.summary {
+  grid-area: scores;
+}
+.result-actions {
+  grid-area: actions;
+}
+.transcript {
+  grid-area: transcript;
+  align-self: center;
+}
+.report-title {
+  font-size: 24px;
+}
+.results:not(.celebrating) .report-title {
+  display: none;
+}
+.transcript .button {
+  margin-top: 16px;
+}
+
+.celebrating {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+}
+.celebrating .cheer {
+  display: grid;
+  flex: none;
+  grid-template:
+    "title party" 1fr
+    "actions party" 1fr / minmax(0, 1fr) minmax(0, 1.06fr);
+  column-gap: clamp(16px, 3vw, 48px);
+  min-height: clamp(540px, calc(100vh - 88px), 812px);
+  padding: 64px clamp(20px, 3.4vw, 60px) 34px;
+  overflow: hidden;
+  background: var(--sky) var(--sky-image) 80% 100% / cover no-repeat;
+  color: var(--on-sky);
+}
+.celebrating .cheer-text {
+  align-self: end;
+  min-width: 0;
+}
+.celebrating h1 {
+  font-size: clamp(34px, 3.7vw, 62px);
+  line-height: 1.32;
+}
+.celebrating h1 > span {
+  display: block;
+}
+#resultLesson {
+  letter-spacing: 0;
+}
+#resultLesson.lengthy {
+  font-size: 0.62em;
+  line-height: 1.6;
+}
+.celebrating .report {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px clamp(28px, 5vw, 80px);
+  padding: 30px clamp(20px, 3.4vw, 60px) 48px;
+}
+.celebrating .scores {
+  margin-top: clamp(62px, 5.4vw, 80px);
+}
+.celebrating .score-main {
+  font-size: clamp(56px, 5vw, 76px);
+}
+.celebrating .result-actions {
+  flex-flow: row wrap;
+  align-self: start;
+  max-width: 420px;
+  margin-top: clamp(16px, 3.4vh, 34px);
+}
+.celebrating .result-actions .button {
+  flex: 1 1 40%;
+  min-height: 58px;
+  background: var(--sky-button);
+  color: var(--on-sky);
+  font-size: 18px;
+}
+.celebrating .result-actions .button:hover {
+  background: var(--sky-button-hover);
+}
+.celebrating .result-actions .primary {
+  flex-basis: 100%;
+  min-height: 64px;
+  background: var(--amber);
+  color: var(--on-amber);
+  font-size: 20px;
+}
+.celebrating .result-actions .primary:hover {
+  background: #ffc24a;
+}
+
+.stars {
+  display: flex;
+  gap: 14px;
+  margin-top: clamp(12px, 2.4vh, 24px);
+}
+.stars li {
+  display: flex;
+  flex: 0 1 126px;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+  text-align: center;
+}
+.stars svg {
+  width: 96px;
+  height: 96px;
+  overflow: visible;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transform-origin: 50% 55%;
+}
+.star-shape {
+  fill: var(--sky-button);
+  stroke: var(--sky-soft);
+  stroke-width: 5;
+}
+.star-shade,
+.star-lines {
+  fill: none;
+}
+.earned .star-shape {
+  fill: #ffd57e;
+  stroke: #2e121e;
+}
+.earned .star-shade {
+  fill: #f2a326;
+}
+.earned .star-lines {
+  stroke: #8a4a08;
+  stroke-width: 1.6;
+}
+
+.party {
+  --w: clamp(300px, min(37vw, 64vh), 580px);
+  position: relative;
+  grid-area: party;
+  align-self: end;
+  justify-self: center;
+  width: var(--w);
+  height: calc(var(--w) * 1.2);
+  border-radius: 24px;
+}
+.party svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--string);
+  stroke-linecap: round;
+  stroke-width: 0.5;
+}
+.held {
+  --size: calc(var(--w) * 0.19);
+  position: absolute;
+  top: calc(var(--y) / 1.2 * 1%);
+  left: calc(var(--x) * 1%);
+  width: var(--size);
+  margin-left: calc(var(--size) / -2);
+  transform-origin: 50% 250%;
+  animation: sway 3s ease-in-out var(--delay) infinite alternate;
+}
+.held img {
+  width: 100%;
+  height: auto;
+}
+.party:hover .held {
+  animation-duration: 1.2s;
+}
+.dancer {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 78%;
+  height: auto;
+  transform-origin: 47% 98%;
+  animation: dance 1.15s ease-in-out infinite alternate;
+}
+.hop .dancer {
+  --lean: -4deg;
+  animation:
+    hop 0.62s cubic-bezier(0.3, 0.7, 0.4, 1) 2,
+    dance 1.15s 1.24s ease-in-out infinite alternate;
+}
+.hop-again .dancer {
+  --lean: 4deg;
+  animation:
+    hop-again 0.62s cubic-bezier(0.3, 0.7, 0.4, 1) 2,
+    dance 1.15s 1.24s ease-in-out infinite alternate;
+}
+.arriving .party {
+  animation: arrive 1.6s cubic-bezier(0.3, 0.7, 0.4, 1);
+}
+.arriving .dancer {
+  animation:
+    land 0.5s 1.45s ease-out,
+    dance 1.15s 2s ease-in-out infinite alternate;
+}
+.arriving .earned svg {
+  animation: star-in 0.55s cubic-bezier(0.2, 1.5, 0.4, 1)
+    calc(1.5s + var(--turn) * 0.3s) backwards;
+}
+
+.round-title {
+  max-width: 560px !important;
+  font-size: clamp(20px, 1.9vw, 28px) !important;
+}
+.round-time {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 22px;
+  font-variant-numeric: tabular-nums;
+}
+#roundTime {
+  position: absolute;
+  z-index: 2;
+  top: 70px;
+  right: 28px;
+  padding: 8px 16px 8px 10px;
+  border-radius: 14px;
+  background: var(--sky-label);
+  pointer-events: none;
+}
+.round-time svg {
+  width: 36px;
+  height: 36px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 6;
+  rotate: -90deg;
+}
+.round-time circle:first-child {
+  opacity: 0.22;
+}
+.round-time circle:last-child {
+  stroke-dasharray: var(--left, 1) 1.1;
+}
+.round-time b {
+  min-width: 1.3em;
+  padding-top: 4px;
+}
+#roundTimeShort {
+  display: none;
+}
+[data-game="balloons"] .lesson-button #stageName {
+  color: var(--sky-soft);
+}
+[data-game="balloons"] .lesson-button:hover {
+  background: var(--sky-lift);
+}
+
+@keyframes arrive {
+  from {
+    transform: translate(18%, -130%) rotate(7deg);
+  }
+  45% {
+    transform: translate(-5%, -46%) rotate(-5deg);
+  }
+  75% {
+    transform: translate(2%, -12%) rotate(3deg);
+  }
+}
+@keyframes land {
+  30% {
+    transform: scale(1.07, 0.9);
+  }
+  65% {
+    transform: scale(0.97, 1.05);
+  }
+}
+@keyframes dance {
+  from {
+    transform: rotate(-2.4deg);
+  }
+  to {
+    transform: rotate(2.4deg);
+  }
+}
+@keyframes hop {
+  0%,
+  100% {
+    transform: scale(1.05, 0.93);
+  }
+  45% {
+    transform: translateY(-13%) rotate(var(--lean));
+  }
+}
+@keyframes hop-again {
+  0%,
+  100% {
+    transform: scale(1.05, 0.93);
+  }
+  45% {
+    transform: translateY(-13%) rotate(var(--lean));
+  }
+}
+@keyframes star-in {
+  from {
+    transform: scale(0) rotate(-70deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .party,
+  .party .held,
+  .party .dancer,
+  .stars svg {
+    animation: none !important;
+  }
+}
+@media (max-width: 1000px) {
+  .stars svg {
+    width: 78px;
+    height: 78px;
+  }
+}
+@media (max-width: 760px) {
+  .results:not(.celebrating) {
+    grid-template:
+      "title" auto
+      "scores" auto
+      "actions" auto
+      "transcript" auto / minmax(0, 1fr);
+    row-gap: 24px;
+  }
+  .celebrating .cheer {
+    grid-template: "title" auto "party" auto "actions" auto / minmax(0, 1fr);
+    min-height: 0;
+    padding: 58px 16px 18px;
+  }
+  .celebrating .cheer-text {
+    text-align: center;
+  }
+  .celebrating h1 {
+    font-size: 28px;
+  }
+  .stars {
+    justify-content: center;
+    gap: 6px;
+    margin-top: 10px;
+  }
+  .stars li {
+    flex-basis: 108px;
+    font-size: 16px;
+  }
+  .stars svg {
+    width: 60px;
+    height: 60px;
+  }
+  .party {
+    --w: min(244px, 66vw, 34vh);
+    margin-top: 6px;
+  }
+  .celebrating .result-actions {
+    max-width: none;
+    margin-top: 12px;
+  }
+  #roundTime {
+    display: none;
+  }
+  .game:not(.ready) #roundTimeShort {
+    display: flex;
+    padding-left: 6px;
+    font-size: 17px;
+  }
+  .round-time svg {
+    width: 26px;
+    height: 26px;
+  }
+}

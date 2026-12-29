@@ -11,7 +11,7 @@ const scripts = FILES.map((name) =>
 const rules = runInNewContext(
   [
     ...scripts,
-    "({ GOALS, reachesGoal, stages, lessons, countKey, isKnownKey, weakestKeys, weakKeysHeading, heatOf, missRateOfKey, keyDrill, TEST_SOURCES, testLines, mergeTests })",
+    "({ GOALS, reachesGoal, starsFor, stages, lessons, countKey, isKnownKey, weakestKeys, weakKeysHeading, heatOf, missRateOfKey, keyDrill, TEST_SOURCES, testLines, mergeTests })",
   ].join("\n"),
   { window: {} },
 );
@@ -85,4 +85,13 @@ test("the best test is kept for each length", () => {
     1: { wpm: 20, accuracy: 90 },
     3: { wpm: 15, accuracy: 95 },
   });
+});
+
+test("finishing always earns a star, and each goal earns its own", () => {
+  const earned = (wpm, accuracy) =>
+    plain(rules.starsFor(rules.GOALS.alphabet, { wpm, accuracy })).filter((star) => star.earned).map(({ key }) => key);
+  assert.deepEqual(earned(1, 10), ["finished"]);
+  assert.deepEqual(earned(12, 89), ["finished", "speed"]);
+  assert.deepEqual(earned(11, 90), ["finished", "accuracy"]);
+  assert.deepEqual(earned(12, 90), ["finished", "accuracy", "speed"]);
 });

@@ -30,6 +30,7 @@
     <link rel="stylesheet" href="styles.css" />
     <link rel="stylesheet" href="practice.css" />
     <link rel="stylesheet" href="games.css" />
+    <link rel="stylesheet" href="celebration.css" />
     <script defer src="dom.js"></script>
     <script defer src="store.js"></script>
     <script defer src="keymaps.js"></script>
@@ -49,6 +50,7 @@
     <script defer src="keys-page.js"></script>
     <script defer src="own-page.js"></script>
     <script defer src="games-page.js"></script>
+    <script defer src="celebration.js"></script>
     <script defer src="app.js"></script>
   </head>
   <body>
@@ -235,6 +237,7 @@
             <small id="scoreBest"></small>
           </div>
           <div id="awayCount" class="away-count"></div>
+          <div id="roundTime" class="round-time"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="14" /><circle cx="18" cy="18" r="14" pathLength="1" /></svg><b></b></div>
         </section>
         <section id="gameTray" class="tray" data-label="keyboard">
           <div class="tray-tools game-tools">
@@ -244,6 +247,7 @@
                 <button type="button" value="a1">Mon A1</button>
               </div>
               <div id="awayShort" class="away-short narrow"></div>
+              <div id="roundTimeShort" class="round-time narrow"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="14" /><circle cx="18" cy="18" r="14" pathLength="1" /></svg><b></b></div>
             </div>
             <div class="guide">
               <div id="gameSequence" class="sequence"></div>
@@ -251,7 +255,7 @@
             </div>
             <div class="tray-actions">
               <button id="toggleGameKeyboard" type="button"></button>
-              <button id="endGame" type="button" data-text="endGame"></button>
+              <button id="endGame" type="button"></button>
               <button id="pauseGame" type="button"></button>
             </div>
           </div>
@@ -298,30 +302,43 @@
         <div id="shelf"></div>
       </main>
 
-      <main id="results" class="page results" hidden>
-        <div class="summary">
-          <h1 id="resultTitle" tabindex="-1"></h1>
-          <p id="resultSentence" class="soft"></p>
-          <div class="scores">
-            <span><b id="resultSpeed" class="score-main"></b> WPM <small id="speedGoal"></small></span>
-            <span><b id="resultAccuracy"></b> <span data-text="right"></span> <small id="accuracyGoal"></small></span>
+      <main id="results" class="results" hidden>
+        <section class="cheer">
+          <div class="cheer-text">
+            <h1 id="resultTitle" tabindex="-1"><span id="resultCheer"></span> <span id="resultLesson" lang="mnw"></span></h1>
+            <ul id="stars" class="stars"></ul>
           </div>
-          <p id="resultRecord" class="record"></p>
-          <p id="resultAdvice" data-text="keepGoing"></p>
-          <div id="resultActions" class="result-actions">
+          <button id="party" class="party" type="button" data-label="danceAgain">
+            <svg id="partyStrings" viewBox="0 0 100 120" aria-hidden="true"></svg>
+            <span id="partyBalloons"></span>
+            <img class="dancer" src="images/hongsa-young.webp" width="672" height="719" alt="" />
+          </button>
+          <div class="result-actions">
             <button id="next" class="button primary" type="button"></button>
-            <button id="drill" class="button" type="button" data-text="practiseMistakes"></button>
+            <button id="popLetters" class="button" type="button"></button>
             <button id="retry" class="button" type="button" data-text="tryAgain"></button>
           </div>
-          <p id="reminder" class="reminder" hidden>
-            <span id="reminderText"></span>
-            <button id="reminderSave" type="button" data-text="saveToFile"></button>
-          </p>
-        </div>
-        <section class="transcript" aria-labelledby="transcriptTitle">
-          <h2 id="transcriptTitle"></h2>
-          <ol id="transcript" lang="mnw"></ol>
         </section>
+        <div class="report">
+          <div class="summary">
+            <h2 class="report-title" data-text="howItWent"></h2>
+            <p id="resultSentence" class="soft"></p>
+            <div class="scores">
+              <span><b id="resultSpeed" class="score-main"></b> WPM <small id="speedGoal"></small></span>
+              <span><b id="resultAccuracy"></b> <span data-text="right"></span> <small id="accuracyGoal"></small></span>
+            </div>
+            <p id="resultRecord" class="record"></p>
+            <p id="reminder" class="reminder" hidden>
+              <span id="reminderText"></span>
+              <button id="reminderSave" type="button" data-text="saveToFile"></button>
+            </p>
+          </div>
+          <section class="transcript" aria-labelledby="transcriptTitle">
+            <h2 id="transcriptTitle"></h2>
+            <ol id="transcript" lang="mnw"></ol>
+            <button id="drill" class="button" type="button" data-text="practiseMistakes"></button>
+          </section>
+        </div>
       </main>
 
       <main id="history" class="page" hidden>

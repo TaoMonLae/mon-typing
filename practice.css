@@ -779,13 +779,6 @@ kbd.now {
   font-size: 14px;
 }
 
-.results {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 40px clamp(32px, 5vw, 72px);
-  padding: 24px clamp(16px, 4vw, 60px) 56px;
-}
 .summary {
   flex: 1 1 340px;
   min-width: 0;
@@ -793,6 +786,9 @@ kbd.now {
 .results h1 {
   font-size: clamp(36px, 3.9vw, 56px);
   line-height: 1.35;
+}
+.results h1:focus {
+  outline: none;
 }
 .scores {
   display: flex;

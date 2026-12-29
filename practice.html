@@ -29,6 +29,7 @@
     <link rel="preload" href="fonts/MyanSans-Regular.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="styles.css" />
     <link rel="stylesheet" href="practice.css" />
+    <link rel="stylesheet" href="games.css" />
     <script defer src="dom.js"></script>
     <script defer src="store.js"></script>
     <script defer src="keymaps.js"></script>
@@ -39,6 +40,7 @@
     <script defer src="goals.js"></script>
     <script defer src="key-stats.js"></script>
     <script defer src="timed-test.js"></script>
+    <script defer src="games.js"></script>
     <script defer src="mon-text.js"></script>
     <script defer src="own-lessons.js"></script>
     <script defer src="course.js"></script>
@@ -46,6 +48,7 @@
     <script defer src="backup.js"></script>
     <script defer src="keys-page.js"></script>
     <script defer src="own-page.js"></script>
+    <script defer src="games-page.js"></script>
     <script defer src="app.js"></script>
   </head>
   <body>
@@ -71,6 +74,10 @@
 
     <div class="work">
       <header class="strip">
+        <nav id="gameCrumb" class="game-crumb" data-label="games" hidden>
+          <button id="allGames" type="button" data-text="games"></button>
+          <span id="gameName"></span>
+        </nav>
         <button id="lesson" class="lesson-button" type="button">
           <span id="stageName"></span>
           <span id="lessonTitle" lang="mnw"></span>
@@ -86,6 +93,11 @@
             <span><b id="speed">0</b> WPM</span>
             <span><b id="accuracy">100%</b> <span class="wide" data-text="right"></span></span>
             <b id="time" class="wide">0:00</b>
+          </div>
+          <div id="gameStats" class="stats" hidden>
+            <span id="gameSpeed" class="wide"><b></b> WPM</span>
+            <span class="wide"><b id="gameAccuracy"></b> <span data-text="right"></span></span>
+            <span class="narrow"><b id="gameScoreShort"></b> <span id="gameUnitShort"></span></span>
           </div>
           <button id="openHistory" class="round" type="button" data-label="history" data-icon="history"></button>
           <button id="openSettings" class="round" type="button" data-label="settings" data-icon="settings" aria-expanded="false" aria-controls="settings"></button>
@@ -130,7 +142,7 @@
           </div>
           <a id="credit" class="credit" target="_blank" rel="noopener"></a>
         </div>
-        <section class="tray" data-label="keyboard">
+        <section id="practiceTray" class="tray" data-label="keyboard">
           <div class="tray-tools">
             <div class="segmented layouts" role="group" data-label="keyboard">
               <button type="button" value="anonta">Mon Anonta</button>
@@ -148,6 +160,127 @@
             <div id="rightHand" class="hand"></div>
           </div>
         </section>
+      </main>
+
+      <main id="games" class="games" hidden>
+        <h1 class="unseen" tabindex="-1" data-text="games"></h1>
+        <section class="game-band sky">
+          <div class="band-text">
+            <h2 data-text="balloons"></h2>
+            <p data-text="balloonsNote"></p>
+            <div class="band-play">
+              <button class="button primary" type="button" value="balloons" data-text="play"></button>
+              <span id="balloonsBest"></span>
+            </div>
+          </div>
+          <div class="band-art" aria-hidden="true">
+            <img class="band-bird" src="images/hongsa-flying.webp" width="560" height="363" alt="" />
+            <span class="band-balloon" style="--x: 66%; --y: 16%; --size: 104px"><img src="images/balloon-right-index.webp" width="260" height="360" alt="" /><b lang="mnw">က</b></span>
+            <span class="band-balloon" style="--x: 80%; --y: 44%; --size: 96px"><img src="images/balloon-ring.webp" width="260" height="360" alt="" /><b lang="mnw">တ</b></span>
+            <span class="band-balloon" style="--x: 55%; --y: 6%; --size: 74px"><img src="images/balloon-middle.webp" width="260" height="360" alt="" /><b lang="mnw">န</b></span>
+            <span class="band-balloon" style="--x: 90%; --y: 8%; --size: 84px"><img src="images/balloon-little.webp" width="260" height="360" alt="" /><b lang="mnw">စ</b></span>
+          </div>
+        </section>
+        <section class="game-band crimson">
+          <div class="band-text">
+            <h2 data-text="stack"></h2>
+            <p data-text="stackNote"></p>
+            <div class="band-play">
+              <button class="button primary" type="button" value="stack" data-text="play"></button>
+              <span id="stackBest"></span>
+            </div>
+          </div>
+          <div class="band-art band-pile" aria-hidden="true">
+            <div class="cloth"></div>
+            <img class="hongsa left" src="images/hongsa-left.webp" width="533" height="820" alt="" />
+            <img class="hongsa right" src="images/hongsa-right.webp" width="533" height="820" alt="" />
+            <div class="band-words" lang="mnw">
+              <span class="slab finger-RI spare">ရုန်</span>
+              <span class="slab finger-LI spare">လကံ</span>
+              <span class="slab finger-LM">ဒေအ်</span>
+              <span class="slab finger-LP">ဆေၚ်</span>
+              <span class="pile-word">တန်</span>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <main id="game" class="game" hidden>
+        <h1 id="gameTitle" class="unseen" tabindex="-1"></h1>
+        <section id="stage" class="stage">
+          <div id="balloonField" class="balloon-field" aria-hidden="true">
+            <div id="flyer" class="flyer"><img src="images/hongsa-flying.webp" width="560" height="363" alt="" /></div>
+            <div id="sky" class="flying"></div>
+          </div>
+          <div id="stackField" class="stack-field" aria-hidden="true">
+            <div class="cloth"></div>
+            <div id="hongsas">
+              <img class="hongsa left" src="images/hongsa-left.webp" width="533" height="820" alt="" />
+              <img class="hongsa right" src="images/hongsa-right.webp" width="533" height="820" alt="" />
+            </div>
+            <div class="pile">
+              <p id="pileLimit" class="pile-limit"></p>
+              <div id="pileWords" class="pile-words" lang="mnw"></div>
+              <div id="pileWord" class="pile-word" lang="mnw"></div>
+            </div>
+          </div>
+          <div id="gameIntro" class="game-intro">
+            <p id="gameHow"></p>
+            <div id="gameLevels" class="segmented" role="group" data-label="level"></div>
+            <p id="gameLevelBest" class="game-best"></p>
+          </div>
+          <div id="gameScore" class="game-score">
+            <b id="score"></b>
+            <span id="scoreUnit"></span>
+            <small id="scoreBest"></small>
+          </div>
+          <div id="awayCount" class="away-count"></div>
+        </section>
+        <section id="gameTray" class="tray" data-label="keyboard">
+          <div class="tray-tools game-tools">
+            <div class="game-setup">
+              <div class="segmented layouts" role="group" data-label="keyboard">
+                <button type="button" value="anonta">Mon Anonta</button>
+                <button type="button" value="a1">Mon A1</button>
+              </div>
+              <div id="awayShort" class="away-short narrow"></div>
+            </div>
+            <div class="guide">
+              <div id="gameSequence" class="sequence"></div>
+              <p id="gameHint" class="hint" role="status"></p>
+            </div>
+            <div class="tray-actions">
+              <button id="toggleGameKeyboard" type="button"></button>
+              <button id="endGame" type="button" data-text="endGame"></button>
+              <button id="pauseGame" type="button"></button>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <main id="gameOver" class="game-over" hidden>
+        <div class="over-text">
+          <h1 id="overTitle" tabindex="-1"></h1>
+          <p id="overSentence" class="over-soft"></p>
+          <p class="over-score"><b id="overScore"></b> <span id="overUnit"></span></p>
+          <p id="overRecord"></p>
+          <p id="overStats" class="over-soft"></p>
+          <div class="result-actions">
+            <button id="playAgain" class="button primary" type="button" data-text="playAgain"></button>
+            <button id="gameDrill" class="button" type="button" data-text="practiseMistakes"></button>
+          </div>
+        </div>
+        <div class="over-side">
+          <img src="images/hongsa-pair.webp" width="900" height="692" alt="" />
+          <section class="over-sheet" aria-labelledby="overHeading">
+            <div id="overAway">
+              <h2 id="awayHeading"></h2>
+              <ul id="awayList" class="away-list"></ul>
+            </div>
+            <h2 id="overHeading"></h2>
+            <ol id="overTyped" class="over-typed" lang="mnw"></ol>
+          </section>
+        </div>
       </main>
 
       <main id="lessons" class="page" hidden>

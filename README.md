@@ -59,6 +59,15 @@ The website is hosted on Hostinger, which publishes the `main` branch from GitHu
 
 The website and the Mac app follow the same rules, kept in three shared files. `goals.js` holds the speed and accuracy goal for each stage. `key-stats.js` counts right and wrong keys, finds the weak ones and builds a drill for them. `timed-test.js` holds the lengths and texts of the timed test. On the website, `practice.html#keys` opens My keys and `practice.html#test` opens the timed test.
 
+### Games
+
+`practice.html#games` opens the Games page. `practice.html#balloons` and `practice.html#stack` open a game.
+
+- **Balloons:** type the letter, vowel or word on a balloon before it flies away. Five that get away end the game.
+- **Stack:** type words before the pile gets too high.
+
+`games.js` holds the rules and takes its letters and words from the lessons. `games-page.js` and `games.css` hold the screens. Only the best score for each level is saved, in the browser and in progress files. Learners can hide the keyboard in both games.
+
 ### Lessons from pasted text
 
 On the website, `practice.html#own` opens My lessons, where people paste Mon text and type it as a lesson. `mon-text.js` cleans the text with the same rules the course is built with, and `own-lessons.js` saves lessons and makes the links that share them. The text travels inside the link, after the `#`, so it is never sent to the host. The Mac app does not have this yet.
@@ -168,6 +177,7 @@ They are in `desktop/ui/languages/mnw.js`.
 | `robots.txt`, `sitemap.xml`, `.htaccess` | What search engines read, and the settings for the web host |
 | `offline.js`, `sw.js`, `app.webmanifest` | Working without internet, and the home screen icon |
 | `keys-page.js`, `own-page.js` | The My keys and My lessons pages |
+| `games.js`, `games-page.js`, `games.css` | Balloons, Stack and the Games page |
 | `mon-text.js`, `own-lessons.js` | Cleaning pasted Mon text, and saving and sharing lessons made from it |
 | `backup.js` | Saving and opening progress files on the website |
 | `lessons.js`, `keymaps.js`, `goals.js`, `key-stats.js`, `timed-test.js`, `progress-file.js` | The lessons, keyboard layouts, rules and progress file format both versions share |

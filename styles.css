@@ -79,6 +79,20 @@
   --heat-most: #f3954a;
   --heat-most-edge: #bf6419;
   --on-heat: #1e1a16;
+  --crimson: #9c1d33;
+  --cloth: #7f1328;
+  --cloth-image: url(images/game-cloth.webp);
+  --on-crimson: #fff3dc;
+  --crimson-soft: #f6cdb0;
+  --crimson-lift: rgb(255 243 220 / 0.16);
+  --trim: #f5a81c;
+  --sky: #a9ccd9;
+  --sky-image: url(images/game-sky.webp);
+  --on-sky: #1e1a16;
+  --sky-soft: #37312a;
+  --sky-lift: #fff;
+  --sky-well: rgb(255 255 255 / 0.55);
+  --sky-label: rgb(255 255 255 / 0.86);
   --shadow: rgb(30 26 22 / 0.18);
   --text: MyanSans, MonFallback, sans-serif;
   color-scheme: light;
@@ -157,6 +171,17 @@
   --heat-most: #f3954a;
   --heat-most-edge: #bf6419;
   --on-heat: #fff;
+  --crimson: #4b111f;
+  --cloth: #360a15;
+  --cloth-image: url(images/game-cloth-dark.webp);
+  --trim: #c98a1b;
+  --sky: #142441;
+  --sky-image: url(images/game-sky-dark.webp);
+  --on-sky: #fdf3de;
+  --sky-soft: #d9d4e4;
+  --sky-lift: rgb(253 243 222 / 0.17);
+  --sky-well: rgb(16 26 52 / 0.7);
+  --sky-label: rgb(16 26 52 / 0.86);
   --shadow: rgb(0 0 0 / 0.5);
   color-scheme: dark;
 }

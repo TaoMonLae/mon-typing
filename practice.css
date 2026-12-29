@@ -461,7 +461,8 @@ kbd.now {
   font-size: 18px;
   text-align: center;
 }
-#hint.error {
+#hint.error,
+.hint.error {
   color: var(--error);
 }
 .credit {
@@ -1394,13 +1395,15 @@ html:lang(mnw) .scores:not(:has(small:not([hidden]))) {
     overflow: hidden;
     text-overflow: ellipsis;
   }
-  #toggleKeyboard[aria-expanded="true"] {
+  #toggleKeyboard[aria-expanded="true"],
+  #toggleGameKeyboard[aria-expanded="true"] {
     flex: none;
     width: 44px;
     padding: 0;
     font-size: 0;
   }
-  #toggleKeyboard[aria-expanded="true"]::before {
+  #toggleKeyboard[aria-expanded="true"]::before,
+  #toggleGameKeyboard[aria-expanded="true"]::before {
     display: block;
     width: 9px;
     height: 9px;

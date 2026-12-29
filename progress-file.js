@@ -64,6 +64,7 @@ function readProgressFile(contents, { canBeFinished, isLesson }) {
     appSessions: recordOf(file.appSessions),
     keys: recordOf(file.keys),
     tests: recordOf(file.tests),
+    games: recordOf(file.games),
   };
 }
 

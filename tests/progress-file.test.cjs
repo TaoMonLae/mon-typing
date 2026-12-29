@@ -4,7 +4,7 @@ const { readFileSync } = require("node:fs");
 const { join } = require("node:path");
 const { runInNewContext } = require("node:vm");
 
-const FILES = ["store.js", "keymaps.js", "lessons.js", "text.js", "progress-file.js", "goals.js", "key-stats.js", "timed-test.js", "mon-text.js", "own-lessons.js", "course.js", "backup.js"];
+const FILES = ["store.js", "keymaps.js", "lessons.js", "text.js", "progress-file.js", "goals.js", "key-stats.js", "timed-test.js", "games.js", "mon-text.js", "own-lessons.js", "course.js", "backup.js"];
 const scripts = FILES.map((name) =>
   readFileSync(join(__dirname, "..", name), "utf8"),
 );
@@ -28,7 +28,7 @@ const prefs = {
   upper: true,
   lesson: course[0],
 };
-const empty = () => ({ prefs, progress: {}, saves: {}, rows: [], badges: {}, keys: {}, tests: {}, own: [] });
+const empty = () => ({ prefs, progress: {}, saves: {}, rows: [], badges: {}, keys: {}, tests: {}, own: [], games: {} });
 const row = (lesson, day, wpm = 20) => ({
   lesson,
   dt: `2026-12-${day}T10:00:00.000Z`,
@@ -46,6 +46,7 @@ const learner = () => ({
   keys: { a1: { က: { hits: 9, misses: 1, recent: "1110", typed: { ခ: 1 } } } },
   tests: { 1: { wpm: 22, accuracy: 96 } },
   own: [],
+  games: { balloons: { alphabet: 31 }, stack: { short: 18 } },
 });
 
 test("a progress file brings everything back to an empty browser", () => {

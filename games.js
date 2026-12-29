@@ -1,0 +1,332 @@
+const GAMES = {
+  balloons: ["alphabet", "vowels", "words"],
+  stack: ["short", "medium", "long"],
+};
+const STACK_KEYS = { short: [2, 4], medium: [5, 6], long: [7, 11] };
+const BALLOON_KEYS = { alphabet: [1, 1], vowels: [2, 3], words: [2, 4] };
+const LETTERS_ONLY = /^[က-အဣ-ဪါ-ှၐ-ၠ]+$/u;
+const FASTER = 0.93;
+const SCORE_PER_STEP = 10;
+const MOST_SCORE = 9999;
+const WEAK_SHARE = 1 / 3;
+
+const WORDS_AT_START = 4;
+const MOST_WAITING = 9;
+const WARN_ROOM = 2;
+const FIRST_KEY_TIME = 1400;
+const SHORTEST_KEY_TIME = 400;
+const HEAD_START = 1.2;
+
+const FLIGHT = { alphabet: 11000, vowels: 13000, words: 16000 };
+const LAUNCH_GAP = { alphabet: 1900, vowels: 2700, words: 4200 };
+const MOST_AWAY = 5;
+const MOST_FLYING = 10;
+const FEWEST_FLYING = 3;
+const IN_VIEW = 0.17;
+const ENTRANCE = 4;
+const OUT_OF_SIGHT = 1.35;
+const WIDE_LANES = [19, 29, 39, 49, 59, 69, 78];
+const NARROW_LANES = [14, 38, 62, 86];
+const FIRST_SEATS = [
+  { x: 55, height: 0.4 },
+  { x: 76, height: 0.3 },
+  { x: 21, height: 0.24 },
+];
+
+const isInRange = (item, [fewest, most]) =>
+  item.length >= fewest && item.length <= most;
+const quickerAt = (score) => FASTER ** Math.floor(score / SCORE_PER_STEP);
+
+function gameItems(kind, level) {
+  const stageId = kind === "stack" ? "words" : level;
+  const range = kind === "stack" ? STACK_KEYS[level] : BALLOON_KEYS[level];
+  const ids = stages
+    .find(({ id }) => id === stageId)
+    .groups.flatMap((group) => group.lessons);
+  const items = new Set(
+    ids.flatMap((id) => lessons[id].lines.join(" ").split(/\s+/)),
+  );
+  return [...items].filter(
+    (item) =>
+      LETTERS_ONLY.test(item) &&
+      isInRange(item, range) &&
+      (level !== "vowels" || clusters(item).length === 1),
+  );
+}
+
+function dealer(items, weak = [], random = Math.random) {
+  return (isTaken) => {
+    const free = items.filter((item) => !isTaken(item));
+    const useful =
+      random() < WEAK_SHARE
+        ? free.filter((item) => weak.some((glyph) => item.includes(glyph)))
+        : [];
+    const choices = useful.length ? useful : free;
+    return choices[Math.floor(random() * choices.length)];
+  };
+}
+
+const keyTimeFor = (wpm) =>
+  wpm
+    ? Math.min(
+        FIRST_KEY_TIME,
+        Math.max(SHORTEST_KEY_TIME, (12000 / wpm) * HEAD_START),
+      )
+    : FIRST_KEY_TIME;
+
+function newGame(kind, level, deal, { wpm = 0, narrow = false } = {}) {
+  const game = {
+    kind,
+    level,
+    deal,
+    narrow,
+    keyTime: keyTimeFor(wpm),
+    phase: "ready",
+    paused: false,
+    score: 0,
+    pos: 0,
+    attempts: 0,
+    mistakes: 0,
+    keys: 0,
+    ms: 0,
+    wait: 0,
+    missed: [],
+    typed: [],
+    wrong: null,
+    full: false,
+  };
+  if (kind === "stack") {
+    game.words = [];
+    while (game.words.length < WORDS_AT_START) addWord(game);
+  } else {
+    Object.assign(game, { flying: [], away: [], locked: null, launched: 0 });
+    for (const seat of FIRST_SEATS) launch(game, seat);
+  }
+  return game;
+}
+
+const RECENT_WORDS = 20;
+function addWord(game) {
+  const recent = game.typed.slice(-RECENT_WORDS).map(({ text }) => text);
+  const word =
+    game.next ??
+    game.deal((item) => game.words.includes(item) || recent.includes(item));
+  game.words.push(word);
+  game.next = game.deal(
+    (item) => game.words.includes(item) || recent.includes(item),
+  );
+}
+
+const roomLeft = (game) => MOST_WAITING - (game.words.length - 1);
+
+function growStack(game, ms) {
+  game.wait += ms;
+  const due = game.next.length * game.keyTime * quickerAt(game.score);
+  if (game.wait < due) return false;
+  game.wait = 0;
+  if (!roomLeft(game)) endGame(game, true);
+  else addWord(game);
+  return true;
+}
+
+function freeLane(game) {
+  const lanes = game.narrow ? NARROW_LANES : WIDE_LANES;
+  const room = (x) =>
+    Math.min(
+      ...game.flying.map(
+        (balloon) => Math.abs(balloon.x - x) / 12 + balloon.height * 3,
+      ),
+      9,
+    );
+  const roomiest = [...lanes].sort((a, b) => room(b) - room(a));
+  return roomiest[game.launched % 2];
+}
+
+function launch(game, seat) {
+  const text = game.deal((item) =>
+    game.flying.some((balloon) => !balloon.gone && balloon.text[0] === item[0]),
+  );
+  if (!text) return;
+  const { x, height } = seat ?? { x: freeLane(game), height: 0 };
+  game.launched++;
+  game.flying.push({ id: game.launched, text, x, height, missed: false });
+}
+
+function liftBalloons(game, ms) {
+  const pace = quickerAt(game.score);
+  const flight = FLIGHT[game.level] * pace;
+  game.wait += ms;
+  for (const balloon of game.flying) {
+    const speed = balloon.height < IN_VIEW ? ENTRANCE : 1;
+    balloon.height += (ms * speed) / flight;
+  }
+  const escaped = game.flying.filter(
+    ({ height, gone }) => height >= 1 && !gone,
+  );
+  for (const balloon of escaped) {
+    balloon.gone = true;
+    game.away.push(balloon.text);
+    if (balloon.id === game.locked) letGo(game);
+  }
+  const before = game.flying.length;
+  game.flying = game.flying.filter(({ height }) => height < OUT_OF_SIGHT);
+  if (game.away.length >= MOST_AWAY) {
+    endGame(game, true);
+    return true;
+  }
+  const reachable = game.flying.filter(({ gone }) => !gone).length;
+  const due = game.wait > LAUNCH_GAP[game.level] * pace;
+  const launching =
+    game.flying.length < MOST_FLYING && (due || reachable < FEWEST_FLYING);
+  if (launching) {
+    game.wait = 0;
+    launch(game);
+  }
+  return launching || escaped.length > 0 || game.flying.length !== before;
+}
+
+function passTime(game, ms) {
+  game.ms += ms;
+  return game.kind === "stack" ? growStack(game, ms) : liftBalloons(game, ms);
+}
+
+function letGo(game) {
+  game.locked = null;
+  game.pos = 0;
+  game.wrong = null;
+}
+
+function targetBalloon({ flying, locked }) {
+  const inReach = flying.filter(({ gone }) => !gone);
+  const seen = inReach.filter(({ height }) => height >= IN_VIEW);
+  return (
+    inReach.find(({ id }) => id === locked) ??
+    (seen.length ? seen : inReach).toSorted((a, b) => b.height - a.height)[0]
+  );
+}
+
+const targetText = (game) =>
+  game.kind === "stack" ? game.words[0] : targetBalloon(game)?.text;
+
+function balloonFor(game, glyph) {
+  if (game.locked !== null) {
+    const locked = targetBalloon(game);
+    return locked.text.startsWith(glyph, game.pos) ? locked : null;
+  }
+  return game.flying
+    .filter(
+      ({ text, height, gone }) =>
+        !gone && height >= IN_VIEW && text.startsWith(glyph),
+    )
+    .sort((a, b) => b.height - a.height)[0];
+}
+
+function markMistake(game) {
+  game.mistakes++;
+  game.missed.push(game.pos);
+  if (game.kind === "balloons") {
+    const target = targetBalloon(game);
+    if (target) target.missed = true;
+  }
+}
+
+function finishItem(game, text, missed) {
+  game.typed.push({ text, missed });
+  game.score++;
+  game.pos = 0;
+  game.missed = [];
+}
+
+function typeInStack(game, glyph) {
+  const [word] = game.words;
+  if (!word.startsWith(glyph, game.pos)) return { correct: false };
+  game.pos += glyph.length;
+  if (game.pos < word.length) return { correct: true };
+  const missed = game.missed;
+  finishItem(game, word, missed);
+  game.words.shift();
+  if (game.words.length < 2) {
+    game.wait = 0;
+    addWord(game);
+  }
+  return { correct: true, finished: word };
+}
+
+function typeInBalloons(game, glyph) {
+  const balloon = balloonFor(game, glyph);
+  if (!balloon) return { correct: false };
+  game.pos += glyph.length;
+  if (game.pos < balloon.text.length) {
+    game.locked = balloon.id;
+    return { correct: true };
+  }
+  game.flying = game.flying.filter((each) => each !== balloon);
+  game.locked = null;
+  finishItem(game, balloon.text, balloon.missed);
+  return { correct: true, finished: balloon.text, popped: balloon };
+}
+
+function typeInGame(game, glyph) {
+  game.phase = "playing";
+  game.paused = false;
+  game.attempts++;
+  const text = targetText(game) ?? "";
+  const wanted = text[game.pos];
+  const result = (game.kind === "stack" ? typeInStack : typeInBalloons)(
+    game,
+    glyph,
+  );
+  if (result.correct) {
+    game.keys += glyph.length;
+    game.wrong = null;
+  } else markMistake(game);
+  return { ...result, wanted: result.correct ? glyph[0] : wanted };
+}
+
+function eraseInGame(game) {
+  if (game.kind === "balloons") letGo(game);
+  else if (!game.wrong && game.pos) game.pos--;
+  game.wrong = null;
+}
+
+function endGame(game, full = false) {
+  if (game.kind === "stack" && game.missed.length)
+    game.typed.push({ text: game.words[0], missed: game.missed });
+  game.phase = "over";
+  game.full = full;
+  game.wrong = null;
+}
+
+const missedIn = ({ missed }) =>
+  Array.isArray(missed) ? missed.length > 0 : missed;
+
+const itemsToPractise = ({ typed, away = [], flying = [] }) => [
+  ...new Set([
+    ...away,
+    ...[...typed, ...flying].filter(missedIn).map(({ text }) => text),
+  ]),
+];
+
+const gameAccuracy = ({ attempts, mistakes }) =>
+  Math.min(
+    mistakes ? 99 : 100,
+    Math.round(100 * (1 - mistakes / Math.max(1, attempts))),
+  );
+const gameSpeed = ({ keys, ms }) =>
+  Math.round((keys * 12000) / Math.max(1000, ms));
+
+function mergeGames(here, added) {
+  const merged = {};
+  for (const [kind, levels] of Object.entries(GAMES)) {
+    const bests = {};
+    for (const level of levels) {
+      const scores = [here?.[kind]?.[level], added?.[kind]?.[level]].filter(
+        (score) =>
+          Number.isInteger(score) && score > 0 && score <= MOST_SCORE,
+      );
+      if (scores.length) bests[level] = Math.max(...scores);
+    }
+    if (Object.keys(bests).length) merged[kind] = bests;
+  }
+  return merged;
+}

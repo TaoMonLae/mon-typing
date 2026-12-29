@@ -1,0 +1,140 @@
+const { test } = require("node:test");
+const assert = require("node:assert/strict");
+const { readFileSync } = require("node:fs");
+const { join } = require("node:path");
+const { runInNewContext } = require("node:vm");
+
+const FILES = ["keymaps.js", "lessons.js", "games.js"];
+const rules = runInNewContext(
+  [
+    ...FILES.map((name) => readFileSync(join(__dirname, "..", name), "utf8")),
+    "({ GAMES, gameItems, dealer, newGame, passTime, typeInGame, eraseInGame, targetBalloon, roomLeft, mergeGames, gameAccuracy, itemsToPractise, layouts, findKey, keySteps, clusters })",
+  ].join("\n"),
+  { window: {} },
+);
+const plain = (value) => JSON.parse(JSON.stringify(value));
+const inOrder = (items) => {
+  const queue = [...items];
+  return (isTaken) => {
+    const at = queue.findIndex((item) => !isTaken(item));
+    return at < 0 ? undefined : queue.splice(at, 1)[0];
+  };
+};
+const type = (game, text) => [...text].map((glyph) => rules.typeInGame(game, glyph)).at(-1);
+const wait = (game, ms) => {
+  for (let i = 0; i < ms / 50 && game.phase !== "over"; i++) rules.passTime(game, 50);
+};
+const levels = Object.entries(rules.GAMES).flatMap(([kind, ids]) => ids.map((level) => [kind, level]));
+
+test("every level has enough to type, and both keyboards can type all of it", () => {
+  for (const [kind, level] of levels) {
+    const items = plain(rules.gameItems(kind, level));
+    assert.ok(items.length >= 30, `${kind} ${level} has ${items.length}`);
+    for (const item of items) {
+      assert.ok(!item.includes("\u1004"), item);
+      assert.match(item[0], /[က-အဣ-ဪၐ-ၝ]/u);
+      for (const layout of Object.keys(rules.layouts))
+        for (const { glyph } of rules.keySteps(item))
+          assert.ok(rules.findKey(layout, glyph), `${glyph} in ${item} on ${layout}`);
+    }
+  }
+  assert.equal(rules.gameItems("balloons", "alphabet").length, 35);
+});
+
+test("no two balloons in the sky start with the same letter", () => {
+  for (const level of rules.GAMES.balloons) {
+    const game = rules.newGame("balloons", level, rules.dealer(rules.gameItems("balloons", level)));
+    for (let i = 0; i < 400 && game.phase !== "over"; i++) {
+      rules.passTime(game, 100);
+      const first = game.flying.filter(({ gone }) => !gone).map(({ text }) => text[0]);
+      assert.equal(new Set(first).size, first.length);
+    }
+  }
+});
+
+test("any balloon in view can be popped, in any order", () => {
+  const game = rules.newGame("balloons", "alphabet", inOrder(["က", "တ", "မ", "န"]));
+  assert.equal(rules.targetBalloon(game).text, "က");
+  assert.equal(type(game, "မ").popped.text, "မ");
+  assert.equal(rules.targetBalloon(game).text, "က");
+  assert.equal(game.score, 1);
+});
+
+test("a wrong key costs accuracy and pops nothing", () => {
+  const game = rules.newGame("balloons", "alphabet", inOrder(["က", "တ", "မ"]));
+  const { correct, wanted } = type(game, "ဖ");
+  assert.equal(correct, false);
+  assert.equal(wanted, "က");
+  assert.equal(game.flying.length, 3);
+  assert.deepEqual(plain(rules.itemsToPractise(game)), ["က"]);
+  type(game, "က");
+  assert.equal(game.typed[0].missed, true);
+  assert.equal(rules.gameAccuracy(game), 50);
+});
+
+test("the first key picks a balloon, and Delete lets go of it", () => {
+  const game = rules.newGame("balloons", "words", inOrder(["ကာလ", "ဒေသ", "မန်"]));
+  type(game, "ဒ");
+  assert.equal(rules.targetBalloon(game).text, "ဒေသ");
+  assert.equal(type(game, "က").correct, false);
+  rules.eraseInGame(game);
+  assert.equal(type(game, "ကာလ").popped.text, "ကာလ");
+});
+
+test("five balloons getting away ends the game", () => {
+  const game = rules.newGame("balloons", "alphabet", rules.dealer(rules.gameItems("balloons", "alphabet")));
+  wait(game, 60000);
+  assert.equal(game.phase, "over");
+  assert.equal(game.away.length, 5);
+  assert.ok(game.full);
+});
+
+test("the pile holds nine waiting words, and the next one ends the game", () => {
+  const items = rules.gameItems("stack", "short");
+  const game = rules.newGame("stack", "short", rules.dealer(items));
+  assert.equal(game.words.length, 4);
+  let fullest = 0;
+  while (game.phase !== "over") {
+    rules.passTime(game, 100);
+    fullest = Math.max(fullest, game.words.length);
+    assert.equal(new Set(game.words).size, game.words.length);
+  }
+  assert.equal(fullest, 10);
+  assert.equal(rules.roomLeft(game), 0);
+});
+
+test("a fast typist always has a word waiting", () => {
+  const game = rules.newGame("stack", "short", rules.dealer(rules.gameItems("stack", "short")));
+  for (let i = 0; i < 30; i++) {
+    assert.equal(type(game, game.words[0]).correct, true);
+    assert.ok(game.words.length >= 2);
+  }
+  assert.equal(game.score, 30);
+});
+
+test("the pace follows the learner, within limits", () => {
+  const deal = () => rules.dealer(rules.gameItems("stack", "short"));
+  const keyTime = (wpm) => rules.newGame("stack", "short", deal(), { wpm }).keyTime;
+  assert.equal(keyTime(0), 1400);
+  assert.equal(keyTime(5), 1400);
+  assert.equal(keyTime(24), 600);
+  assert.equal(keyTime(200), 400);
+});
+
+test("weak keys come up more often", () => {
+  const items = rules.gameItems("balloons", "alphabet");
+  const count = (weak) => {
+    const deal = rules.dealer(items, weak);
+    return Array.from({ length: 3000 }, () => deal(() => false)).filter((item) => item === "ဋ").length;
+  };
+  assert.ok(count(["ဋ"]) > 5 * count([]));
+});
+
+test("only real best scores are kept, and the better one wins", () => {
+  const here = { stack: { short: 20 }, balloons: { words: 3 } };
+  const added = { stack: { short: 12, long: 9, huge: 4 }, balloons: { words: "9" }, other: { short: 1 } };
+  assert.deepEqual(plain(rules.mergeGames(here, added)), {
+    balloons: { words: 3 },
+    stack: { short: 20, long: 9 },
+  });
+});

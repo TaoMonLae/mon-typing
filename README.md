@@ -22,13 +22,13 @@ The native app opens in practice with Mon Anonta selected and guidance in Mon an
 
 ## The course
 
-421 lessons in seven stages. Within a stage, lessons follow Mon alphabetical order where the text allows it.
+513 lessons in seven stages. Within a stage, lessons follow Mon alphabetical order where the text allows it.
 
 | Stage | Mon | Lessons |
 |---|---|---:|
 | Alphabet | ဗျည် | 14 |
 | Vowels | သွဵု | 26 |
-| Words | ဝေါဟာရ | 43 |
+| Words | ဝေါဟာရ | 135 |
 | Proverbs | ဂလာန်မန် | 216 |
 | Sentences | ဝါကျ | 55 |
 | Paragraphs | ပိုဒ် | 43 |
@@ -135,6 +135,8 @@ The web and native Mac apps use the Mon fonts in `fonts`. The Tauri app uses `de
 3. Run `node tools/build-offline.cjs`.
 4. Run the checks.
 
+The everyday words are picked from [MonDictDB](https://github.com/Barnista/MonDictDB): only words that appear in at least three of the texts in `corpus`, most used first. To pick them again, for example after the dictionary grows, clone it and run `node tools/pick-dictionary-words.cjs <MonDictDB folder>` before step 2. When apps with new lessons are released, raise `LESSONS_IN_RELEASES` in `release.js` and the count on the home and download pages. New lessons are numbered after the older ones, so learners keep their progress.
+
 Always use Mon ၚ, never Burmese nga, and write ၛ as one letter, never ဇျ, except under a stacked letter as in မဇ္ဇျိမ. The builder corrects both. The checks fail if a lesson contains Burmese nga or misspells ၛ, or if a line can't be typed on both keyboards.
 
 ## Run the checks
@@ -189,7 +191,8 @@ They are in `desktop/ui/languages/mnw.js`.
 ## Credits
 
 - **Proverbs:** the book ဗီုဂလာန်မန်, compiled by ရာမညသဳရိန္ဓရ (ဘဒ္ဒန္တဝေဒဂူ), collected earlier in the Mon Proverb app by Mon Thit Sa.
-- **Words, sentences, paragraphs and articles:** Mon Wikipedia and Mon Wiktionary contributors, adapted. See [corpus/SOURCES.md](corpus/SOURCES.md).
+- **Sentences, paragraphs, articles and about 1,200 words:** Mon Wikipedia and Mon Wiktionary contributors, adapted. See [corpus/SOURCES.md](corpus/SOURCES.md).
+- **Everyday words:** [MonDictDB](https://github.com/Barnista/MonDictDB) by Barnista, which gathers the Mon-Burmese dictionary of Nai Sac Lun and the Mon-Thai dictionary of Mahajaroon's Committee.
 - **Mon Anonta keyboard:** © Anonta Mon.
 - **MyanSans:** [ZinBo](https://www.facebook.com/zinbo.design), with Mon fixes. Used with his permission.
 - **Made by:** [Tao Mon Lae](https://taomonlae.dev/).
@@ -198,6 +201,7 @@ They are in `desktop/ui/languages/mnw.js`.
 
 - **Code:** GNU General Public License v3. See [LICENSE](LICENSE).
 - **Lesson texts from Mon Wikipedia and Mon Wiktionary:** CC BY-SA 4.0.
+- **Words from MonDictDB:** MIT. See [LICENSE-MonDictDB.txt](LICENSE-MonDictDB.txt).
 - **Mon Anonta layout:** MIT. See [LICENSE-Anonta.txt](LICENSE-Anonta.txt).
 - **MyanSans:** © ZinBo, all rights reserved. It is not covered by the GPL, so ask him before using it elsewhere.
 - **Noto Sans Myanmar:** SIL Open Font License 1.1. See [fonts/notosansmyanmar.txt](fonts/notosansmyanmar.txt).

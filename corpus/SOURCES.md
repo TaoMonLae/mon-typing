@@ -5,9 +5,12 @@
 |---|---|---|
 | Mon Wikipedia, https://mnw.wikipedia.org | 796 articles, fetched 24 Dec 2026 | CC BY-SA 4.0 |
 | Mon Wiktionary, https://mnw.wiktionary.org | 2,075 Mon headwords, fetched 24 Dec 2026 | CC BY-SA 4.0 |
+| MonDictDB, https://github.com/Barnista/MonDictDB | 3,797 Mon headwords picked from 23,349, fetched 29 Dec 2026 | MIT, © 2025 Barnista |
 | UDHR in Unicode, https://github.com/unicode-org/udhr (udhr_mnw.xml) | Universal Declaration of Human Rights in Mon | Text (c) OHCHR; check OHCHR's terms before reuse |
 
 CC BY-SA 4.0 means: credit "Mon Wikipedia/Wiktionary contributors" with a link, say that the text was changed, and share the adapted lesson texts under the same licence. This applies to the lesson texts, not automatically to the app code. Every item keeps its source URL, and every article and sentence also keeps its revision number.
+
+MonDictDB gathers two printed dictionaries: the Mon-Burmese dictionary compiled by Nai Sac Lun, and the Mon-Thai dictionary compiled by Mahajaroon's Committee, with later additions by Barnista. Only the headwords are used here. No meanings, examples or pronunciations were copied. Its MIT notice is in `LICENSE-MonDictDB.txt`.
 
 ## Found but not copied
 - **IMNA, https://mon.monnews.org** - Mon news from 2000 to today, natural modern prose. Copyrighted, so ask IMNA for permission.

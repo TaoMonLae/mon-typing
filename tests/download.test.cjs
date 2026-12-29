@@ -73,9 +73,10 @@ test("each computer is recognised", () => {
   assert.equal(kindOf({ platform: "iPhone" }), "other");
 });
 
-test("the download page names the right number of lessons", () => {
-  const lessons = runInNewContext(`${source("lessons.js")}; lessons`, { window: {} });
-  assert.ok(source("download.html").includes(`All ${Object.keys(lessons).length} lessons`));
+test("the download pages name the number of lessons in the released apps", () => {
+  const [, count] = source("release.js").match(/LESSONS_IN_RELEASES = (\d+)/);
+  assert.ok(source("download.html").includes(`All ${count} lessons`));
+  assert.ok(source("index.html").includes(`Practise all ${count} lessons offline`));
 });
 
 test("downloads are counted by day", { skip: noPhp }, async () => {

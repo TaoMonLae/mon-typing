@@ -8,7 +8,7 @@ import { tick } from "../sound.js";
 import { recordKey, recordResult, save, saveNow, state } from "../store.js";
 import { IDLE, keyFor, layouts, physicalCode, Typist } from "../typist.js";
 
-const CREDITS = { book: "creditBook", wiki: "creditWiki", dictionary: "creditDictionary" };
+const CREDITS = { book: "creditBook", wiki: "creditWiki", dictionary: "creditDictionary", mondict: "creditMondict" };
 
 function openSession(id) {
   const { lines } = lessons[id];

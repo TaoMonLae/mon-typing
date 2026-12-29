@@ -199,6 +199,7 @@ const TEXT = {
       book: "From the book ဗီုဂလာန်မန်, compiled by ရာမညသဳရိန္ဓရ, collected by Mon Thit Sa",
       wiki: "From Mon Wikipedia, CC BY-SA 4.0",
       dictionary: "From Mon Wiktionary, CC BY-SA 4.0",
+      mondict: "From MonDictDB: the dictionaries of Nai Sac Lun and Mahajaroon’s Committee",
     },
   },
   mnw: {

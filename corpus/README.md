@@ -5,6 +5,7 @@ Collected 24 December 2026. Source material only: no app code uses it yet.
 ## Folders
 - `compiled/starter-pack.md` - start here: a small pick per letter, in alphabetical order, to proofread
 - `compiled/words-by-letter.json` - 1,995 words under the 35 Mon letters, shortest first, with English where Wiktionary has it
+- `compiled/words-mondict.json` - 3,797 everyday words from MonDictDB, most used first, each with the number of texts it appears in. `tools/pick-dictionary-words.cjs` makes it
 - `compiled/sentences-beginner.json` (1,394, up to 45 characters), `sentences-intermediate.json` (5,438, 46-100), `sentences-advanced.json` (4,749, 101-260) - sorted by first letter
 - `compiled/passages.json` - 407 paragraphs of 150-700 characters
 - `articles/` - 775 cleaned articles by topic, plus the human rights declaration; `index.json` lists them all

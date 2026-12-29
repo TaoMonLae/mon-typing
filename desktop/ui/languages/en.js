@@ -136,6 +136,7 @@ export default {
   creditBook: "From the book ဗီုဂလာန်မန်, compiled by ရာမညသဳရိန္ဓရ, collected by Mon Thit Sa",
   creditWiki: "From Mon Wikipedia, CC BY-SA 4.0, edited for typing",
   creditDictionary: "From Mon Wiktionary, CC BY-SA 4.0, edited for typing",
+  creditMondict: "From MonDictDB: the dictionaries of Nai Sac Lun and Mahajaroon’s Committee",
   creditKeyboard: "Mon Anonta keyboard © Anonta Mon",
   creditFont: "MyanSans typeface by ZinBo, used with permission",
   creditMaker: "Made by Tao Mon Lae",

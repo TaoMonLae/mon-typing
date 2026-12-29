@@ -278,6 +278,44 @@ for (const letter of LETTERS) {
   );
 }
 
+const VOWEL_LETTERS = [..."ဣဥဨဩ"];
+const WORDS_IN_LESSON = 36;
+const known = new Set(
+  Object.values(lessons)
+    .filter(({ stage }) => stage === "words")
+    .flatMap(({ lines }) => lines.join(" ").split(" ")),
+);
+const everyday = json("corpus/compiled/words-mondict.json").letters;
+const wordStage = stages.find(({ id }) => id === "words");
+for (const letters of [...LETTERS.map((letter) => [letter]), VOWEL_LETTERS]) {
+  const found = letters
+    .flatMap((letter) => Object.entries(everyday[letter] ?? {}))
+    .sort(([, a], [, b]) => b - a)
+    .map(([word]) => word)
+    .filter((word) => usable(word) && !known.has(word));
+  if (found.length < 6) continue;
+  const name = row(letters);
+  const before =
+    wordStage.groups.find((group) => group.name === name)?.lessons.length ?? 0;
+  chunk(found, WORDS_IN_LESSON, WORDS_IN_LESSON / 2).forEach((set, i) =>
+    add(
+      "words",
+      name,
+      name + " " + (before + i + 1),
+      chunk(
+        set.sort((a, b) => a.length - b.length || byLetterOf(a, b)),
+        found.length < 12 ? 3 : 6,
+        3,
+      ).map(row),
+      { credit: "mondict" },
+    ),
+  );
+}
+const groupOrder = ["တမ်", ...LETTERS, row(VOWEL_LETTERS)];
+wordStage.groups.sort(
+  (a, b) => groupOrder.indexOf(a.name) - groupOrder.indexOf(b.name),
+);
+
 for (const letter of book.letters) {
   const texts = [
     ...new Set(proverbs.filter((p) => p.n === letter.n).map((p) => p.text)),

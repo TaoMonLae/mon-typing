@@ -135,6 +135,7 @@ export default {
   creditBook: "နူကဵုလိက် ဗီုဂလာန်မန် ရာမညသဳရိန္ဓရ။ ညးပကောံပကေဝ် Mon Thit Sa",
   creditWiki: "နူကဵု ဝဳကဳပဳဒဳယာမန် · CC BY-SA 4.0",
   creditDictionary: "နူကဵု ဝိက်ရှေန်နရဳမန် · CC BY-SA 4.0",
+  creditMondict: "မလိက်တအ်ဝွံကေတ်နၚ်နူ MonDictDB: တမ်လိက်နူ နာဲသက်လောန်ကေုာံ ကမ္မတဳမဟာဂျာရန် ရ။",
   creditKeyboard: "ကဳဗုက် ဂုဏ်အနန္တ",
   creditFont: "မအက္ခရ် ဗီုပြၚ်သုၚ်စောဲလဝ် MyanSans typeface ဂှ် အာတ်ဂွံလဝ်အခေါၚ်နူကဵု ZinBo တုဲသုၚ်စောဲလဝ်လ္တူဏအ်ရ။",
   creditMaker: "တုမန်လဴ ကၠောန်ဗဒှ်လဝ်ရောၚ်။",

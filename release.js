@@ -16,4 +16,6 @@ const LINUX_RELEASE = {
   size: "3.9 MB",
 };
 
+const LESSONS_IN_RELEASES = 421;
+
 page.dataset.release = MAC_RELEASE.file ? "out" : "soon";

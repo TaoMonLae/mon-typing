@@ -1,4 +1,4 @@
-MON WORDING FOR MON TYPING: 181 LABELS
+MON WORDING FOR MON TYPING: 182 LABELS
 
 Type the Mon after "Mon:" and save this file.
 Keep the words in { } as they are. The app puts a number or name there.
@@ -763,3 +763,7 @@ Mon: မခတိုဟ်လဝ်တုဲတုဲ ဟၟဲကဵုတၚ�
 181. noSlips
 English: No mistakes in this game.
 Mon: ပ္ဍဲကဵုပေါဲပြိုၚ်ဏအ်မွဲမဟွံဗၠေတ်ရ။
+
+182. creditMondict
+English: From MonDictDB: the dictionaries of Nai Sac Lun and Mahajaroon’s Committee
+Mon: မလိက်တအ်ဝွံကေတ်နၚ်နူ MonDictDB: တမ်လိက်နူ နာဲသက်လောန်ကေုာံ ကမ္မတဳမဟာဂျာရန် ရ။

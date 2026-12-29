@@ -45,7 +45,7 @@ struct SettingsView: View {
                     ForEach(
                         [
                             "creditMaker", "creditFont", "creditBook", "creditWiki", "creditDictionary",
-                            "creditKeyboard",
+                            "creditMondict", "creditKeyboard",
                         ], id: \.self
                     ) { key in
                         Text(tutor.t(key)).fixedSize(horizontal: false, vertical: true)

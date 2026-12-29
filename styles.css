@@ -95,6 +95,13 @@
   --sky-label: rgb(255 255 255 / 0.86);
   --sky-button: #fff;
   --sky-button-hover: #ffe3ab;
+  --garden: #14392b;
+  --garden-image: url(images/game-garden.webp);
+  --on-garden: #f7f0df;
+  --garden-soft: #c9d3bf;
+  --garden-lift: rgb(247 240 223 / 0.16);
+  --garden-well: rgb(247 240 223 / 0.12);
+  --garden-label: rgb(9 27 20 / 0.84);
   --string: #2e121e;
   --shadow: rgb(30 26 22 / 0.18);
   --text: MyanSans, MonFallback, sans-serif;
@@ -187,6 +194,8 @@
   --sky-label: rgb(16 26 52 / 0.86);
   --sky-button: #2c3c5e;
   --sky-button-hover: #3b4e77;
+  --garden: #091a17;
+  --garden-image: url(images/game-garden-dark.webp);
   --string: #f3ddbb;
   --shadow: rgb(0 0 0 / 0.5);
   color-scheme: dark;
@@ -329,7 +338,8 @@ button {
   touch-action: manipulation;
 }
 .finger-LP,
-.finger-RP {
+.finger-RP,
+.key.with-shift {
   --face: var(--little);
   --edge: var(--little-edge);
 }
@@ -354,6 +364,11 @@ button {
 .finger-TH {
   --face: var(--space-key);
   --edge: var(--space-edge);
+}
+.key.dimmed {
+  --face: var(--quiet-key);
+  --edge: var(--quiet-edge);
+  color: var(--muted);
 }
 .key.active {
   --face: var(--cue);

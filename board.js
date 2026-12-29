@@ -85,13 +85,26 @@ function buildBoard(onPress) {
 }
 
 function drawKey({ node, code, side }, state) {
-  const { layout, next, wrongCode, wrongGlyph, upper, showUpper } = state;
+  const { layout, next, wrongCode, wrongGlyph, upper, showUpper, choices } =
+    state;
   const finger = fingerOf(next.code);
   const shiftNeeded = next.shifted && side && side !== finger[0];
   const active = code === next.code || shiftNeeded;
   const miss = code === wrongCode;
   node.classList.toggle("active", active || (upper && code === "Shift"));
   node.classList.toggle("miss", miss);
+  const mine = choices && choices.filter((key) => key.code === code);
+  const usesShift =
+    choices && code === "Shift" && choices.some((key) => key.shifted);
+  const dimmed =
+    choices &&
+    !mine.length &&
+    !usesShift &&
+    !active &&
+    !miss &&
+    code !== "Backspace";
+  node.classList.toggle("dimmed", !!dimmed);
+  node.classList.toggle("with-shift", !!usesShift);
   const pair = layouts[layout][code];
   if (!pair || code === "Space") {
     const label = KEY_LABELS[code] || state.spaceLabel;
@@ -99,13 +112,15 @@ function drawKey({ node, code, side }, state) {
     node.setAttribute("aria-label", label);
     return;
   }
-  const shifted = upper || (code === next.code && next.shifted);
+  const onlyShifted = mine?.length && mine.every((key) => key.shifted);
+  const shifted =
+    upper || onlyShifted || (code === next.code && next.shifted);
   const glyph = miss ? wrongGlyph : pair[Number(shifted)];
-  const showSecond = showUpper && !upper && !active && !miss;
+  const showSecond = showUpper && !upper && !active && !miss && !dimmed;
   node.replaceChildren(
     el("span", { class: "key-name" }, keyName(code)),
     mon(glyph, { class: "key-glyph" }),
-    showSecond ? mon(pair[1], { class: "key-upper" }) : "",
+    showSecond ? mon(pair[Number(!shifted)], { class: "key-upper" }) : "",
   );
   node.setAttribute("aria-label", `${keyName(code)} ${glyph}`);
 }

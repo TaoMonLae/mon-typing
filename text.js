@@ -102,11 +102,29 @@ const TEXT = {
     balloons: "Balloons",
     stack: "Stack",
     balloonsNote: "Pop the letters before they fly away. Helps you find each key.",
+    build: "Build the word",
     stackNote: "Type words before the pile gets too high. Builds your speed.",
+    buildNote:
+      "Put the parts of a Mon word in order. Teaches which key comes first.",
     balloonsHow:
       "Type what is on a balloon to pop it before it flies away. Any balloon, in any order.",
     stackHow:
       "Type the word at the bottom to take it off the pile. New words keep landing on top, faster and faster.",
+    buildHow:
+      "Each key puts one part of the word in its place. Find the right order.",
+    stacked: "Stacked letters",
+    showMe: "Show me",
+    rightFirstTime: "right first time",
+    wordPosition: (word, count) => `Word ${word} of ${count}`,
+    whichFirst: "Which part comes first?",
+    whatNext: "What comes next?",
+    goesUnder: "Now the letter that goes under.",
+    wrongOrder: ({ typed, wanted, name, shifted }) => {
+      const action = shifted ? "Hold Shift, then press" : "Press";
+      return `${wanted} comes before ${typed}. ${action} ${name}.`;
+    },
+    buildFull: "The stone is finished",
+    orderMissed: "Not right the first time, and the order to type them",
     play: "Play",
     playAgain: "Play again",
     level: "Level",
@@ -307,6 +325,7 @@ const TEXT = {
     games: "ဝေၚ်ပြိုၚ်",
     balloons: "ဗဝ်",
     stack: "ထပ်သ္ၚိ",
+    build: "ဗ္ဂပ်မလိက်",
     balloonsNote:
       "ကၠာဗဝ်ဟွံဂွံ ပဝ်တိုန်အာဂှ် ဍဵုမလိက်တုဲ ခတိုဟ်ညိ။ ကဵုလဝ်အာရီုဗၚ်မအက္ခရ်မဒးတက်ရ။",
     stackNote: "ကၠာဍေံဟွံဂွံထပ်စိုပ်သၠုၚ်ၚ်ဂှ် တက်စုတ်ပြဟ်ဟ်ညိ။ တဲသ္ဂောံမြက်။",
@@ -314,6 +333,9 @@ const TEXT = {
       "ကၠာဗဝ်ဟွံဂွံပဝ်ဗၠးတိတ်အာဂှ် တက်စုတ်မလိက်တုဲခတိုဟ်ဍေံညိ။ ဗဝ်လဵုဒှ်ဒှ် တက်ဂွံရ။",
     stackHow:
       "တက်စုတ်မလိက်သၟဝ်တအ်ဂှ်မ္ဂး ဗွဝ်မလိက်ဂှ်ကၠေံရ။ မလိက်တၟိတၟိတအ်ဂှ်ဆက်တုဲ မံက်တိုန်သိုက်က်တုဲ မြက်တိုန်ရ။",
+    stacked: "မလိက်ထပ်ဂမၠိုၚ်",
+    showMe: "ထ္ၜးကဵုအဲ",
+    wordPosition: (word, count) => `${word} / ${count}`,
     play: "ဝေၚ်",
     playAgain: "ဝေၚ်မွဲအလန်ပၠန်",
     level: "က္ဆံၚ်",

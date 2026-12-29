@@ -61,12 +61,15 @@ The website and the Mac app follow the same rules, kept in three shared files. `
 
 ### Games
 
-`practice.html#games` opens the Games page. `practice.html#balloons` and `practice.html#stack` open a game.
+`practice.html#games` opens the Games page. `practice.html#balloons`, `practice.html#stack` and `practice.html#build` open a game.
 
 - **Balloons:** type the letter, vowel or word on a balloon before it flies away. Five that get away end the game.
 - **Stack:** type words before the pile gets too high.
+- **Build the word:** put the parts of a word in typing order. Ten words, no timer.
 
-`games.js` holds the rules and takes its letters and words from the lessons. `games-page.js` and `games.css` hold the screens. Only the best score for each level is saved, in the browser and in progress files. Learners can hide the keyboard in both games.
+`games.js` holds the rules and takes its letters and words from the lessons. `games-page.js` and `games.css` hold the screens. Only the best score for each level is saved, in the browser and in progress files. Learners can hide the keyboard in every game.
+
+`word-parts.js` holds the words of Build the word and the shape of each part, taken from the lessons and from Myan Sans. After a change to the Words lessons or the font, run `pip install uharfbuzz fonttools brotli` once, then `python3 tools/build-word-parts.py`. `stone.js` draws the word on its stone.
 
 ### Lessons from pasted text
 
@@ -179,7 +182,8 @@ They are in `desktop/ui/languages/mnw.js`.
 | `robots.txt`, `sitemap.xml`, `.htaccess` | What search engines read, and the settings for the web host |
 | `offline.js`, `sw.js`, `app.webmanifest` | Working without internet, and the home screen icon |
 | `keys-page.js`, `own-page.js` | The My keys and My lessons pages |
-| `games.js`, `games-page.js`, `games.css` | Balloons, Stack and the Games page |
+| `games.js`, `games-page.js`, `games.css` | Balloons, Stack, Build the word and the Games page |
+| `word-parts.js`, `stone.js` | The words and letter shapes of Build the word, and the stone they are built on |
 | `celebration.js`, `celebration.css` | What a learner sees after a lesson: the young ဟံသာ, the stars and the letters round |
 | `mon-text.js`, `own-lessons.js` | Cleaning pasted Mon text, and saving and sharing lessons made from it |
 | `backup.js` | Saving and opening progress files on the website |

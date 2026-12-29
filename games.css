@@ -15,6 +15,13 @@
   background: var(--sky) var(--sky-image) 50% 100% / cover no-repeat;
   color: var(--game-ink);
 }
+.garden {
+  --game-ink: var(--on-garden);
+  --game-soft: var(--garden-soft);
+  --game-lift: var(--garden-lift);
+  background: var(--garden) var(--garden-image) 50% 100% / cover no-repeat;
+  color: var(--game-ink);
+}
 .cloth {
   position: absolute;
   inset: 0 auto 0 50%;
@@ -78,6 +85,11 @@
   --game-soft: var(--sky-soft);
   --game-lift: var(--sky-lift);
 }
+[data-game="build"] .strip {
+  --game-ink: var(--on-garden);
+  --game-soft: var(--garden-soft);
+  --game-lift: var(--garden-lift);
+}
 [data-game] .strip,
 [data-game] .stats b {
   color: var(--game-ink);
@@ -95,17 +107,20 @@
   color: var(--ink);
 }
 [data-game="stack"] .strip :focus-visible,
-.crimson :focus-visible {
+[data-game="build"] .strip :focus-visible,
+.crimson :focus-visible,
+.garden :focus-visible {
   outline-color: var(--trim);
 }
-[data-game="stack"] .settings :focus-visible {
+[data-game="stack"] .settings :focus-visible,
+[data-game="build"] .settings :focus-visible {
   outline-color: var(--accent);
 }
 
 .games {
   display: grid;
   flex: 1 0 auto;
-  grid-template-rows: 1fr 1fr;
+  grid-auto-rows: 1fr;
 }
 .game-band {
   position: relative;
@@ -227,6 +242,17 @@
   height: 74px;
   font-size: 36px;
   line-height: 70px;
+}
+
+.band-stone {
+  left: 46%;
+}
+.band-stone .stone {
+  position: absolute;
+  top: 14px;
+  left: 0;
+  width: 94%;
+  height: calc(100% - 28px);
 }
 
 .game {
@@ -585,6 +611,139 @@
   color: var(--crimson-soft);
 }
 
+.build-field {
+  position: absolute;
+  inset: 18px 112px 14px 324px;
+}
+.stone {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.stone .carved {
+  fill: #978c7b;
+}
+.part {
+  transition: translate 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.part rect {
+  fill: #2c2927;
+  stroke: #7b7062;
+  stroke-width: 2;
+}
+.part path {
+  fill: #f2e7cf;
+  transform: var(--rest);
+}
+.part.lifted {
+  translate: 0 -8px;
+}
+.part.lifted rect {
+  stroke: #ffc24a;
+  stroke-width: 3.5;
+}
+.part.lifted path {
+  fill: #ffc24a;
+}
+.part.slip rect {
+  stroke: #ff9c8f;
+  stroke-width: 3.5;
+}
+.part.placed rect {
+  fill: rgb(8 20 15 / 0.34);
+  stroke: rgb(247 240 223 / 0.12);
+}
+.part.placed path {
+  fill: #ffc24a;
+  transform: var(--home);
+  transition:
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    fill 0.25s;
+}
+.whole .part path {
+  animation: shine 0.7s 0.3s both;
+}
+.garden .game-intro,
+.garden .game-score {
+  top: 66px;
+  left: 28px;
+  width: 272px;
+  border-radius: 16px;
+  background: var(--garden-label);
+}
+.garden .game-intro {
+  align-items: stretch;
+  padding: 16px 18px;
+  text-align: left;
+}
+.garden .game-intro p {
+  text-wrap: pretty;
+}
+.garden .game-intro p:first-child {
+  font-size: 18px;
+  line-height: 1.45;
+}
+.garden .segmented {
+  flex-direction: column;
+  background: var(--garden-well);
+}
+.garden .segmented button {
+  text-align: left;
+}
+.garden .segmented [aria-pressed="true"] {
+  background: var(--on-garden);
+  color: #1e1a16;
+}
+.garden .game-best {
+  color: var(--garden-soft);
+}
+.garden .game-score {
+  padding: 8px 18px 12px;
+}
+.garden .game-score > b {
+  font-size: clamp(44px, 12cqh, 68px);
+}
+[data-game="build"] .stats .wide {
+  display: none;
+}
+.build-progress {
+  margin-top: 10px;
+  font-size: 15px;
+}
+.build-marks {
+  display: flex;
+  gap: 5px;
+  margin-bottom: 7px;
+}
+.build-marks i {
+  flex: 1;
+  height: 8px;
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 1.5px rgb(247 240 223 / 0.34);
+}
+.build-marks .done {
+  box-shadow: inset 0 0 0 1.5px #e3dac8;
+}
+.build-marks .right {
+  background: #ffc24a;
+  box-shadow: none;
+}
+.built-words {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 14px;
+  color: #e3dac8;
+  font-size: 20px;
+  line-height: 1.75;
+}
+.built-words li {
+  white-space: nowrap;
+}
+.built-words .right {
+  color: #ffc24a;
+}
+
 .game-tools {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
@@ -635,6 +794,13 @@
   background: var(--sky) var(--sky-image) 50% 100% / cover no-repeat;
   color: var(--on-sky);
 }
+[data-game="build"] .game-over {
+  background: var(--garden) var(--garden-image) 50% 100% / cover no-repeat;
+  color: var(--on-garden);
+}
+[data-game="build"] .over-soft {
+  color: var(--garden-soft);
+}
 [data-game="stack"] .over-soft {
   color: var(--crimson-soft);
 }
@@ -674,6 +840,10 @@
   background: var(--crimson-lift);
   color: var(--on-crimson);
 }
+[data-game="build"] #gameDrill {
+  background: var(--garden-lift);
+  color: var(--on-garden);
+}
 [data-game="balloons"] #gameDrill {
   background: var(--sky-lift);
   color: var(--on-sky);
@@ -689,6 +859,25 @@
   width: auto;
   height: clamp(140px, 27vh, 270px);
   margin-bottom: -10px;
+}
+.over-stone {
+  align-content: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 700px;
+  aspect-ratio: 1500 / 646;
+  gap: 0 clamp(12px, 2vw, 30px);
+  margin-bottom: 14px;
+  padding: 4% 6.5% 3%;
+  background: url(images/game-stone.webp) 0 0 / 100% 100% no-repeat;
+  font-size: clamp(17px, 2vw, 32px);
+}
+[data-game="build"] .over-side img[src*="pair"] {
+  height: clamp(110px, 20vh, 200px);
+  margin-bottom: -12px;
+}
+[data-game="build"] .over-sheet {
+  max-width: 700px;
 }
 .over-sheet {
   position: relative;
@@ -754,6 +943,37 @@
   white-space: nowrap;
 }
 
+.over-typed.in-order {
+  display: grid;
+  gap: 2px;
+}
+.in-order li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+}
+.in-order li > span {
+  min-width: 104px;
+  font-size: 25px;
+}
+.in-order kbd {
+  min-width: 34px;
+  padding: 0 7px;
+  border-radius: 7px;
+  background: var(--quiet-key);
+  box-shadow: inset 0 -3px 0 var(--quiet-edge);
+  font: inherit;
+  font-size: 19px;
+  line-height: 38px;
+  text-align: center;
+}
+
+@keyframes shine {
+  40% {
+    fill: #fff3d2;
+  }
+}
 @keyframes sway {
   from {
     rotate: -2.6deg;
@@ -792,8 +1012,13 @@
   .sway,
   .flyer img,
   .burst path,
-  .pile-words .slab {
+  .pile-words .slab,
+  .whole .part path {
     animation: none;
+  }
+  .part,
+  .part.placed path {
+    transition: none;
   }
 }
 @media (max-width: 1160px) {
@@ -817,6 +1042,15 @@
     max-width: none;
   }
 }
+@media (max-width: 1160px) and (min-width: 761px) {
+  .garden .game-intro,
+  .garden .game-score {
+    width: 220px;
+  }
+  .build-field {
+    inset: 56px 20px 14px 264px;
+  }
+}
 @media (max-width: 960px) {
   .game .hand {
     display: none;
@@ -835,7 +1069,7 @@
     display: revert;
   }
   .games {
-    grid-template-rows: auto auto;
+    grid-auto-rows: auto;
   }
   .game-band {
     align-items: flex-start;
@@ -865,6 +1099,46 @@
   }
   .band-pile .spare {
     display: none;
+  }
+  .band-stone {
+    left: 0;
+  }
+  .band-stone .stone {
+    top: 0;
+    left: 4%;
+    width: 92%;
+    height: calc(100% - 10px);
+  }
+  .stage.garden {
+    flex-basis: 260px;
+  }
+  .ready .stage.garden {
+    flex-basis: 410px;
+  }
+  .build-field {
+    inset: 58px 10px 12px;
+  }
+  .ready .build-field {
+    top: 226px;
+  }
+  .garden .game-intro {
+    top: 56px;
+    right: 10px;
+    left: 10px;
+    width: auto;
+    padding: 10px 14px;
+    text-align: center;
+  }
+  .garden .game-intro p:first-child {
+    font-size: 17px;
+  }
+  .garden .segmented {
+    flex-direction: row;
+  }
+  .garden .segmented button {
+    flex: 1 1 auto;
+    padding-inline: 8px;
+    text-align: center;
   }
   .game-crumb {
     font-size: 16px;

@@ -622,7 +622,7 @@ Mon: ထပ်သ္ၚိ
 
 146. balloonsNote
 English: Pop the letters before they fly away. Helps you find each key.
-Mon: ပံက်ခတိုဟ် မအက္ခရ် ကၠာဍေံဟွံဂွံပဝ်တိတ်အာညိ။ ကဵုလဝ်အာရီုဗၚ်မအက္ခရ်မဒှ်တက်ရ။
+Mon: ကၠာဗဝ်ဟွံဂွံ ပဝ်တိုန်အာဂှ် ဍဵုမလိက်တုဲ ခတိုဟ်ညိ။ ကဵုလဝ်အာရီုဗၚ်မအက္ခရ်မဒးတက်ရ။
 
 147. stackNote
 English: Type words before the pile gets too high. Builds your speed.

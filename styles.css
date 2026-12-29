@@ -93,6 +93,9 @@
   --sky-lift: #fff;
   --sky-well: rgb(255 255 255 / 0.55);
   --sky-label: rgb(255 255 255 / 0.86);
+  --sky-button: #fff;
+  --sky-button-hover: #ffe3ab;
+  --string: #2e121e;
   --shadow: rgb(30 26 22 / 0.18);
   --text: MyanSans, MonFallback, sans-serif;
   color-scheme: light;
@@ -182,6 +185,9 @@
   --sky-lift: rgb(253 243 222 / 0.17);
   --sky-well: rgb(16 26 52 / 0.7);
   --sky-label: rgb(16 26 52 / 0.86);
+  --sky-button: #2c3c5e;
+  --sky-button-hover: #3b4e77;
+  --string: #f3ddbb;
   --shadow: rgb(0 0 0 / 0.5);
   color-scheme: dark;
 }

@@ -38,6 +38,7 @@ let flyerX = 0;
 const balloonNodes = new Map();
 
 const isGameView = () => GAME_VIEWS.includes(view);
+const isRound = () => view === "game" && game.limit > 0;
 const isPlaying = () => game?.phase === "playing";
 const bestOf = ({ kind, level }) => gameBests[kind]?.[level] ?? 0;
 const levelOf = (kind) =>
@@ -61,12 +62,17 @@ function recentSpeed() {
 
 function openGame(kind) {
   const level = levelOf(kind);
+  startGame(kind, level, gameItems(kind, level));
+}
+
+function startGame(kind, level, items, options) {
   if (session) leaveSession();
   closeGame();
   clearSky();
-  game = newGame(kind, level, dealer(gameItems(kind, level), weakGlyphs()), {
+  game = newGame(kind, level, dealer(items, weakGlyphs()), {
     wpm: recentSpeed(),
     narrow: phone.matches,
+    ...options,
   });
   show("game");
 }
@@ -78,6 +84,10 @@ function chooseLevel(kind, level) {
 }
 
 function saveScore() {
+  if (game.limit) {
+    saveKeys();
+    return;
+  }
   game.previous = bestOf(game);
   gameBests = mergeGames(gameBests, {
     [game.kind]: { [game.level]: game.score },
@@ -88,6 +98,10 @@ function saveScore() {
 
 function finishGame(full) {
   if (game.phase !== "over") endGame(game, full);
+  if (game.limit) {
+    finishRound();
+    return;
+  }
   saveScore();
   show("gameOver");
 }
@@ -115,7 +129,8 @@ function resumeGame() {
 }
 
 function showEndedGame() {
-  if (view === "game" && game.phase === "over") show("gameOver");
+  if (view === "game" && game.phase === "over")
+    show(game.limit ? "results" : "gameOver");
 }
 
 function stopFrames() {
@@ -141,6 +156,7 @@ function onGameFrame(now) {
   }
   if (changed || target !== targetText(game)) drawGame();
   else if (game.kind === "balloons") moveBalloons();
+  if (game.limit) drawRoundTime();
   gameFrame = requestAnimationFrame(onGameFrame);
 }
 
@@ -396,7 +412,7 @@ function drawScore() {
   $("score").textContent = $("gameScoreShort").textContent = num(score);
   say($("scoreUnit"), unit);
   say($("gameUnitShort"), unit);
-  if (!best) say($("scoreBest"), "notPlayed", "");
+  if (!best || game.limit) say($("scoreBest"), "notPlayed", "");
   else if (score > best) say($("scoreBest"), "newBestScore");
   else sayValue($("scoreBest"), "best", best);
   $("gameSpeed").hidden = kind !== "stack";
@@ -407,6 +423,14 @@ function drawScore() {
 function drawIntro() {
   const { kind, level } = game;
   const best = bestOf(game);
+  const round = game.limit > 0;
+  $("gameHow").classList.toggle("round-title", round);
+  $("gameLevels").hidden = round;
+  if (round) {
+    sayValue($("gameHow"), "roundHow", secondsLeft(game));
+    say($("gameLevelBest"), "roundNote");
+    return;
+  }
   say($("gameHow"), `${kind}How`);
   $("gameLevels").replaceChildren(
     ...GAMES[kind].map((id, i) =>
@@ -429,6 +453,16 @@ function drawIntro() {
   else say($("gameLevelBest"), "notPlayed");
 }
 
+function drawRoundTime() {
+  const seconds = secondsLeft(game);
+  const text = num(seconds);
+  for (const node of document.querySelectorAll(".round-time")) {
+    if (node.lastElementChild.textContent === text) continue;
+    node.lastElementChild.textContent = text;
+    node.style.setProperty("--left", (seconds * 1000) / game.limit);
+  }
+}
+
 function drawStage() {
   const { kind, level, phase, paused, wrong } = game;
   const ready = phase === "ready";
@@ -449,10 +483,15 @@ function drawGameTools() {
   const { kind, phase, paused } = game;
   const ready = phase === "ready";
   const shown = prefs.gameKeyboard;
-  $("awayShort").hidden = kind !== "balloons";
-  $("awayCount").hidden = kind !== "balloons" || ready;
+  const round = game.limit > 0;
+  $("awayShort").hidden = kind !== "balloons" || round;
+  $("awayCount").hidden = kind !== "balloons" || ready || round;
+  $("roundTime").hidden = $("roundTimeShort").hidden = !round || ready;
+  if (round) drawRoundTime();
   $("gameScore").hidden = $("gameStats").hidden = ready;
-  $("endGame").hidden = $("pauseGame").hidden = ready;
+  say($("endGame"), round ? "stopRound" : "endGame");
+  $("endGame").hidden = ready;
+  $("pauseGame").hidden = ready || round;
   say($("pauseGame"), paused ? "resumeGame" : "pause");
   $("board").hidden = !shown;
   $("game").classList.toggle("without-keyboard", !shown);
@@ -471,9 +510,11 @@ function drawGameBar() {
   const gaming = isGameView();
   const kind = game?.kind;
   if (gaming && view !== "games") document.body.dataset.game = kind;
+  else if (view === "results" && isCelebrated(session.level))
+    document.body.dataset.game = "balloons";
   else delete document.body.dataset.game;
-  $("gameCrumb").hidden = !gaming;
-  $("lesson").hidden = gaming;
+  $("gameCrumb").hidden = !gaming || isRound();
+  $("lesson").hidden = gaming && !isRound();
   $("gameStats").hidden = view !== "game";
   $("allGames").disabled = view === "games";
   $("gameName").hidden = view === "games";
@@ -560,7 +601,7 @@ function drawGameOver() {
 }
 
 function onGameEscape() {
-  if (view === "games") backToLesson();
+  if (view === "games" || (isRound() && !isPlaying())) backToLesson();
   else if (!isPlaying()) openView("games");
   else if (game.paused) resumeGame();
   else pauseGame();

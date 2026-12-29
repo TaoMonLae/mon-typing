@@ -103,7 +103,7 @@ Follow the device until the visitor presses the switch, then remember the choice
 
 ### Games
 
-Each game has its own stage. Stack is crimson, with a red check longyi cloth behind the pile. Balloons is a morning sky over a Mon landscape, and night in dark mode. Balloons use stronger finger colours than the keys, the same in both themes. Text to type always sits on a plain key or balloon, never straight on artwork. The gold and rose ဟံသာ belong to the games, and the black engraving to the rest of the site.
+Each game has its own stage. Stack is crimson, with a red check longyi cloth behind the pile. Balloons is a morning sky over a Mon landscape, and night in dark mode. Balloons use stronger finger colours than the keys, the same in both themes. Text to type always sits on a plain key or balloon, never straight on artwork. The gold and rose ဟံသာ belong to the games and to a finished lesson, and the black engraving to the rest of the site.
 
 ## Motion
 
@@ -151,7 +151,9 @@ Rounded controls sit inside larger rounded sheets. On small screens the key corn
 - **Wrong key.** Turn the pressed key red while the right key stays black. Say what was typed and which key to press.
 - **Layout switch.** Mon Anonta and Mon A1 sit side by side above the keyboard.
 - **Keyboard.** Pair the physical letter with the Mon glyph. The active key moves down slightly. Reduced motion removes transitions.
-- **Results.** Speed is the largest number, then accuracy. Show the lesson text beside them with the missed syllables marked.
+- **Finished lesson.** Praise first, numbers second. The young ဟံသာ floats down over the Balloons sky with the lesson's letters, then dances. Pressing it makes it hop. One star is for finishing, one for the accuracy goal and one for the speed goal. A star not earned yet says how to get it. "Next lesson" is always the main button. Buttons work before the animation ends, and with reduced motion nothing moves.
+- **Letters round.** After an Alphabet, Vowels or Words lesson, 30 seconds of Balloons with up to 12 of the lesson's shortest items. Balloons that fly away come back. The round is not a best score and is not in History.
+- **Results.** Under a finished lesson, and alone after a drill or a timed test. Speed is the largest number, then accuracy. Show the lesson text beside them with the missed syllables marked.
 - **Games page.** One wide band for each game: name, what it trains, best score and Play, on the game's own background.
 - **Games.** The game has the top of the window and the keyboard stays at the bottom. The keys to press and the finger hint sit in the bar above the keyboard, between the layout switch and the buttons. "Hide keyboard" leaves only that bar and gives the game the whole window.
 - **Game over.** Score, record and Play again on the left. On the right, a sheet lists what was typed with the mistakes marked, and the ဟံသာ pair sits on top of it.

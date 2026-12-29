@@ -8,7 +8,7 @@ const FILES = ["keymaps.js", "lessons.js", "games.js"];
 const rules = runInNewContext(
   [
     ...FILES.map((name) => readFileSync(join(__dirname, "..", name), "utf8")),
-    "({ GAMES, gameItems, dealer, newGame, passTime, typeInGame, eraseInGame, endGame, targetBalloon, balloonOf, gameSpeed, roomLeft, mergeGames, gameAccuracy, itemsToPractise, layouts, findKey, keySteps, clusters })",
+    "({ GAMES, lessons, roundItems, secondsLeft, gameItems, dealer, newGame, passTime, typeInGame, eraseInGame, endGame, targetBalloon, balloonOf, gameSpeed, roomLeft, mergeGames, gameAccuracy, itemsToPractise, layouts, findKey, keySteps, clusters })",
   ].join("\n"),
   { window: {} },
 );
@@ -207,4 +207,57 @@ test("only real best scores are kept, and the better one wins", () => {
     balloons: { words: 3 },
     stack: { short: 20, long: 9 },
   });
+});
+
+const roundFor = (id, random) =>
+  rules.newGame("balloons", rules.lessons[id].stage, rules.dealer(rules.roundItems(id), [], random), { limit: 30000 });
+const lessonsWithRound = () => Object.keys(rules.lessons).filter((id) => rules.roundItems(id).length);
+
+test("every alphabet lesson has a round, and proverbs have none", () => {
+  const idsOf = (stage) => Object.keys(rules.lessons).filter((id) => rules.lessons[id].stage === stage);
+  assert.deepEqual(idsOf("alphabet").filter((id) => !rules.roundItems(id).length), []);
+  assert.deepEqual(idsOf("proverbs").filter((id) => rules.roundItems(id).length), []);
+  assert.deepEqual(plain(rules.roundItems("alphabet-1")), ["က", "ခ", "ဂ", "ဃ", "ၚ"]);
+});
+
+test("a round carries only what its lesson teaches, on both keyboards", () => {
+  for (const id of lessonsWithRound()) {
+    const text = rules.lessons[id].lines.join(" ").split(/\s+/);
+    const items = plain(rules.roundItems(id));
+    assert.ok(items.length >= 3 && items.length <= 12, id);
+    for (const item of items) {
+      assert.ok(text.includes(item), `${item} in ${id}`);
+      for (const layout of Object.keys(rules.layouts))
+        for (const glyph of item) assert.ok(rules.findKey(layout, glyph), `${glyph} in ${id} on ${layout}`);
+    }
+  }
+});
+
+test("the hinted balloon can always be typed in every round", () => {
+  for (const id of lessonsWithRound()) {
+    const game = roundFor(id);
+    for (let i = 0; i < 25; i++) {
+      const { text } = rules.targetBalloon(game);
+      assert.ok(type(game, text).popped, `${text} in ${id}`);
+      rules.passTime(game, 100);
+    }
+    assert.equal(game.mistakes, 0, id);
+  }
+});
+
+test("the second key picks between balloons that start the same", () => {
+  const game = rules.newGame("balloons", "vowels", inOrder(["ကာ", "ကိ", "ကု"]), { limit: 30000 });
+  assert.equal(rules.targetBalloon(game).text, "ကာ");
+  assert.equal(type(game, "ကု").popped.text, "ကု");
+  assert.equal(game.mistakes, 0);
+});
+
+test("a round ends after thirty seconds, however many fly away", () => {
+  const game = roundFor("alphabet-1");
+  wait(game, 29900);
+  assert.equal(game.phase, "ready");
+  assert.equal(rules.secondsLeft(game), 1);
+  wait(game, 200);
+  assert.equal(game.phase, "over");
+  assert.equal(game.away.length, 0);
 });

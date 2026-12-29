@@ -1,4 +1,4 @@
-MON WORDING FOR MON TYPING: 182 LABELS
+MON WORDING FOR MON TYPING: 192 LABELS
 
 Type the Mon after "Mon:" and save this file.
 Keep the words in { } as they are. The app puts a number or name there.
@@ -767,3 +767,46 @@ Mon: ပ္ဍဲကဵုပေါဲပြိုၚ်ဏအ်မွဲမဟ
 182. creditMondict
 English: From MonDictDB: the dictionaries of Nai Sac Lun and Mahajaroon’s Committee
 Mon: မလိက်တအ်ဝွံကေတ်နၚ်နူ MonDictDB: တမ်လိက်နူ နာဲသက်လောန်ကေုာံ ကမ္မတဳမဟာဂျာရန် ရ။
+
+
+=== After a lesson ===
+
+183. youFinished
+English: You finished!
+Mon: မၞးတက်တုဲအာယျ။
+
+184. getAccuracy
+English: Get {percent}% right
+Mon: ဒး {percent} %
+
+185. reachSpeed
+English: Reach {wpm} WPM
+Mon: စိုပ် {wpm} WPM
+
+186. popLetters
+English: Pop your letters
+Mon: ခတိုဟ် မအက္ခရ်မၞး
+
+187. roundHow
+English: Pop what you just learned in {seconds} seconds!
+Mon: ခတိုဟ်မအက္ခရ် မၞးလ္ၚတ်လဝ်တုဲတုဲ ပွိုၚ် {seconds} စက္ကစိုအ်!
+
+188. roundNote
+English: If one flies away, it comes back.
+Mon: ဍေံလောန်အာလေဝ် ဍေံကလေၚ်မံက်ကၠုၚ်ဏောၚ်။
+
+189. youPopped
+English: You popped {count}!
+Mon: မၞးခတိုဟ်ဂွံ {count} မရ။
+
+190. popAgain
+English: Pop them again
+Mon: ခတိုဟ်မွဲအလန်ပၠန်ဟာ။
+
+191. stopRound
+English: Stop
+Mon: ဒေါံ
+
+192. howItWent
+English: How it went
+Mon: သရောပ်ဗွဲခ္ဍန်

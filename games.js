@@ -5,6 +5,13 @@ const GAMES = {
 const STACK_KEYS = { short: [2, 4], medium: [5, 6], long: [7, 11] };
 const BALLOON_KEYS = { alphabet: [1, 1], vowels: [2, 3], words: [2, 4] };
 const LETTERS_ONLY = /^[က-အဣ-ဪါ-ှၐ-ၠ]+$/u;
+const ROUND_STAGES = ["alphabet", "vowels", "words"];
+const ROUND_ITEM = /^([က-အဣ-ဪါ-ှၐ-ၠ]+|[၀-၉]+)$/u;
+const ROUND_KEYS = [1, 6];
+const ROUND_CLUSTERS = 3;
+const ROUND_ITEMS = 12;
+const FEWEST_ROUND_ITEMS = 3;
+const ROUND_TIME = 30000;
 const FASTER = 0.93;
 const SCORE_PER_STEP = 10;
 const MOST_SCORE = 9999;
@@ -35,6 +42,9 @@ const FIRST_SEATS = [
 
 const isInRange = (item, [fewest, most]) =>
   item.length >= fewest && item.length <= most;
+const itemsIn = (ids) => [
+  ...new Set(ids.flatMap((id) => lessons[id].lines.join(" ").split(/\s+/))),
+];
 const quickerAt = (score) => FASTER ** Math.floor(score / SCORE_PER_STEP);
 
 function gameItems(kind, level) {
@@ -43,15 +53,26 @@ function gameItems(kind, level) {
   const ids = stages
     .find(({ id }) => id === stageId)
     .groups.flatMap((group) => group.lessons);
-  const items = new Set(
-    ids.flatMap((id) => lessons[id].lines.join(" ").split(/\s+/)),
-  );
-  return [...items].filter(
+  return itemsIn(ids).filter(
     (item) =>
       LETTERS_ONLY.test(item) &&
       isInRange(item, range) &&
       (level !== "vowels" || clusters(item).length === 1),
   );
+}
+
+function roundItems(lessonId) {
+  if (!ROUND_STAGES.includes(lessons[lessonId]?.stage)) return [];
+  const items = itemsIn([lessonId])
+    .filter(
+      (item) =>
+        ROUND_ITEM.test(item) &&
+        isInRange(item, ROUND_KEYS) &&
+        clusters(item).length <= ROUND_CLUSTERS,
+    )
+    .sort((a, b) => a.length - b.length)
+    .slice(0, ROUND_ITEMS);
+  return items.length < FEWEST_ROUND_ITEMS ? [] : items;
 }
 
 function dealer(items, weak = [], random = Math.random) {
@@ -74,12 +95,13 @@ const keyTimeFor = (wpm) =>
       )
     : FIRST_KEY_TIME;
 
-function newGame(kind, level, deal, { wpm = 0, narrow = false } = {}) {
+function newGame(kind, level, deal, { wpm = 0, narrow = false, limit = 0 } = {}) {
   const game = {
     kind,
     level,
     deal,
     narrow,
+    limit,
     keyTime: keyTimeFor(wpm),
     phase: "ready",
     paused: false,
@@ -117,6 +139,9 @@ function addWord(game) {
   );
 }
 
+const secondsLeft = ({ limit, ms }) =>
+  Math.max(0, Math.ceil((limit - ms) / 1000));
+
 const roomLeft = (game) => MOST_WAITING - (game.words.length - 1);
 
 function growStack(game, ms) {
@@ -143,8 +168,12 @@ function freeLane(game) {
 }
 
 function launch(game, seat) {
+  const clashes = (one, other) =>
+    game.limit ? one === other : one[0] === other[0];
   const text = game.deal((item) =>
-    game.flying.some((balloon) => !balloon.gone && balloon.text[0] === item[0]),
+    game.flying.some(
+      (balloon) => !balloon.gone && clashes(balloon.text, item),
+    ),
   );
   if (!text) return;
   const { x, height } = seat ?? { x: freeLane(game), height: 0 };
@@ -165,7 +194,7 @@ function liftBalloons(game, ms) {
   );
   for (const balloon of escaped) {
     balloon.gone = true;
-    game.away.push(balloon.text);
+    if (!game.limit) game.away.push(balloon.text);
     if (balloon.id === game.locked) letGo(game);
   }
   const before = game.flying.length;
@@ -189,6 +218,10 @@ function passTime(game, elapsed) {
   if (game.phase === "over") return false;
   const ms = Math.max(0, elapsed);
   game.ms += ms;
+  if (game.limit && game.ms >= game.limit) {
+    endGame(game, true);
+    return true;
+  }
   return game.kind === "stack" ? growStack(game, ms) : liftBalloons(game, ms);
 }
 
@@ -219,7 +252,10 @@ const targetText = (game) =>
 function balloonFor(game, glyph) {
   if (game.locked !== null) {
     const locked = targetBalloon(game);
-    return locked.text.startsWith(glyph, game.pos) ? locked : null;
+    const typed = locked.text.slice(0, game.pos) + glyph;
+    return [locked, ...balloonsInPlay(game)].find(({ text }) =>
+      text.startsWith(typed),
+    );
   }
   return balloonsInPlay(game).find(({ text }) => text.startsWith(glyph));
 }

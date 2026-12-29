@@ -180,6 +180,7 @@ They are in `desktop/ui/languages/mnw.js`.
 | `offline.js`, `sw.js`, `app.webmanifest` | Working without internet, and the home screen icon |
 | `keys-page.js`, `own-page.js` | The My keys and My lessons pages |
 | `games.js`, `games-page.js`, `games.css` | Balloons, Stack and the Games page |
+| `celebration.js`, `celebration.css` | What a learner sees after a lesson: the young ဟံသာ, the stars and the letters round |
 | `mon-text.js`, `own-lessons.js` | Cleaning pasted Mon text, and saving and sharing lessons made from it |
 | `backup.js` | Saving and opening progress files on the website |
 | `lessons.js`, `keymaps.js`, `goals.js`, `key-stats.js`, `timed-test.js`, `progress-file.js` | The lessons, keyboard layouts, rules and progress file format both versions share |

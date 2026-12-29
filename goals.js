@@ -8,5 +8,11 @@ const GOALS = {
   articles: { wpm: 25, accuracy: 95 },
 };
 
+const starsFor = (goal, { wpm, accuracy }) => [
+  { key: "finished", earned: true },
+  { key: "accuracy", earned: accuracy >= goal.accuracy },
+  { key: "speed", earned: wpm >= goal.wpm },
+];
+
 const reachesGoal = (goal, { wpm, accuracy }) =>
   wpm >= goal.wpm && accuracy >= goal.accuracy;

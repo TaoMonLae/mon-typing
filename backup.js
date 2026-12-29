@@ -34,7 +34,8 @@ const toProgress = ({ wpm, accuracy, met }) => ({
 });
 
 function packProgress(here) {
-  const { prefs, progress, saves, rows, badges, keys, tests, own } = here;
+  const { prefs, progress, saves, rows, badges, keys, tests, own, games } =
+    here;
   return writeProgressFile({
     lesson: prefs.lesson,
     settings: mapValues(SHARED_SETTINGS, (name) => prefs[name]),
@@ -44,6 +45,7 @@ function packProgress(here) {
     websiteSessions: saves,
     keys,
     tests,
+    games,
     ownLessons: own,
   });
 }
@@ -67,6 +69,7 @@ function unpackProgress(contents, here) {
   const { prefs, progress, saves, rows, badges } = here;
   const keys = mergeKeys(here.keys, file.keys);
   const tests = mergeTests(here.tests, file.tests);
+  const games = mergeGames(here.games, file.games);
   const own = mergeOwnLessons(here.own, file.ownLessons);
   registerOwnLessons(own);
   const fresh = !Object.keys(progress).length && !rows.length;
@@ -94,6 +97,7 @@ function unpackProgress(contents, here) {
     own,
     keys,
     tests,
+    games,
     badges: {
       ...badges,
       ...Object.fromEntries(
@@ -107,7 +111,10 @@ function unpackProgress(contents, here) {
       results: results.filter(({ at, lesson }) => !times.has(`${at} ${lesson}`))
         .length,
       own: own.length - here.own.length,
-      scores: !isSame(keys, here.keys) || !isSame(tests, here.tests),
+      scores:
+        !isSame(keys, here.keys) ||
+        !isSame(tests, here.tests) ||
+        !isSame(games, mergeGames({}, here.games)),
     },
   };
 }

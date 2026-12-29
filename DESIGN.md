@@ -101,7 +101,13 @@ Dark uses the same colours as the Mac app. The amber surfaces turn near-black, t
 
 Follow the device until the visitor presses the switch, then remember the choice. Name the next key as "highlighted", not "black".
 
+### Games
+
+Each game has its own stage. Stack is crimson, with a red check longyi cloth behind the pile. Balloons is a morning sky over a Mon landscape, and night in dark mode. Balloons use stronger finger colours than the keys, the same in both themes. Text to type always sits on a plain key or balloon, never straight on artwork. The gold and rose ဟံသာ belong to the games, and the black engraving to the rest of the site.
+
 ## Motion
+
+**Games move, because the movement is the game.** Balloons rise and sway, the ဟံသာ flies to each popped balloon, and new words land on the pile. Nothing moves until the first key. With reduced motion, balloons climb in small steps and nothing sways, bursts or bounces.
 
 **Scrolling types.** On the landing page, the Mon lines type themselves as the visitor scrolls, with the same highlight the tutor uses. "The consonant comes first" stays in place while its five keys go down one by one, so ေ is seen moving to the front. Everything follows the scroll position both ways, and nothing runs by itself.
 
@@ -146,6 +152,9 @@ Rounded controls sit inside larger rounded sheets. On small screens the key corn
 - **Layout switch.** Mon Anonta and Mon A1 sit side by side above the keyboard.
 - **Keyboard.** Pair the physical letter with the Mon glyph. The active key moves down slightly. Reduced motion removes transitions.
 - **Results.** Speed is the largest number, then accuracy. Show the lesson text beside them with the missed syllables marked.
+- **Games page.** One wide band for each game: name, what it trains, best score and Play, on the game's own background.
+- **Games.** The game has the top of the window and the keyboard stays at the bottom. The keys to press and the finger hint sit in the bar above the keyboard, between the layout switch and the buttons. "Hide keyboard" leaves only that bar and gives the game the whole window.
+- **Game over.** Score, record and Play again on the left. On the right, a sheet lists what was typed with the mistakes marked, and the ဟံသာ pair sits on top of it.
 - **History.** Badges, one chart for speed and one for accuracy, then the last 50 results.
 - **Download count.** Show the total as keys, one for each digit, in the colour of the finger that types it and with the Mon digit in the corner. The keys go down one by one when they come into view, and the last one goes down again after a download. Never show a made-up number.
 

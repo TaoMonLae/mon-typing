@@ -7,6 +7,7 @@ const STORAGE = {
   keys: "mon_keys",
   tests: "mon_tests",
   own: "mon_own_lessons",
+  games: "mon_games",
   backup: "mon_backup",
   oldSound: "soundOn",
   theme: THEME_KEY,

@@ -1,4 +1,4 @@
-MON WORDING FOR MON TYPING: 142 LABELS
+MON WORDING FOR MON TYPING: 181 LABELS
 
 Type the Mon after "Mon:" and save this file.
 Keep the words in { } as they are. The app puts a number or name there.
@@ -604,3 +604,162 @@ Mon: ရုဲခန်လ္ၚတ်မွဲ။ လၟုဟ် : {name}
 142. lineLabel
 English: Line {line}, done
 Mon: တုဲဒှ် {line} ပၞောန်
+
+
+=== Games ===
+
+143. games
+English: Games
+Mon: 
+
+144. balloons
+English: Balloons
+Mon: 
+
+145. stack
+English: Stack
+Mon: 
+
+146. balloonsNote
+English: Pop the letters before they fly away. Helps you find each key.
+Mon: 
+
+147. stackNote
+English: Type words before the pile gets too high. Builds your speed.
+Mon: 
+
+148. balloonsHow
+English: Type what is on a balloon to pop it before it flies away. Any balloon, in any order.
+Mon: 
+
+149. stackHow
+English: Type the word at the bottom to take it off the pile. New words keep landing on top, faster and faster.
+Mon: 
+
+150. play
+English: Play
+Mon: 
+
+151. playAgain
+English: Play again
+Mon: 
+
+152. level
+English: Level
+Mon: 
+
+153. short
+English: Short
+Mon: 
+
+154. medium
+English: Medium
+Mon: 
+
+155. long
+English: Long
+Mon: 
+
+156. best
+English: Best {score}
+Mon: 
+
+157. levelBest
+English: Your best here: {score}
+Mon: 
+
+158. notPlayed
+English: Not played yet
+Mon: 
+
+159. newBestScore
+English: New best
+Mon: 
+
+160. popped
+English: popped
+Mon: 
+
+161. words
+English: words
+Mon: 
+
+162. word
+English: word
+Mon: 
+
+163. gotAway
+English: {count} of {most} got away
+Mon: 
+
+164. gotAwayShort
+English: {count} got away
+Mon: 
+
+165. pileLimit
+English: The game ends at this line
+Mon: 
+
+166. pileRoom
+English: Room for {count} more
+Mon: 
+
+167. pileNoRoom
+English: No room left
+Mon: 
+
+168. endGame
+English: End game
+Mon: 
+
+169. resumeGame
+English: Resume
+Mon: 
+
+170. noBalloon
+English: No balloon has {typed}. Press {key} for {wanted}.
+Mon: 
+
+171. balloonsFull
+English: Five balloons got away
+Mon: 
+
+172. stackFull
+English: The pile is full
+Mon: 
+
+173. gameEnded
+English: You ended the game
+Mon: 
+
+174. firstScore
+English: This is your first score here.
+Mon: 
+
+175. beatScore
+English: New best. It was {score}.
+Mon: 
+
+176. bestScore
+English: Your best here is {score}.
+Mon: 
+
+177. awayKeys
+English: The ones that got away, and their keys
+Mon: 
+
+178. noneAway
+English: None got away
+Mon: 
+
+179. poppedMissed
+English: Popped, with your slips marked
+Mon: 
+
+180. poppedClean
+English: Popped, with no slips
+Mon: 
+
+181. noSlips
+English: No mistakes in this game.
+Mon: 

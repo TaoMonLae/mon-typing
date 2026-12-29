@@ -15,7 +15,17 @@ const DRILL_REPEATS = 5;
 const HISTORY_ROWS = 50;
 const REMIND_AFTER = 10;
 const LARGEST_FILE = 5_000_000;
-const VIEWS = ["practice", "lessons", "results", "history", "keys", "own"];
+const VIEWS = [
+  "practice",
+  "lessons",
+  "results",
+  "history",
+  "keys",
+  "own",
+  "games",
+  "game",
+  "gameOver",
+];
 const BADGES = {
   first_complete: "firstLesson",
   acc_100: "perfect",
@@ -31,6 +41,7 @@ const prefs = {
   shuffle: false,
   upper: true,
   lineKeyboard: true,
+  gameKeyboard: true,
   testMinutes: TEST_MINUTES[0],
   testSource: TEST_SOURCES[0],
   passageKeyboard: onTouch(),
@@ -119,7 +130,8 @@ const isRunningTest = () => isTest() && started !== null;
 const timeLeft = () => Math.max(0, session.limit - elapsed());
 const layoutTallies = () => (keyTallies[prefs.layout] ??= {});
 const settingsOpen = () => !$("settings").hidden;
-const isTyping = () => view === "practice" && !settingsOpen();
+const isTyping = () =>
+  ["practice", "game"].includes(view) && !settingsOpen();
 const lineAt = (index) => lessons[session.level].lines[session.order[index]];
 
 function saveSettings() {
@@ -194,8 +206,10 @@ function goToLine(index) {
   drawPractice();
 }
 
-function show(name, focusHeading = name !== "practice") {
+function show(name, focusHeading = !["practice", "game"].includes(name)) {
+  if (view === "game" && name !== "game") closeGame();
   view = name;
+  $(name === "game" ? "gameTray" : "practiceTray").append($("board"));
   for (const id of VIEWS) $(id).hidden = id !== name;
   $("settings").hidden = true;
   drawAll();
@@ -236,6 +250,7 @@ function countDone(stage) {
 
 function activePlace() {
   if (view === "keys" || view === OWN) return view;
+  if (isGameView()) return "games";
   if (view === "lessons") return shelfId;
   return isTest() && view !== "history" ? TEST : lessons[prefs.lesson].stage;
 }
@@ -256,6 +271,7 @@ function drawTools(container) {
     tool(OWN, "myLessons", () => openView(OWN)),
     tool("keys", "myKeys", () => openView("keys")),
     tool(TEST, "timedTest", openTest),
+    tool("games", "games", () => openView("games")),
   );
 }
 
@@ -454,16 +470,16 @@ function nextKey() {
   return findKey(prefs.layout, steps[session.pos].glyph);
 }
 
-function drawSequence() {
-  const { from, to } = syllableAt(text, session.pos);
-  $("sequence").replaceChildren(
-    ...steps.slice(from, to).map(({ glyph }, i) => {
+function drawKeySequence(node, line, pos) {
+  const { from, to } = syllableAt(line, pos);
+  node.replaceChildren(
+    ...keySteps(line).slice(from, to).map(({ glyph }, i) => {
       const { code, shifted } = findKey(prefs.layout, glyph);
       const at = from + i;
       const name = code === "Space" ? t("space") : keyName(code);
       return el(
         "kbd",
-        { class: at === session.pos ? "now" : at < session.pos ? "done" : null },
+        { class: at === pos ? "now" : at < pos ? "done" : null },
         shiftName(name, shifted),
         glyph === " " ? "" : mon(glyph),
       );
@@ -527,6 +543,8 @@ function drawTray() {
   });
 }
 
+const drawKeys = () => (view === "game" ? drawGameKeys() : drawTray());
+
 function fitPrompt() {
   const { classList } = $("prompt");
   let size = PROMPT_SIZES.findIndex(({ length }) => text.length <= length);
@@ -546,7 +564,7 @@ function drawPractice() {
   drawStrip();
   drawTestBar();
   drawPrompt();
-  drawSequence();
+  drawKeySequence($("sequence"), text, session.pos);
   drawHint();
   drawCredit();
   drawTray();
@@ -854,6 +872,7 @@ const everything = () => ({
   keys: keyTallies,
   tests: testBests,
   own: ownLessons,
+  games: gameBests,
 });
 
 async function saveProgressFile() {
@@ -873,6 +892,8 @@ function addProgress(contents) {
   replaceAll(testBests, merged.tests);
   historyRows = merged.rows;
   ownLessons = merged.own;
+  gameBests = merged.games;
+  write(STORAGE.games, gameBests);
   saveSettings();
   write(STORAGE.own, ownLessons);
   write(STORAGE.keys, keyTallies);
@@ -1010,23 +1031,31 @@ function drawAll() {
   if (view === "history") drawHistory();
   if (view === "keys") drawKeysPage(prefs.layout, layoutTallies());
   if (view === OWN) drawOwnPage();
+  drawGameBar();
+  if (view === "games") drawGamesPage();
+  if (view === "game") drawGame();
+  if (view === "gameOver") drawGameOver();
 }
 
 let audioContext;
-function tick(correct) {
+function sound(from, to = from) {
   if (!prefs.audio || !window.AudioContext) return;
   audioContext ??= new AudioContext();
   if (audioContext.state !== "running") audioContext.resume();
   const now = audioContext.currentTime;
   const note = audioContext.createOscillator();
   const gain = audioContext.createGain();
-  note.frequency.value = correct ? 670 : 190;
+  note.frequency.setValueAtTime(from, now);
+  note.frequency.exponentialRampToValueAtTime(to, now + 0.09);
   gain.gain.setValueAtTime(0.055, now);
   gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.12);
   note.connect(gain).connect(audioContext.destination);
   note.start();
   note.stop(now + 0.12);
 }
+
+const tick = (correct) => sound(correct ? 670 : 190);
+const popSound = () => sound(760, 130);
 
 function finishLine() {
   session.done += session.pos;
@@ -1062,6 +1091,10 @@ function erase() {
 
 function press(code, shifted) {
   if (!isTyping()) return;
+  if (view === "game") {
+    pressInGame(code, shifted);
+    return;
+  }
   if (code === "Shift") {
     latched = !latched;
     drawTray();
@@ -1128,7 +1161,8 @@ function toggleSettings() {
   }
   if (isRunningTest()) finishTest();
   leaveSession();
-  drawPractice();
+  if (view === "game") pauseGame();
+  else drawPractice();
   $("settings").hidden = false;
   $("openSettings").setAttribute("aria-expanded", "true");
 }
@@ -1137,7 +1171,8 @@ function onEscape() {
   if (settingsOpen()) {
     closeSettings();
     $("openSettings").focus();
-  } else if (["lessons", "history", "keys", OWN].includes(view)) backToLesson();
+  } else if (isGameView()) onGameEscape();
+  else if (["lessons", "history", "keys", OWN].includes(view)) backToLesson();
   else if (view === "practice") (paused ? resume : pause)();
 }
 
@@ -1158,6 +1193,7 @@ function startKeyDrill() {
 
 function startOver() {
   window.removeEventListener("pagehide", leaveSession);
+  window.removeEventListener("pagehide", closeGame);
   window.location.reload();
 }
 
@@ -1173,7 +1209,10 @@ function followOtherTab({ key, newValue }) {
   else if (key === STORAGE.history) historyRows = savedHistory();
   else if (key === STORAGE.keys) replaceAll(keyTallies, savedKeys());
   else if (key === STORAGE.tests) replaceAll(testBests, savedTests());
-  else if (key === STORAGE.own)
+  else if (key === STORAGE.games) {
+    gameBests = mergeGames({}, read(STORAGE.games, {}));
+    drawAll();
+  } else if (key === STORAGE.own)
     useOwnLessons(mergeOwnLessons([], read(STORAGE.own, [])));
   else if (key === STORAGE.progress) {
     replaceAll(progress, read(STORAGE.progress, {}));
@@ -1187,7 +1226,10 @@ function openHash() {
   if (id.startsWith(SHARE_MARK)) {
     if (!session) openLesson(prefs.lesson);
     openSharedLesson(id.slice(SHARE_MARK.length));
-  } else if (["history", "keys", OWN].includes(id)) {
+  } else if (Object.hasOwn(GAMES, id)) {
+    if (!session) openLesson(prefs.lesson);
+    openGame(id);
+  } else if (["history", "keys", "games", OWN].includes(id)) {
     if (!session) openLesson(prefs.lesson);
     openView(id);
   } else if (id === TEST) openTest();
@@ -1214,7 +1256,7 @@ document.addEventListener("keydown", (event) => {
   if (event.key === "Shift") {
     if (event.repeat) return;
     shift = true;
-    drawTray();
+    drawKeys();
     return;
   }
   const control = event.target.closest?.("button,a");
@@ -1229,7 +1271,7 @@ document.addEventListener("keydown", (event) => {
 document.addEventListener("keyup", (event) => {
   if (event.key !== "Shift") return;
   shift = false;
-  if (isTyping()) drawTray();
+  if (isTyping()) drawKeys();
 });
 document.addEventListener("click", (event) => {
   const inSettings = event.target.closest("#settings, #openSettings");
@@ -1238,10 +1280,12 @@ document.addEventListener("click", (event) => {
 });
 window.addEventListener("blur", () => {
   shift = false;
+  if (view === "game") pauseGame();
   if (started !== null) pause();
-  else if (isTyping()) drawTray();
+  else if (isTyping()) drawKeys();
 });
 window.addEventListener("pagehide", leaveSession);
+window.addEventListener("pagehide", closeGame);
 window.addEventListener("pageshow", ({ persisted }) => {
   if (persisted && !read(STORAGE.sessions, null)) startOver();
 });
@@ -1291,6 +1335,7 @@ for (const group of document.querySelectorAll(".layouts"))
     if (!target.value) return;
     prefs.layout = target.value;
     wrong = null;
+    if (view === "game") game.wrong = null;
     saveSettings();
     drawAll();
   };

@@ -7,7 +7,7 @@ web
 Mon learners using a physical keyboard or tapping keys. The native Mac app pairs Mon and English for navigation and finger guidance, with single-language options in Settings. Learners start with the keyboard visible.
 
 ## Product Purpose
-Learn to type Mon step by step, review mistakes and track progress locally. The course runs in order: alphabet, vowels, words, proverbs, sentences, paragraphs, articles.
+Learn to type Mon step by step, review mistakes, play typing games and track progress locally. The course runs in order: alphabet, vowels, words, proverbs, sentences, paragraphs, articles.
 
 ## Pages
 Landing page, online tutor, Download, About, Terms and conditions, Privacy. Run by Tao Mon Lae and hosted on Hostinger. If the tutor ever stores something new, or the site adds a third-party service, update the Privacy page in the same change.

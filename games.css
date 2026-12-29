@@ -320,15 +320,15 @@
 }
 
 .balloon-field {
-  --size: clamp(60px, 19cqh, 128px);
+  --size: clamp(60px, min(19cqh, 24cqw), 128px);
   position: absolute;
   inset: 0;
 }
 .vowels .balloon-field {
-  --size: clamp(64px, 20cqh, 134px);
+  --size: clamp(64px, min(20cqh, 24cqw), 134px);
 }
 .words .balloon-field {
-  --size: clamp(78px, 23cqh, 150px);
+  --size: clamp(78px, min(23cqh, 24cqw), 150px);
 }
 .flying,
 .flyer,
@@ -395,7 +395,7 @@
   --letter: 0.33;
 }
 .small {
-  --letter: 0.27;
+  --letter: 0.25;
 }
 .carried .typed {
   color: #542600;

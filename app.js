@@ -89,7 +89,9 @@ const wholeWords = (content) =>
     .map((word) => (word === " " ? word : el("span", { class: "word" }, word)));
 
 function say(node, key, content = t(key)) {
-  node.lang = languageOf(key);
+  const language = languageOf(key);
+  if (node.lang === language && node.textContent === content) return;
+  node.lang = language;
   if (node.lang === "mnw" && node.matches("h1, h2, p"))
     node.replaceChildren(...wholeWords(content));
   else node.textContent = content;
@@ -129,6 +131,8 @@ const isTest = () => session?.level === TEST;
 const isRunningTest = () => isTest() && started !== null;
 const timeLeft = () => Math.max(0, session.limit - elapsed());
 const layoutTallies = () => (keyTallies[prefs.layout] ??= {});
+const weakGlyphs = () =>
+  weakestKeys(layoutTallies()).map(({ glyph }) => glyph);
 const settingsOpen = () => !$("settings").hidden;
 const isTyping = () =>
   ["practice", "game"].includes(view) && !settingsOpen();
@@ -523,6 +527,16 @@ function drawCredit() {
 const keyboardPreference = () =>
   isContinuous(session.level) ? "passageKeyboard" : "lineKeyboard";
 
+const boardState = (next, slip) => ({
+  layout: prefs.layout,
+  next,
+  wrongCode: slip?.code,
+  wrongGlyph: slip?.glyph,
+  upper: upperCase(),
+  showUpper: prefs.upper,
+  spaceLabel: t("space"),
+});
+
 function drawTray() {
   const shown = prefs[keyboardPreference()];
   $("board").hidden = !shown;
@@ -532,15 +546,7 @@ function drawTray() {
   $("restart").hidden = isTest();
   $("pause").hidden = isTest() && !isRunningTest();
   say($("pause"), isTest() ? "stopTest" : paused ? "resume" : "pause");
-  drawBoard({
-    layout: prefs.layout,
-    next: nextKey(),
-    wrongCode: wrong?.code,
-    wrongGlyph: wrong?.glyph,
-    upper: upperCase(),
-    showUpper: prefs.upper,
-    spaceLabel: t("space"),
-  });
+  drawBoard(boardState(nextKey(), wrong));
 }
 
 const drawKeys = () => (view === "game" ? drawGameKeys() : drawTray());
@@ -1176,9 +1182,9 @@ function onEscape() {
   else if (view === "practice") (paused ? resume : pause)();
 }
 
-function startDrill() {
+function startDrill(words) {
   prepareDrill(
-    missedWords(session)
+    words
       .slice(0, DRILL_WORDS)
       .map((word) => Array(DRILL_REPEATS).fill(word).join(" ")),
   );
@@ -1186,10 +1192,12 @@ function startDrill() {
 }
 
 function startKeyDrill() {
-  const weak = weakestKeys(layoutTallies()).map(({ glyph }) => glyph);
-  prepareDrill(keyDrill(weak, vocabulary()));
+  prepareDrill(keyDrill(weakGlyphs(), vocabulary()));
   openLesson(PRACTICE, true);
 }
+
+const nothingSaved = () =>
+  !read(STORAGE.sessions, null) && !read(STORAGE.games, null);
 
 function startOver() {
   window.removeEventListener("pagehide", leaveSession);
@@ -1287,7 +1295,9 @@ window.addEventListener("blur", () => {
 window.addEventListener("pagehide", leaveSession);
 window.addEventListener("pagehide", closeGame);
 window.addEventListener("pageshow", ({ persisted }) => {
-  if (persisted && !read(STORAGE.sessions, null)) startOver();
+  if (!persisted) return;
+  if (nothingSaved()) startOver();
+  else showEndedGame();
 });
 window.addEventListener("storage", followOtherTab);
 window.addEventListener("hashchange", openHash);
@@ -1354,7 +1364,7 @@ $("next").onclick = () =>
       ? openView(OWN)
       : openLesson(nextLesson(prefs.lesson));
 $("retry").onclick = () => openLesson(session.level, true);
-$("drill").onclick = startDrill;
+$("drill").onclick = () => startDrill(missedWords(session));
 $("drillKeys").onclick = startKeyDrill;
 $("backToLesson").onclick = backToLesson;
 $("saveFile").onclick = saveProgressFile;

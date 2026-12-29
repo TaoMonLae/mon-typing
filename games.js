@@ -185,7 +185,9 @@ function liftBalloons(game, ms) {
   return launching || escaped.length > 0 || game.flying.length !== before;
 }
 
-function passTime(game, ms) {
+function passTime(game, elapsed) {
+  if (game.phase === "over") return false;
+  const ms = Math.max(0, elapsed);
   game.ms += ms;
   return game.kind === "stack" ? growStack(game, ms) : liftBalloons(game, ms);
 }
@@ -208,6 +210,9 @@ const targetBalloon = (game) =>
   reachable(game).find(({ id }) => id === game.locked) ??
   balloonsInPlay(game)[0];
 
+const balloonOf = (game, glyph) =>
+  reachable(game).find(({ text }) => text.startsWith(glyph));
+
 const targetText = (game) =>
   game.kind === "stack" ? game.words[0] : targetBalloon(game)?.text;
 
@@ -219,7 +224,8 @@ function balloonFor(game, glyph) {
   return balloonsInPlay(game).find(({ text }) => text.startsWith(glyph));
 }
 
-function markMistake(game) {
+function markMistake(game, glyph) {
+  game.wrong = glyph;
   game.mistakes++;
   game.missed.push(game.pos);
   if (game.kind === "balloons") {
@@ -266,6 +272,7 @@ function typeInBalloons(game, glyph) {
 }
 
 function typeInGame(game, glyph) {
+  if (game.phase === "over") return { correct: false };
   game.phase = "playing";
   game.paused = false;
   game.attempts++;
@@ -278,14 +285,18 @@ function typeInGame(game, glyph) {
   if (result.correct) {
     game.keys += glyph.length;
     game.wrong = null;
-  } else markMistake(game);
+  } else markMistake(game, glyph);
   return { ...result, wanted: result.correct ? glyph[0] : wanted };
 }
 
 function eraseInGame(game) {
-  if (game.kind === "balloons") letGo(game);
-  else if (!game.wrong && game.pos) game.pos--;
-  game.wrong = null;
+  if (game.phase === "over") return;
+  if (game.wrong) game.wrong = null;
+  else if (game.kind === "balloons") letGo(game);
+  else if (game.pos) {
+    game.pos--;
+    game.keys--;
+  }
 }
 
 function endGame(game, full = false) {

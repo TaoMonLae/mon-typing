@@ -1,5 +1,5 @@
 const GAME_VIEWS = ["games", "game", "gameOver"];
-const BALLOON_ART = {
+const BALLOON_COLOURS = {
   P: "little",
   R: "ring",
   M: "middle",
@@ -7,8 +7,9 @@ const BALLOON_ART = {
   RI: "right-index",
 };
 const LONGEST_FRAME = 100;
+const LENGTHY_WORD = 6;
+const WIDE_SIGNS = /[ါာေး]/gu;
 const CALM_STEP = 0.07;
-const GAME_DRILL_REPEATS = 5;
 const RECENT_RESULTS = 5;
 const SLAB_SHIFTS = 5;
 const SHARD = "M-9 -3C-5 -10 5 -11 9 -5C6 -4 4 0 6 5C0 3 -6 4 -9 -3Z";
@@ -48,6 +49,9 @@ const levelLanguage = (kind, level) =>
 const scoreUnit = ({ kind, score }) =>
   kind === "balloons" ? "popped" : score === 1 ? "word" : "words";
 
+const sayValue = (node, key, ...values) =>
+  say(node, key, num(t(key)(...values)));
+
 function recentSpeed() {
   const speeds = historyRows.slice(-RECENT_RESULTS).map(({ wpm }) => wpm);
   return speeds.length
@@ -57,11 +61,10 @@ function recentSpeed() {
 
 function openGame(kind) {
   const level = levelOf(kind);
-  const weak = weakestKeys(layoutTallies()).map(({ glyph }) => glyph);
   if (session) leaveSession();
   closeGame();
   clearSky();
-  game = newGame(kind, level, dealer(gameItems(kind, level), weak), {
+  game = newGame(kind, level, dealer(gameItems(kind, level), weakGlyphs()), {
     wpm: recentSpeed(),
     narrow: phone.matches,
   });
@@ -111,6 +114,10 @@ function resumeGame() {
   startFrames();
 }
 
+function showEndedGame() {
+  if (view === "game" && game.phase === "over") show("gameOver");
+}
+
 function stopFrames() {
   cancelAnimationFrame(gameFrame);
   gameFrame = 0;
@@ -157,10 +164,10 @@ function pressInGame(code, shifted) {
     countKey(layoutTallies(), wanted, correct ? wanted : glyph);
     keysChanged = true;
   }
-  if (!correct) game.wrong = { code, glyph };
-  if (popped) popSound();
-  else tick(correct);
-  if (popped) burst(popped);
+  if (popped) {
+    popSound();
+    burst(popped);
+  } else tick(correct);
   if (finished && game.kind === "stack") settlePile();
   drawGame();
   startFrames();
@@ -186,15 +193,15 @@ function flyTo(spot, facesRight = spot.x >= flyerX) {
   $("flyer").classList.toggle("left", !facesRight);
 }
 
-const balloonArt = (text) => {
-  const finger = fingerOf(findKey(prefs.layout, text[0]).code);
-  return `images/balloon-${BALLOON_ART[finger] ?? BALLOON_ART[finger[1]]}.webp`;
+const fingerFor = (text) => fingerOf(findKey(prefs.layout, text[0]).code);
+const balloonColour = (text) => {
+  const finger = fingerFor(text);
+  return BALLOON_COLOURS[finger] ?? BALLOON_COLOURS[finger[1]];
 };
+const balloonArt = (text) => `images/balloon-${balloonColour(text)}.webp`;
 
 function burst(balloon) {
-  const node = balloonNodes.get(balloon.id);
-  const art = node?.querySelector("img").getAttribute("src") ?? "";
-  node?.remove();
+  balloonNodes.get(balloon.id)?.remove();
   balloonNodes.delete(balloon.id);
   flyTo(balloon);
   if (lessMotion.matches) return;
@@ -211,7 +218,7 @@ function burst(balloon) {
   );
   const box = el(
     "div",
-    { class: `burst ${art.replace(/.*balloon-(.*)\.webp/, "$1")}` },
+    { class: `burst ${balloonColour(balloon.text)}` },
     pieces,
   );
   place(box, balloon);
@@ -229,7 +236,8 @@ function markedText(text, at) {
 }
 
 function sizeOf(text) {
-  const length = clusters(text).length;
+  const wide = (text.match(WIDE_SIGNS) ?? []).length > 1;
+  const length = clusters(text).length + Number(wide);
   if (length > 2) return "small";
   if (length > 1) return "medium";
   return text.length > 1 ? "large" : "largest";
@@ -323,18 +331,17 @@ function drawPile() {
   waiting.forEach((each, i) => {
     const slab =
       slabs.children[i] ?? slabs.appendChild(el("span", { class: "slab" }));
-    const finger = fingerOf(findKey(prefs.layout, each[0]).code);
-    slab.className = `slab finger-${finger}`;
+    slab.className = `slab finger-${fingerFor(each)}`;
     slab.style.setProperty("--length", each.length);
     slab.style.setProperty("--shift", slabShift(each));
     slab.textContent = each;
   });
   $("pileWord").replaceChildren(...markedText(word, game.pos));
-  $("pileWord").classList.toggle("lengthy", word.length > 6);
+  $("pileWord").classList.toggle("lengthy", word.length > LENGTHY_WORD);
   $("pileLimit").classList.toggle("warning", playing && room <= WARN_ROOM);
   if (!playing) say($("pileLimit"), "pileLimit");
   else if (!room) say($("pileLimit"), "pileNoRoom");
-  else say($("pileLimit"), "pileRoom", num(t("pileRoom")(room)));
+  else sayValue($("pileLimit"), "pileRoom", room);
 }
 
 function settlePile() {
@@ -359,28 +366,25 @@ const nextGameKey = () => {
 function drawGameKeys() {
   drawKeySequence($("gameSequence"), targetText(game), game.pos);
   drawGameHint();
-  drawBoard({
-    layout: prefs.layout,
-    next: nextGameKey(),
-    wrongCode: game.wrong?.code,
-    wrongGlyph: game.wrong?.glyph,
-    upper: upperCase(),
-    showUpper: prefs.upper,
-    spaceLabel: t("space"),
-  });
+  drawBoard(
+    boardState(
+      nextGameKey(),
+      game.wrong && { ...findKey(prefs.layout, game.wrong), glyph: game.wrong },
+    ),
+  );
 }
 
 function drawGameHint() {
+  const { kind, locked, paused, pos, wrong: typed } = game;
   const { text, code, shifted } = nextGameKey();
   const name = keyName(code);
   const hint = $("gameHint");
-  hint.classList.toggle("error", !!game.wrong && !game.paused);
-  if (game.paused) say(hint, "resume");
-  else if (game.wrong) {
-    const key =
-      game.kind === "balloons" && game.locked === null ? "noBalloon" : "wrong";
-    const { glyph: typed } = game.wrong;
-    say(hint, key, t(key)({ typed, wanted: text[game.pos], name, shifted }));
+  hint.classList.toggle("error", !!typed && !paused);
+  if (paused) say(hint, "resume");
+  else if (typed) {
+    const seeking = kind === "balloons" && locked === null;
+    const key = seeking && !balloonOf(game, typed) ? "noBalloon" : "wrong";
+    say(hint, key, t(key)({ typed, wanted: text[pos], name, shifted }));
   } else
     say(hint, "hint", t("hint")({ finger: fingerOf(code), name, shifted }));
 }
@@ -394,7 +398,7 @@ function drawScore() {
   say($("gameUnitShort"), unit);
   if (!best) say($("scoreBest"), "notPlayed", "");
   else if (score > best) say($("scoreBest"), "newBestScore");
-  else say($("scoreBest"), "best", num(t("best")(best)));
+  else sayValue($("scoreBest"), "best", best);
   $("gameSpeed").hidden = kind !== "stack";
   $("gameSpeed").firstElementChild.textContent = num(gameSpeed(game));
   $("gameAccuracy").textContent = `${num(gameAccuracy(game))}%`;
@@ -403,52 +407,62 @@ function drawScore() {
 function drawIntro() {
   const { kind, level } = game;
   const best = bestOf(game);
-  const how = `${kind}How`;
-  say($("gameHow"), how);
+  say($("gameHow"), `${kind}How`);
   $("gameLevels").replaceChildren(
-    ...GAMES[kind].map((id) =>
+    ...GAMES[kind].map((id, i) =>
       el(
         "button",
         {
           type: "button",
           lang: levelLanguage(kind, id),
           "aria-pressed": String(id === level),
-          onclick: () => chooseLevel(kind, id),
+          onclick: (event) => {
+            chooseLevel(kind, id);
+            if (!event.detail) $("gameLevels").children[i].focus();
+          },
         },
         levelName(kind, id),
       ),
     ),
   );
-  if (best) say($("gameLevelBest"), "levelBest", num(t("levelBest")(best)));
+  if (best) sayValue($("gameLevelBest"), "levelBest", best);
   else say($("gameLevelBest"), "notPlayed");
 }
 
-function drawGame() {
-  const { kind, phase, paused, wrong } = game;
+function drawStage() {
+  const { kind, level, phase, paused, wrong } = game;
   const ready = phase === "ready";
-  $("stage").className =
-    `stage ${kind === "balloons" ? "sky" : "crimson"} ${game.level}`;
-  $("stage").classList.toggle("wrong", !!wrong);
-  $("stage").classList.toggle("still", ready || paused);
+  const stage = $("stage");
+  stage.className = `stage ${kind === "balloons" ? "sky" : "crimson"} ${level}`;
+  stage.classList.toggle("wrong", !!wrong);
+  stage.classList.toggle("still", ready || paused);
   $("game").classList.toggle("ready", ready);
-  $("balloonField").hidden = $("awayShort").hidden = kind !== "balloons";
-  $("awayCount").hidden = kind !== "balloons" || ready;
+  $("balloonField").hidden = kind !== "balloons";
   $("stackField").hidden = kind !== "stack";
   $("gameIntro").hidden = !ready;
-  $("gameScore").hidden = ready;
-  $("gameStats").hidden = ready;
-  $("endGame").hidden = $("pauseGame").hidden = ready;
-  say($("pauseGame"), paused ? "resumeGame" : "pause");
-  $("board").hidden = !prefs.gameKeyboard;
-  $("game").classList.toggle("without-keyboard", !prefs.gameKeyboard);
-  say(
-    $("toggleGameKeyboard"),
-    prefs.gameKeyboard ? "hideKeyboard" : "showKeyboard",
-  );
-  $("toggleGameKeyboard").setAttribute("aria-expanded", prefs.gameKeyboard);
   if (ready) drawIntro();
   if (kind === "balloons") drawBalloons();
   else drawPile();
+}
+
+function drawGameTools() {
+  const { kind, phase, paused } = game;
+  const ready = phase === "ready";
+  const shown = prefs.gameKeyboard;
+  $("awayShort").hidden = kind !== "balloons";
+  $("awayCount").hidden = kind !== "balloons" || ready;
+  $("gameScore").hidden = $("gameStats").hidden = ready;
+  $("endGame").hidden = $("pauseGame").hidden = ready;
+  say($("pauseGame"), paused ? "resumeGame" : "pause");
+  $("board").hidden = !shown;
+  $("game").classList.toggle("without-keyboard", !shown);
+  say($("toggleGameKeyboard"), shown ? "hideKeyboard" : "showKeyboard");
+  $("toggleGameKeyboard").setAttribute("aria-expanded", shown);
+}
+
+function drawGame() {
+  drawStage();
+  drawGameTools();
   drawScore();
   drawGameKeys();
 }
@@ -473,7 +487,7 @@ function drawGamesPage() {
   for (const kind of Object.keys(GAMES)) {
     const best = Math.max(0, ...Object.values(gameBests[kind] ?? {}));
     const node = $(`${kind}Best`);
-    if (best) say(node, "best", num(t("best")(best)));
+    if (best) sayValue(node, "best", best);
     else say(node, "notPlayed");
   }
 }
@@ -522,11 +536,14 @@ function drawGameOver() {
   );
   $("overScore").textContent = num(score);
   say($("overUnit"), scoreUnit(game));
+  $("overRecord").hidden = !score && !previous;
   if (!previous) say($("overRecord"), "firstScore");
-  else {
-    const key = score > previous ? "beatScore" : "bestScore";
-    say($("overRecord"), key, num(t(key)(previous)));
-  }
+  else
+    sayValue(
+      $("overRecord"),
+      score > previous ? "beatScore" : "bestScore",
+      previous,
+    );
   const speedText = kind === "stack" ? `${gameSpeed(game)} WPM · ` : "";
   $("overStats").lang = prefs.language;
   $("overStats").textContent = num(
@@ -540,15 +557,6 @@ function drawGameOver() {
     say($("overHeading"), slips ? "poppedMissed" : "poppedClean");
   else say($("overHeading"), slips ? "missed" : "noSlips");
   $("overTyped").replaceChildren(...typed.map(typedItem));
-}
-
-function startGameDrill() {
-  prepareDrill(
-    itemsToPractise(game)
-      .slice(0, DRILL_WORDS)
-      .map((item) => Array(GAME_DRILL_REPEATS).fill(item).join(" ")),
-  );
-  openLesson(PRACTICE, true);
 }
 
 function onGameEscape() {
@@ -570,4 +578,4 @@ $("toggleGameKeyboard").onclick = () => {
   drawGame();
 };
 $("playAgain").onclick = () => openGame(game.kind);
-$("gameDrill").onclick = startGameDrill;
+$("gameDrill").onclick = () => startDrill(itemsToPractise(game));

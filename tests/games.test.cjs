@@ -60,6 +60,29 @@ test("any balloon in view can be popped, in any order", () => {
   assert.equal(game.score, 1);
 });
 
+test("the hinted balloon can always be typed, however fast the learner is", () => {
+  for (const level of rules.GAMES.balloons)
+    for (const gap of [0, 100, 300]) {
+      const game = rules.newGame("balloons", level, rules.dealer(rules.gameItems("balloons", level)));
+      for (let i = 0; i < 40; i++) {
+        const { text } = rules.targetBalloon(game);
+        assert.equal(type(game, text).popped?.text, text, `${level}, ${gap} ms apart`);
+        if (gap) rules.passTime(game, gap);
+      }
+      assert.equal(game.mistakes, 0);
+      assert.equal(game.score, 40);
+      assert.deepEqual(plain(rules.itemsToPractise(game)), []);
+    }
+});
+
+test("a balloon still out of sight can't be typed while others can be seen", () => {
+  const game = rules.newGame("balloons", "alphabet", inOrder(["က", "တ", "မ", "န"]));
+  type(game, "မ");
+  rules.passTime(game, 50);
+  assert.ok(game.flying.some(({ text }) => text === "န"));
+  assert.equal(type(game, "န").correct, false);
+});
+
 test("a wrong key costs accuracy and pops nothing", () => {
   const game = rules.newGame("balloons", "alphabet", inOrder(["က", "တ", "မ"]));
   const { correct, wanted } = type(game, "ဖ");

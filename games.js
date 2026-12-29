@@ -174,10 +174,10 @@ function liftBalloons(game, ms) {
     endGame(game, true);
     return true;
   }
-  const reachable = game.flying.filter(({ gone }) => !gone).length;
   const due = game.wait > LAUNCH_GAP[game.level] * pace;
   const launching =
-    game.flying.length < MOST_FLYING && (due || reachable < FEWEST_FLYING);
+    game.flying.length < MOST_FLYING &&
+    (due || reachable(game).length < FEWEST_FLYING);
   if (launching) {
     game.wait = 0;
     launch(game);
@@ -196,14 +196,17 @@ function letGo(game) {
   game.wrong = null;
 }
 
-function targetBalloon({ flying, locked }) {
-  const inReach = flying.filter(({ gone }) => !gone);
+const reachable = ({ flying }) => flying.filter(({ gone }) => !gone);
+
+function balloonsInPlay(game) {
+  const inReach = reachable(game).sort((a, b) => b.height - a.height);
   const seen = inReach.filter(({ height }) => height >= IN_VIEW);
-  return (
-    inReach.find(({ id }) => id === locked) ??
-    (seen.length ? seen : inReach).toSorted((a, b) => b.height - a.height)[0]
-  );
+  return seen.length ? seen : inReach;
 }
+
+const targetBalloon = (game) =>
+  reachable(game).find(({ id }) => id === game.locked) ??
+  balloonsInPlay(game)[0];
 
 const targetText = (game) =>
   game.kind === "stack" ? game.words[0] : targetBalloon(game)?.text;
@@ -213,12 +216,7 @@ function balloonFor(game, glyph) {
     const locked = targetBalloon(game);
     return locked.text.startsWith(glyph, game.pos) ? locked : null;
   }
-  return game.flying
-    .filter(
-      ({ text, height, gone }) =>
-        !gone && height >= IN_VIEW && text.startsWith(glyph),
-    )
-    .sort((a, b) => b.height - a.height)[0];
+  return balloonsInPlay(game).find(({ text }) => text.startsWith(glyph));
 }
 
 function markMistake(game) {
@@ -263,6 +261,7 @@ function typeInBalloons(game, glyph) {
   game.flying = game.flying.filter((each) => each !== balloon);
   game.locked = null;
   finishItem(game, balloon.text, balloon.missed);
+  if (!reachable(game).length) launch(game);
   return { correct: true, finished: balloon.text, popped: balloon };
 }
 

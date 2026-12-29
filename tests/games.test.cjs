@@ -8,7 +8,7 @@ const FILES = ["keymaps.js", "lessons.js", "games.js"];
 const rules = runInNewContext(
   [
     ...FILES.map((name) => readFileSync(join(__dirname, "..", name), "utf8")),
-    "({ GAMES, gameItems, dealer, newGame, passTime, typeInGame, eraseInGame, targetBalloon, roomLeft, mergeGames, gameAccuracy, itemsToPractise, layouts, findKey, keySteps, clusters })",
+    "({ GAMES, gameItems, dealer, newGame, passTime, typeInGame, eraseInGame, endGame, targetBalloon, balloonOf, gameSpeed, roomLeft, mergeGames, gameAccuracy, itemsToPractise, layouts, findKey, keySteps, clusters })",
   ].join("\n"),
   { window: {} },
 );
@@ -99,9 +99,56 @@ test("the first key picks a balloon, and Delete lets go of it", () => {
   const game = rules.newGame("balloons", "words", inOrder(["ကာလ", "ဒေသ", "မန်"]));
   type(game, "ဒ");
   assert.equal(rules.targetBalloon(game).text, "ဒေသ");
-  assert.equal(type(game, "က").correct, false);
   rules.eraseInGame(game);
   assert.equal(type(game, "ကာလ").popped.text, "ကာလ");
+});
+
+test("Delete clears a slip before it lets go of the balloon", () => {
+  const game = rules.newGame("balloons", "words", inOrder(["ကာလ", "ဒေသ", "မန်"]));
+  type(game, "ဒ");
+  assert.equal(type(game, "က").correct, false);
+  assert.equal(game.wrong, "က");
+  rules.eraseInGame(game);
+  assert.equal(game.wrong, null);
+  assert.equal(rules.targetBalloon(game).text, "ဒေသ");
+  assert.equal(game.pos, 1);
+});
+
+test("a wrong letter names a balloon only while none carries it", () => {
+  const game = rules.newGame("balloons", "alphabet", inOrder(["က", "တ", "မ"]));
+  assert.equal(rules.balloonOf(game, "ဖ"), undefined);
+  assert.equal(rules.balloonOf(game, "မ").text, "မ");
+});
+
+test("a finished game takes no more keys and no more time", () => {
+  for (const [kind, level] of levels) {
+    const game = rules.newGame(kind, level, rules.dealer(rules.gameItems(kind, level)));
+    type(game, kind === "stack" ? game.words[0][0] : game.flying[0].text[0]);
+    rules.endGame(game);
+    const before = plain({ ...game, deal: null });
+    type(game, "က");
+    rules.eraseInGame(game);
+    rules.passTime(game, 100);
+    assert.deepEqual(plain({ ...game, deal: null }), before);
+  }
+});
+
+test("deleting and typing again doesn't raise the speed", () => {
+  const game = rules.newGame("stack", "short", inOrder(["ကာလ", "ဒေသ", "မန်", "နာဲ", "တၞံ", "ဍာ်"]));
+  rules.passTime(game, 5000);
+  type(game, "က");
+  const once = rules.gameSpeed(game);
+  for (let i = 0; i < 10; i++) {
+    rules.eraseInGame(game);
+    type(game, "က");
+  }
+  assert.equal(rules.gameSpeed(game), once);
+});
+
+test("time never runs backwards", () => {
+  const game = rules.newGame("stack", "short", rules.dealer(rules.gameItems("stack", "short")));
+  rules.passTime(game, -5);
+  assert.equal(game.ms, 0);
 });
 
 test("five balloons getting away ends the game", () => {

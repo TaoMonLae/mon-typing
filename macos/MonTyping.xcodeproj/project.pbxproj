@@ -7,37 +7,70 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		0207728B4373F05E105B922F /* game-cloth-dark.webp in Resources */ = {isa = PBXBuildFile; fileRef = 253D2122558208C82B07AF49 /* game-cloth-dark.webp */; };
 		02F5BE1E657F7B5A1EB69634 /* hongsa.webp in Resources */ = {isa = PBXBuildFile; fileRef = 177E3667EBA451BD9A7CCB20 /* hongsa.webp */; };
+		05139E1AF8D9104961A80030 /* StackField.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6470AD4E2A9FF635EEC2FC49 /* StackField.swift */; };
+		08A0B87B76185B81269C8DB3 /* GameOverView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7416B47C2BE074350D696F9 /* GameOverView.swift */; };
 		0BB96A18478E2D6D16144027 /* KeyboardTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2B1D70F48F57F8E141C5707 /* KeyboardTests.swift */; };
+		0FC6BA863E1C5B6357CC4282 /* balloon-little.webp in Resources */ = {isa = PBXBuildFile; fileRef = 0916115972BE2F351C7DA3EB /* balloon-little.webp */; };
+		113D0F01D57382DD7A1A8AA4 /* game-sky.webp in Resources */ = {isa = PBXBuildFile; fileRef = D961B98C973C1532FC6E8274 /* game-sky.webp */; };
 		117249613065005A5D3AF8E3 /* SOURCES.md in Resources */ = {isa = PBXBuildFile; fileRef = 20EBAA6C3313879864EFDB2E /* SOURCES.md */; };
 		127873BBAB6824EB95BC3960 /* MyanSans-Regular.woff2 in Resources */ = {isa = PBXBuildFile; fileRef = DE1D1695057555245807F2B9 /* MyanSans-Regular.woff2 */; };
 		153B463EDC64C938470D2F37 /* ProgressTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7D265E9353640D731F18651 /* ProgressTests.swift */; };
+		185F4AFFC2CF77D074689A78 /* GamePlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1392F667AABA891A2D55F1C /* GamePlay.swift */; };
 		1D4599BC9BDE12C93F172A75 /* KeyReportTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27B1F691F1FF50CD18A29FEB /* KeyReportTests.swift */; };
 		2016CC19C0C35027B466EC6D /* LICENSE in Resources */ = {isa = PBXBuildFile; fileRef = 0AA8A5AF40543E810F3785A6 /* LICENSE */; };
+		2507211E2DE25EB0EB4C3ACB /* hongsa-flying.webp in Resources */ = {isa = PBXBuildFile; fileRef = 78FA3B09AC381FB48BEA15A9 /* hongsa-flying.webp */; };
 		2886939984F45D678EF6893A /* MonTypingApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1351F548DA92195AB736C7BD /* MonTypingApp.swift */; };
 		2DEFD3C08BC02045621D56E5 /* TutorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2CFEF884012DCDEDE90577BE /* TutorTests.swift */; };
+		2F78DE7B84683D51EF4D5F71 /* Outline.swift in Sources */ = {isa = PBXBuildFile; fileRef = 099113BBB33C4BEC9D114DAA /* Outline.swift */; };
+		3167EC5B32EE3481FA83C729 /* game-stone.webp in Resources */ = {isa = PBXBuildFile; fileRef = 0F5D3ED030278B3C60463D26 /* game-stone.webp */; };
 		350E58A14FDBA4D60293E271 /* Course.json in Resources */ = {isa = PBXBuildFile; fileRef = 0E78D761C676E93FA77887A2 /* Course.json */; };
 		37BE9F8040DDD9EBC9EDF170 /* KeyReport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 79EB58DAE6DFC7E97A788627 /* KeyReport.swift */; };
 		38D6083D36DB36A9B64C3182 /* HongsaOpening.swift in Sources */ = {isa = PBXBuildFile; fileRef = A166DBA885F83CA794BC981A /* HongsaOpening.swift */; };
 		3CB30AEA6BEF0FC78E44023D /* KeyHeatmap.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26F287D43D8227A206D06052 /* KeyHeatmap.swift */; };
 		3E78F4ED97686F554BB3B37E /* hongsa-rail.webp in Resources */ = {isa = PBXBuildFile; fileRef = 10B2AB497F11D475AB3FEEC9 /* hongsa-rail.webp */; };
+		3FC710CE280C114DF9C4CEA4 /* GameView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B14BBBA81A901BC0C7D9C454 /* GameView.swift */; };
+		40FACB761D4075A131E7C18C /* StoneView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21AA4E428C7E71F1F9F44712 /* StoneView.swift */; };
 		41943236A5D914C09A12874F /* Progress.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93C2BC5ACD2DC777F3D89850 /* Progress.swift */; };
 		52E5A525552EBABBB69844D9 /* ResultView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 78356D28E9782C3B7F977C14 /* ResultView.swift */; };
 		550744FF2F4698F585F4FB30 /* LocalizedControls.swift in Sources */ = {isa = PBXBuildFile; fileRef = C40F087190D3A7119BD22D3C /* LocalizedControls.swift */; };
 		5A1C21C031545129651AEE04 /* notosansmyanmar.txt in Resources */ = {isa = PBXBuildFile; fileRef = E9125DF2480757F8B321A42C /* notosansmyanmar.txt */; };
+		5C07DD941C4A9AA2D8362584 /* LICENSE-MonDictDB.txt in Resources */ = {isa = PBXBuildFile; fileRef = 7CCF2A065390DD84DA4B8665 /* LICENSE-MonDictDB.txt */; };
 		70258E863B3986B4538BE717 /* icon.icns in Resources */ = {isa = PBXBuildFile; fileRef = DF78577F4F28B2FEC98FE59A /* icon.icns */; };
 		7144C3553DEF91E894FE591C /* KeysView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9BA9220CE4C9A3BCFA927450 /* KeysView.swift */; };
+		75BB01072B551079A0DDE10C /* hongsa-right.webp in Resources */ = {isa = PBXBuildFile; fileRef = 34356F13D1BFACA356D691DA /* hongsa-right.webp */; };
 		7707023DBA372BB924791FA9 /* NotoSansMyanmar.woff2 in Resources */ = {isa = PBXBuildFile; fileRef = 94F59284C8A32C8578F50F35 /* NotoSansMyanmar.woff2 */; };
+		7785F4F95FA254DA78D278A6 /* Celebration.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4621A5747A856C16DDC92D21 /* Celebration.swift */; };
+		7BC3AE899122AF9507D9191E /* balloon-right-index.webp in Resources */ = {isa = PBXBuildFile; fileRef = 8CD04C545EFF0B3E30331D06 /* balloon-right-index.webp */; };
 		7C17B1677923CAF57F68E135 /* CourseView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AFA033C974C6D89733443929 /* CourseView.swift */; };
+		8137E77BB316489AE9A8EA9B /* GameStage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 878B7D4027611A4896C89F7F /* GameStage.swift */; };
 		8AB3A0D9A6B3556DC025D0B2 /* WindowTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 764B36B670B6CA90A1C54D9A /* WindowTests.swift */; };
 		8CF66DC131E96ABD260412E3 /* Tutor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3CE4E80E1E60508B668C48BE /* Tutor.swift */; };
 		9738CE250EC9054F85C8419A /* Engine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96A9D956CE7EDE143E9D17DE /* Engine.swift */; };
 		9747E0EC67CE2066BD643A34 /* Keyboard.swift in Sources */ = {isa = PBXBuildFile; fileRef = E96AD30054256B5792C5CCB3 /* Keyboard.swift */; };
 		9CCFC6F0AE8EE11AEAF9C784 /* PracticeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 59AFB631B8EA1A95010AC31E /* PracticeView.swift */; };
+		A7D13D5167AE8F8BE7235132 /* game-garden-dark.webp in Resources */ = {isa = PBXBuildFile; fileRef = 95D91CB9A54AED0ACFF615DF /* game-garden-dark.webp */; };
 		AAC996E0669CD7B3FAA972D4 /* Course.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5D0DCA2FF351CBA1E0E6F8C /* Course.swift */; };
+		AB55038B2A155F6D5DF4EBA5 /* balloon-left-index.webp in Resources */ = {isa = PBXBuildFile; fileRef = B4F87AD5B48602A9DE913583 /* balloon-left-index.webp */; };
+		AF6E9125F8E15E2C1DB12CBE /* BalloonField.swift in Sources */ = {isa = PBXBuildFile; fileRef = 636280BAECC0CBA7004E9801 /* BalloonField.swift */; };
+		AF7E57EC585A2E56A04044C9 /* game-cloth.webp in Resources */ = {isa = PBXBuildFile; fileRef = 7DCD52B03730CFC43634BAE2 /* game-cloth.webp */; };
+		B2455AB3C86E368E42A704DD /* GameTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC996BF3FF14A108A0813365 /* GameTests.swift */; };
+		BFA266C3E59E381AE3865072 /* balloon-middle.webp in Resources */ = {isa = PBXBuildFile; fileRef = AE14C7394ACD4BBA2877FEF6 /* balloon-middle.webp */; };
+		C019663C41C9B3E0FB6C7390 /* game-garden.webp in Resources */ = {isa = PBXBuildFile; fileRef = 72046484051D794C1B98D309 /* game-garden.webp */; };
+		C1286ED1DB6438EAC0E3C3C3 /* Tone.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DA80928FAFABA750AB29727 /* Tone.swift */; };
 		C56EE6D73DA4266F3A332610 /* LICENSE-Anonta.txt in Resources */ = {isa = PBXBuildFile; fileRef = 481F241863B49213F0AA9E81 /* LICENSE-Anonta.txt */; };
 		CBE930E7E9B219FBE727C15C /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAECE8EE76941EE3C5D8BFB9 /* SettingsView.swift */; };
+		CDDAA6DBD3B725E2A567FC6B /* balloon-ring.webp in Resources */ = {isa = PBXBuildFile; fileRef = 3BA427D5E55E419E9BD0CF92 /* balloon-ring.webp */; };
+		CF8D174278C0FBD397AD52C9 /* GamesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3CAC664FB85E6BEC0A5635AD /* GamesView.swift */; };
+		D3CFACA9656B2370F11D6B96 /* Game.swift in Sources */ = {isa = PBXBuildFile; fileRef = B027FD014F5B256F499E8251 /* Game.swift */; };
+		D857917BA33D434F83DD28CA /* game-sky-dark.webp in Resources */ = {isa = PBXBuildFile; fileRef = C9F19E72463D71E0BF5AE2C4 /* game-sky-dark.webp */; };
+		EE47A3E8D87B4991E7E1D126 /* hongsa-pair.webp in Resources */ = {isa = PBXBuildFile; fileRef = BC9B69E11E4D43CD39C65E52 /* hongsa-pair.webp */; };
+		F8255A3B29EC80A10E46E8CB /* hongsa-left.webp in Resources */ = {isa = PBXBuildFile; fileRef = BC07AE9AAA138D2D11A729C0 /* hongsa-left.webp */; };
+		F9519C8137E764ED419BD857 /* hongsa-young.webp in Resources */ = {isa = PBXBuildFile; fileRef = 9B0ED2CC960B96EBF0E92A37 /* hongsa-young.webp */; };
 		FABC48C790AE283B246405BC /* EngineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 935CEF07D463C46237564E03 /* EngineTests.swift */; };
+		A1C0A1C0000000000000B001 /* container-migration.plist in Resources */ = {isa = PBXBuildFile; fileRef = A1C0A1C0000000000000D001 /* container-migration.plist */; };
+		A1C0A1C0000000000000B002 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = A1C0A1C0000000000000D002 /* PrivacyInfo.xcprivacy */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -52,38 +85,72 @@
 
 /* Begin PBXFileReference section */
 		020C161044B37D10792A48BD /* Mon Typing.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Mon Typing.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		0916115972BE2F351C7DA3EB /* balloon-little.webp */ = {isa = PBXFileReference; path = "balloon-little.webp"; sourceTree = "<group>"; };
+		099113BBB33C4BEC9D114DAA /* Outline.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Outline.swift; sourceTree = "<group>"; };
 		0AA8A5AF40543E810F3785A6 /* LICENSE */ = {isa = PBXFileReference; path = LICENSE; sourceTree = "<group>"; };
 		0E78D761C676E93FA77887A2 /* Course.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Course.json; sourceTree = "<group>"; };
+		0F5D3ED030278B3C60463D26 /* game-stone.webp */ = {isa = PBXFileReference; path = "game-stone.webp"; sourceTree = "<group>"; };
 		10B2AB497F11D475AB3FEEC9 /* hongsa-rail.webp */ = {isa = PBXFileReference; path = "hongsa-rail.webp"; sourceTree = "<group>"; };
 		1351F548DA92195AB736C7BD /* MonTypingApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MonTypingApp.swift; sourceTree = "<group>"; };
 		177E3667EBA451BD9A7CCB20 /* hongsa.webp */ = {isa = PBXFileReference; path = hongsa.webp; sourceTree = "<group>"; };
+		1DA80928FAFABA750AB29727 /* Tone.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tone.swift; sourceTree = "<group>"; };
 		20EBAA6C3313879864EFDB2E /* SOURCES.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = SOURCES.md; sourceTree = "<group>"; };
+		21AA4E428C7E71F1F9F44712 /* StoneView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoneView.swift; sourceTree = "<group>"; };
+		253D2122558208C82B07AF49 /* game-cloth-dark.webp */ = {isa = PBXFileReference; path = "game-cloth-dark.webp"; sourceTree = "<group>"; };
 		26F287D43D8227A206D06052 /* KeyHeatmap.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyHeatmap.swift; sourceTree = "<group>"; };
 		27B1F691F1FF50CD18A29FEB /* KeyReportTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyReportTests.swift; sourceTree = "<group>"; };
 		2CFEF884012DCDEDE90577BE /* TutorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TutorTests.swift; sourceTree = "<group>"; };
+		34356F13D1BFACA356D691DA /* hongsa-right.webp */ = {isa = PBXFileReference; path = "hongsa-right.webp"; sourceTree = "<group>"; };
+		3BA427D5E55E419E9BD0CF92 /* balloon-ring.webp */ = {isa = PBXFileReference; path = "balloon-ring.webp"; sourceTree = "<group>"; };
+		3CAC664FB85E6BEC0A5635AD /* GamesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GamesView.swift; sourceTree = "<group>"; };
 		3CE4E80E1E60508B668C48BE /* Tutor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tutor.swift; sourceTree = "<group>"; };
+		4621A5747A856C16DDC92D21 /* Celebration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Celebration.swift; sourceTree = "<group>"; };
 		481F241863B49213F0AA9E81 /* LICENSE-Anonta.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "LICENSE-Anonta.txt"; sourceTree = "<group>"; };
 		59AFB631B8EA1A95010AC31E /* PracticeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PracticeView.swift; sourceTree = "<group>"; };
+		636280BAECC0CBA7004E9801 /* BalloonField.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BalloonField.swift; sourceTree = "<group>"; };
+		6470AD4E2A9FF635EEC2FC49 /* StackField.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StackField.swift; sourceTree = "<group>"; };
+		72046484051D794C1B98D309 /* game-garden.webp */ = {isa = PBXFileReference; path = "game-garden.webp"; sourceTree = "<group>"; };
 		764B36B670B6CA90A1C54D9A /* WindowTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WindowTests.swift; sourceTree = "<group>"; };
 		78356D28E9782C3B7F977C14 /* ResultView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResultView.swift; sourceTree = "<group>"; };
+		78FA3B09AC381FB48BEA15A9 /* hongsa-flying.webp */ = {isa = PBXFileReference; path = "hongsa-flying.webp"; sourceTree = "<group>"; };
 		79EB58DAE6DFC7E97A788627 /* KeyReport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyReport.swift; sourceTree = "<group>"; };
+		7CCF2A065390DD84DA4B8665 /* LICENSE-MonDictDB.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "LICENSE-MonDictDB.txt"; sourceTree = "<group>"; };
+		7DCD52B03730CFC43634BAE2 /* game-cloth.webp */ = {isa = PBXFileReference; path = "game-cloth.webp"; sourceTree = "<group>"; };
+		878B7D4027611A4896C89F7F /* GameStage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameStage.swift; sourceTree = "<group>"; };
+		8CD04C545EFF0B3E30331D06 /* balloon-right-index.webp */ = {isa = PBXFileReference; path = "balloon-right-index.webp"; sourceTree = "<group>"; };
 		935CEF07D463C46237564E03 /* EngineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EngineTests.swift; sourceTree = "<group>"; };
 		93C2BC5ACD2DC777F3D89850 /* Progress.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Progress.swift; sourceTree = "<group>"; };
 		94F59284C8A32C8578F50F35 /* NotoSansMyanmar.woff2 */ = {isa = PBXFileReference; path = NotoSansMyanmar.woff2; sourceTree = "<group>"; };
+		95D91CB9A54AED0ACFF615DF /* game-garden-dark.webp */ = {isa = PBXFileReference; path = "game-garden-dark.webp"; sourceTree = "<group>"; };
 		96A9D956CE7EDE143E9D17DE /* Engine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Engine.swift; sourceTree = "<group>"; };
+		9B0ED2CC960B96EBF0E92A37 /* hongsa-young.webp */ = {isa = PBXFileReference; path = "hongsa-young.webp"; sourceTree = "<group>"; };
 		9BA9220CE4C9A3BCFA927450 /* KeysView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeysView.swift; sourceTree = "<group>"; };
 		A166DBA885F83CA794BC981A /* HongsaOpening.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HongsaOpening.swift; sourceTree = "<group>"; };
 		AAECE8EE76941EE3C5D8BFB9 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		AD67E6952499378F33B3A9D1 /* MonTypingTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MonTypingTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		AE14C7394ACD4BBA2877FEF6 /* balloon-middle.webp */ = {isa = PBXFileReference; path = "balloon-middle.webp"; sourceTree = "<group>"; };
 		AFA033C974C6D89733443929 /* CourseView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CourseView.swift; sourceTree = "<group>"; };
+		B027FD014F5B256F499E8251 /* Game.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Game.swift; sourceTree = "<group>"; };
+		B14BBBA81A901BC0C7D9C454 /* GameView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameView.swift; sourceTree = "<group>"; };
+		B4F87AD5B48602A9DE913583 /* balloon-left-index.webp */ = {isa = PBXFileReference; path = "balloon-left-index.webp"; sourceTree = "<group>"; };
+		BC07AE9AAA138D2D11A729C0 /* hongsa-left.webp */ = {isa = PBXFileReference; path = "hongsa-left.webp"; sourceTree = "<group>"; };
+		BC9B69E11E4D43CD39C65E52 /* hongsa-pair.webp */ = {isa = PBXFileReference; path = "hongsa-pair.webp"; sourceTree = "<group>"; };
 		C40F087190D3A7119BD22D3C /* LocalizedControls.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalizedControls.swift; sourceTree = "<group>"; };
+		C7416B47C2BE074350D696F9 /* GameOverView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameOverView.swift; sourceTree = "<group>"; };
 		C7D265E9353640D731F18651 /* ProgressTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgressTests.swift; sourceTree = "<group>"; };
+		C9F19E72463D71E0BF5AE2C4 /* game-sky-dark.webp */ = {isa = PBXFileReference; path = "game-sky-dark.webp"; sourceTree = "<group>"; };
+		CC996BF3FF14A108A0813365 /* GameTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameTests.swift; sourceTree = "<group>"; };
 		D2B1D70F48F57F8E141C5707 /* KeyboardTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyboardTests.swift; sourceTree = "<group>"; };
+		D961B98C973C1532FC6E8274 /* game-sky.webp */ = {isa = PBXFileReference; path = "game-sky.webp"; sourceTree = "<group>"; };
 		DE1D1695057555245807F2B9 /* MyanSans-Regular.woff2 */ = {isa = PBXFileReference; path = "MyanSans-Regular.woff2"; sourceTree = "<group>"; };
 		DF78577F4F28B2FEC98FE59A /* icon.icns */ = {isa = PBXFileReference; lastKnownFileType = image.icns; path = icon.icns; sourceTree = "<group>"; };
 		E5D0DCA2FF351CBA1E0E6F8C /* Course.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Course.swift; sourceTree = "<group>"; };
 		E9125DF2480757F8B321A42C /* notosansmyanmar.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = notosansmyanmar.txt; sourceTree = "<group>"; };
 		E96AD30054256B5792C5CCB3 /* Keyboard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Keyboard.swift; sourceTree = "<group>"; };
+		F1392F667AABA891A2D55F1C /* GamePlay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GamePlay.swift; sourceTree = "<group>"; };
+		A1C0A1C0000000000000D001 /* container-migration.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "container-migration.plist"; sourceTree = "<group>"; };
+		A1C0A1C0000000000000D002 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		A1C0A1C0000000000000D003 /* MonTyping.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = MonTyping.entitlements; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -92,6 +159,7 @@
 			children = (
 				0AA8A5AF40543E810F3785A6 /* LICENSE */,
 				481F241863B49213F0AA9E81 /* LICENSE-Anonta.txt */,
+				7CCF2A065390DD84DA4B8665 /* LICENSE-MonDictDB.txt */,
 				C26382EB589217E3BF084C52 /* corpus */,
 				5FC59ADAA7E672B50948C15D /* desktop */,
 				916C8C3F0B219D12C9FDFABC /* fonts */,
@@ -130,6 +198,7 @@
 			isa = PBXGroup;
 			children = (
 				935CEF07D463C46237564E03 /* EngineTests.swift */,
+				CC996BF3FF14A108A0813365 /* GameTests.swift */,
 				D2B1D70F48F57F8E141C5707 /* KeyboardTests.swift */,
 				27B1F691F1FF50CD18A29FEB /* KeyReportTests.swift */,
 				C7D265E9353640D731F18651 /* ProgressTests.swift */,
@@ -161,9 +230,17 @@
 		85253D195920758D81499263 /* MonTyping */ = {
 			isa = PBXGroup;
 			children = (
+				636280BAECC0CBA7004E9801 /* BalloonField.swift */,
+				4621A5747A856C16DDC92D21 /* Celebration.swift */,
 				E5D0DCA2FF351CBA1E0E6F8C /* Course.swift */,
 				AFA033C974C6D89733443929 /* CourseView.swift */,
 				96A9D956CE7EDE143E9D17DE /* Engine.swift */,
+				B027FD014F5B256F499E8251 /* Game.swift */,
+				C7416B47C2BE074350D696F9 /* GameOverView.swift */,
+				F1392F667AABA891A2D55F1C /* GamePlay.swift */,
+				878B7D4027611A4896C89F7F /* GameStage.swift */,
+				3CAC664FB85E6BEC0A5635AD /* GamesView.swift */,
+				B14BBBA81A901BC0C7D9C454 /* GameView.swift */,
 				A166DBA885F83CA794BC981A /* HongsaOpening.swift */,
 				E96AD30054256B5792C5CCB3 /* Keyboard.swift */,
 				26F287D43D8227A206D06052 /* KeyHeatmap.swift */,
@@ -171,11 +248,18 @@
 				9BA9220CE4C9A3BCFA927450 /* KeysView.swift */,
 				C40F087190D3A7119BD22D3C /* LocalizedControls.swift */,
 				1351F548DA92195AB736C7BD /* MonTypingApp.swift */,
+				099113BBB33C4BEC9D114DAA /* Outline.swift */,
 				59AFB631B8EA1A95010AC31E /* PracticeView.swift */,
 				93C2BC5ACD2DC777F3D89850 /* Progress.swift */,
 				78356D28E9782C3B7F977C14 /* ResultView.swift */,
 				AAECE8EE76941EE3C5D8BFB9 /* SettingsView.swift */,
+				6470AD4E2A9FF635EEC2FC49 /* StackField.swift */,
+				21AA4E428C7E71F1F9F44712 /* StoneView.swift */,
+				1DA80928FAFABA750AB29727 /* Tone.swift */,
 				3CE4E80E1E60508B668C48BE /* Tutor.swift */,
+				A1C0A1C0000000000000D001 /* container-migration.plist */,
+				A1C0A1C0000000000000D002 /* PrivacyInfo.xcprivacy */,
+				A1C0A1C0000000000000D003 /* MonTyping.entitlements */,
 			);
 			path = MonTyping;
 			sourceTree = "<group>";
@@ -209,7 +293,24 @@
 		F5A51E066E6F0A05CB83BCE1 /* images */ = {
 			isa = PBXGroup;
 			children = (
+				B4F87AD5B48602A9DE913583 /* balloon-left-index.webp */,
+				0916115972BE2F351C7DA3EB /* balloon-little.webp */,
+				AE14C7394ACD4BBA2877FEF6 /* balloon-middle.webp */,
+				8CD04C545EFF0B3E30331D06 /* balloon-right-index.webp */,
+				3BA427D5E55E419E9BD0CF92 /* balloon-ring.webp */,
+				253D2122558208C82B07AF49 /* game-cloth-dark.webp */,
+				7DCD52B03730CFC43634BAE2 /* game-cloth.webp */,
+				95D91CB9A54AED0ACFF615DF /* game-garden-dark.webp */,
+				72046484051D794C1B98D309 /* game-garden.webp */,
+				C9F19E72463D71E0BF5AE2C4 /* game-sky-dark.webp */,
+				D961B98C973C1532FC6E8274 /* game-sky.webp */,
+				0F5D3ED030278B3C60463D26 /* game-stone.webp */,
+				78FA3B09AC381FB48BEA15A9 /* hongsa-flying.webp */,
+				BC07AE9AAA138D2D11A729C0 /* hongsa-left.webp */,
+				BC9B69E11E4D43CD39C65E52 /* hongsa-pair.webp */,
 				10B2AB497F11D475AB3FEEC9 /* hongsa-rail.webp */,
+				34356F13D1BFACA356D691DA /* hongsa-right.webp */,
+				9B0ED2CC960B96EBF0E92A37 /* hongsa-young.webp */,
 				177E3667EBA451BD9A7CCB20 /* hongsa.webp */,
 			);
 			path = images;
@@ -297,16 +398,36 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				AB55038B2A155F6D5DF4EBA5 /* balloon-left-index.webp in Resources */,
+				0FC6BA863E1C5B6357CC4282 /* balloon-little.webp in Resources */,
+				BFA266C3E59E381AE3865072 /* balloon-middle.webp in Resources */,
+				7BC3AE899122AF9507D9191E /* balloon-right-index.webp in Resources */,
+				CDDAA6DBD3B725E2A567FC6B /* balloon-ring.webp in Resources */,
 				350E58A14FDBA4D60293E271 /* Course.json in Resources */,
-				2016CC19C0C35027B466EC6D /* LICENSE in Resources */,
-				C56EE6D73DA4266F3A332610 /* LICENSE-Anonta.txt in Resources */,
-				127873BBAB6824EB95BC3960 /* MyanSans-Regular.woff2 in Resources */,
-				7707023DBA372BB924791FA9 /* NotoSansMyanmar.woff2 in Resources */,
-				117249613065005A5D3AF8E3 /* SOURCES.md in Resources */,
+				0207728B4373F05E105B922F /* game-cloth-dark.webp in Resources */,
+				AF7E57EC585A2E56A04044C9 /* game-cloth.webp in Resources */,
+				A7D13D5167AE8F8BE7235132 /* game-garden-dark.webp in Resources */,
+				C019663C41C9B3E0FB6C7390 /* game-garden.webp in Resources */,
+				D857917BA33D434F83DD28CA /* game-sky-dark.webp in Resources */,
+				113D0F01D57382DD7A1A8AA4 /* game-sky.webp in Resources */,
+				3167EC5B32EE3481FA83C729 /* game-stone.webp in Resources */,
+				2507211E2DE25EB0EB4C3ACB /* hongsa-flying.webp in Resources */,
+				F8255A3B29EC80A10E46E8CB /* hongsa-left.webp in Resources */,
+				EE47A3E8D87B4991E7E1D126 /* hongsa-pair.webp in Resources */,
 				3E78F4ED97686F554BB3B37E /* hongsa-rail.webp in Resources */,
+				75BB01072B551079A0DDE10C /* hongsa-right.webp in Resources */,
+				F9519C8137E764ED419BD857 /* hongsa-young.webp in Resources */,
 				02F5BE1E657F7B5A1EB69634 /* hongsa.webp in Resources */,
 				70258E863B3986B4538BE717 /* icon.icns in Resources */,
+				A1C0A1C0000000000000B001 /* container-migration.plist in Resources */,
+				A1C0A1C0000000000000B002 /* PrivacyInfo.xcprivacy in Resources */,
+				2016CC19C0C35027B466EC6D /* LICENSE in Resources */,
+				C56EE6D73DA4266F3A332610 /* LICENSE-Anonta.txt in Resources */,
+				5C07DD941C4A9AA2D8362584 /* LICENSE-MonDictDB.txt in Resources */,
+				127873BBAB6824EB95BC3960 /* MyanSans-Regular.woff2 in Resources */,
 				5A1C21C031545129651AEE04 /* notosansmyanmar.txt in Resources */,
+				7707023DBA372BB924791FA9 /* NotoSansMyanmar.woff2 in Resources */,
+				117249613065005A5D3AF8E3 /* SOURCES.md in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -342,8 +463,9 @@
 			buildActionMask = 2147483647;
 			files = (
 				FABC48C790AE283B246405BC /* EngineTests.swift in Sources */,
-				1D4599BC9BDE12C93F172A75 /* KeyReportTests.swift in Sources */,
+				B2455AB3C86E368E42A704DD /* GameTests.swift in Sources */,
 				0BB96A18478E2D6D16144027 /* KeyboardTests.swift in Sources */,
+				1D4599BC9BDE12C93F172A75 /* KeyReportTests.swift in Sources */,
 				153B463EDC64C938470D2F37 /* ProgressTests.swift in Sources */,
 				2DEFD3C08BC02045621D56E5 /* TutorTests.swift in Sources */,
 				8AB3A0D9A6B3556DC025D0B2 /* WindowTests.swift in Sources */,
@@ -354,20 +476,32 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				AF6E9125F8E15E2C1DB12CBE /* BalloonField.swift in Sources */,
+				7785F4F95FA254DA78D278A6 /* Celebration.swift in Sources */,
 				AAC996E0669CD7B3FAA972D4 /* Course.swift in Sources */,
 				7C17B1677923CAF57F68E135 /* CourseView.swift in Sources */,
 				9738CE250EC9054F85C8419A /* Engine.swift in Sources */,
+				D3CFACA9656B2370F11D6B96 /* Game.swift in Sources */,
+				08A0B87B76185B81269C8DB3 /* GameOverView.swift in Sources */,
+				185F4AFFC2CF77D074689A78 /* GamePlay.swift in Sources */,
+				8137E77BB316489AE9A8EA9B /* GameStage.swift in Sources */,
+				CF8D174278C0FBD397AD52C9 /* GamesView.swift in Sources */,
+				3FC710CE280C114DF9C4CEA4 /* GameView.swift in Sources */,
 				38D6083D36DB36A9B64C3182 /* HongsaOpening.swift in Sources */,
+				9747E0EC67CE2066BD643A34 /* Keyboard.swift in Sources */,
 				3CB30AEA6BEF0FC78E44023D /* KeyHeatmap.swift in Sources */,
 				37BE9F8040DDD9EBC9EDF170 /* KeyReport.swift in Sources */,
-				9747E0EC67CE2066BD643A34 /* Keyboard.swift in Sources */,
 				7144C3553DEF91E894FE591C /* KeysView.swift in Sources */,
 				550744FF2F4698F585F4FB30 /* LocalizedControls.swift in Sources */,
 				2886939984F45D678EF6893A /* MonTypingApp.swift in Sources */,
+				2F78DE7B84683D51EF4D5F71 /* Outline.swift in Sources */,
 				9CCFC6F0AE8EE11AEAF9C784 /* PracticeView.swift in Sources */,
 				41943236A5D914C09A12874F /* Progress.swift in Sources */,
 				52E5A525552EBABBB69844D9 /* ResultView.swift in Sources */,
 				CBE930E7E9B219FBE727C15C /* SettingsView.swift in Sources */,
+				05139E1AF8D9104961A80030 /* StackField.swift in Sources */,
+				40FACB761D4075A131E7C18C /* StoneView.swift in Sources */,
+				C1286ED1DB6438EAC0E3C3C3 /* Tone.swift in Sources */,
 				8CF66DC131E96ABD260412E3 /* Tutor.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -419,7 +553,7 @@
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Manual;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_NS_ASSERTIONS = NO;
@@ -434,7 +568,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 12.0;
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 1.1.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -499,7 +633,7 @@
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Manual;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -520,7 +654,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 12.0;
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 1.1.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -536,6 +670,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = MonTyping/MonTyping.entitlements;
 				COMBINE_HIDPI_IMAGES = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Info.plist;

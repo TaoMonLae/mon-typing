@@ -75,7 +75,7 @@ components:
 
 The colours come from the logo: a black ink engraving of the ဟံသာ on flat amber. White paper and a warm background frame the Mon text. Pastel keys show where each finger belongs.
 
-A shared ink-black cue connects the current letter, its key and the finger to use. Web and Tauri show one language at a time. The native Mac app pairs Mon and English on navigation and practice controls by default.
+A shared ink-black cue connects the current letter, its key and the finger to use. Web and Tauri show one language at a time. The native Mac app pairs Mon and English on navigation and practice controls by default. Its games and finished lessons follow the website's stages and artwork, under the window's own toolbar.
 
 **Key Characteristics:**
 - Generous space for stacked Mon glyphs

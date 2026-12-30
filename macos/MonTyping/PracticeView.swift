@@ -105,8 +105,12 @@ struct PracticeView: View {
     }
 
     private func passage(_ text: String) -> some View {
-        Text(text).font(.mon(22)).foregroundColor(.secondary).lineLimit(2)
+        Text(whole: text).font(.mon(22)).foregroundColor(.secondary).lineLimit(2)
             .multilineTextAlignment(.center).padding(.horizontal, 24)
+    }
+
+    private func joiner(beside neighbour: Glyph?) -> String {
+        state.cluster == " " || neighbour == nil || neighbour == " " ? "" : String(MonText.joiner)
     }
 
     @ViewBuilder private func prompt(width: CGFloat, compact: Bool) -> some View {
@@ -116,8 +120,10 @@ struct PracticeView: View {
         let size = (long ? min(32, width / 30) : min(51, width / 19)) * scale
         let fontSize = compact ? min(size, long ? 22 : 32) : size
         let scalars = state.text.unicodeScalars
-        let before = String(scalars.prefix(state.from))
-        let after = String(scalars.dropFirst(state.to))
+        let typed = scalars.prefix(state.from)
+        let rest = scalars.dropFirst(state.to)
+        let before = MonText.whole(String(typed)) + joiner(beside: typed.last)
+        let after = joiner(beside: rest.first) + MonText.whole(String(rest))
         let active: AttributedString = {
             var active = AttributedString(state.cluster == " " ? "␣" : state.cluster)
             active.foregroundColor = state.error == nil ? Color.ink : Color.white
@@ -161,28 +167,14 @@ struct PracticeView: View {
         let hint =
             tutor.paused
             ? tutor.control("resume", stacked: true) : needsDelete ? tutor.control("backspace") : finger
-        let glyphs = Array(state.cluster.unicodeScalars.map(String.init))
         return HStack(spacing: 12) {
-            HStack(spacing: 5) {
-                ForEach(glyphs.indices, id: \.self) { i in
-                    let glyph = glyphs[i]
-                    let key = KeyHint(glyph: glyph, map: tutor.layout, course: tutor.course)
-                    let current = state.from + i == state.position
-                    let label = key.name == "Space" ? tutor.t("space") : key.name
-                    HStack(spacing: 6) {
-                        Text((key.shifted ? "⇧ " : "") + label).font(MonFont.label(label, size: 15))
-                        if glyph != " " { Text(glyph).font(.mon(17)) }
-                    }
-                    .padding(.horizontal, 10).frame(height: 37)
-                    .foregroundColor(current ? .amber : .secondary)
-                    .background(current ? Color.ink : Color.wash, in: RoundedRectangle(cornerRadius: 9))
-                    .overlay(RoundedRectangle(cornerRadius: 9).stroke(Color.amber.opacity(current ? 0.6 : 0)))
-                }
-            }
+            KeySequence(
+                tutor: tutor, glyphs: Array(state.cluster.unicodeScalars), current: state.position - state.from)
             if let typed = state.typed, state.error != nil {
                 Text(tutor.t("wrong") + "  " + typed).foregroundColor(.red).font(.mon(15))
             }
-            Text(hint).font(tutor.isMon || tutor.bilingual ? .mon(15) : .system(size: 15, weight: .medium))
+            Text(whole: hint)
+                .font(tutor.isMon || tutor.bilingual ? .mon(15) : .system(size: 15, weight: .medium))
                 .lineLimit(tutor.bilingual ? 3 : 2).fixedSize(horizontal: false, vertical: true)
         }.accessibilityElement(children: .combine)
     }
@@ -201,6 +193,31 @@ struct PracticeView: View {
             }
             Spacer()
         }.font(.mon(12)).lineLimit(1).foregroundColor(.secondary)
+    }
+}
+
+struct KeySequence: View {
+    @ObservedObject var tutor: Tutor
+    let glyphs: [Glyph]
+    let current: Int?
+
+    var body: some View {
+        HStack(spacing: 5) {
+            ForEach(glyphs.indices, id: \.self) { index in
+                let glyph = String(glyphs[index])
+                let key = KeyHint(glyph: glyph, map: tutor.layout, course: tutor.course)
+                let isNext = index == current
+                let label = key.name == "Space" ? tutor.t("space") : key.name
+                HStack(spacing: 6) {
+                    Text((key.shifted ? "⇧ " : "") + label).font(MonFont.label(label, size: 15))
+                    if glyph != " " { Text(glyph).font(.mon(17)) }
+                }
+                .padding(.horizontal, 10).frame(height: 37)
+                .foregroundColor(isNext ? .amber : .secondary)
+                .background(isNext ? Color.ink : Color.wash, in: RoundedRectangle(cornerRadius: 9))
+                .overlay(RoundedRectangle(cornerRadius: 9).stroke(Color.amber.opacity(isNext ? 0.6 : 0)))
+            }
+        }
     }
 }
 

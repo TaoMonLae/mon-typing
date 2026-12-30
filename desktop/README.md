@@ -49,7 +49,7 @@ The Microsoft Store signs MSIX packages for free, so people who install from the
 npm run build:store
 ```
 
-The package is `src-tauri/target/release/Mon-Typing-1.0.0.msix`. Upload it to Partner Center without signing it. Raise `version` in `src-tauri/tauri.windows.conf.json` for every update. The first number can't be 0. The Store listing icon is `src-tauri/store/images/logo-300.png`.
+The package is `src-tauri/target/release/Mon-Typing-1.0.1.msix`. Upload it to Partner Center without signing it. Raise `version` in `src-tauri/tauri.windows.conf.json` for every update. The first number can't be 0. The Store listing icon is `src-tauri/store/images/logo-300.png`.
 
 If `makeappx` is not on your path, set `MSIX_PACKER` to its full path.
 

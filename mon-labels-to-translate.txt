@@ -861,3 +861,25 @@ Mon: လိက်ဂှ်တုဲဒှ်အာယျ။
 204. orderMissed
 English: Not right the first time, and the order to type them
 Mon: လၟေၚ်တက်လိက်ကၠာအိုတ်ဟွံဒးဏီ
+
+=== Added for the Mac App Store, 30 December 2026 ===
+
+205. privacy
+English: Privacy
+Mon: 
+
+206. privacyNote
+English: Your progress stays on this Mac. The app sends nothing to anyone.
+Mon: 
+
+207. privacyPolicy
+English: Privacy policy
+Mon: 
+
+208. starCount (read aloud by VoiceOver)
+English: {count} of {most} stars
+Mon: 
+
+209. danceAgain (read aloud by VoiceOver)
+English: Make the ဟံသာ dance
+Mon: 

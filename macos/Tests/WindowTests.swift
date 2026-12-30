@@ -212,12 +212,93 @@ final class WindowTests: XCTestCase {
         let tutor = Tutor(course: course, progress: Progress(), persistent: false)
         tutor.progress.settings.language = "mnw"
         XCTAssertEqual(tutor.digits("21 WPM 82% 0:23"), "၂၁ WPM ၈၂% ၀:၂၃")
-        XCTAssertEqual(tutor.digits("0 / 421"), "၀ / ၄၂၁")
+        XCTAssertEqual(tutor.digits("0 / 513"), "၀ / ၅၁၃")
         let choices = tutor.stageItems()
         XCTAssertEqual(choices.map(\.title), course.stages.map(\.mon) + ["ခန်လ္ၚတ်"])
         choices[6].action()
         XCTAssertEqual(tutor.screen, .lessons("articles"))
     }
+    @MainActor
+    func testStackRedrawsTheWordAfterEveryKey() throws {
+        let tutor = Tutor(course: try Course.load(), progress: Progress(), persistent: false)
+        tutor.progress.settings.sounds = false
+        tutor.openGame(.stack)
+        let window = open(tutor)
+        defer { window.close() }
+        let view = try XCTUnwrap(window.contentView)
+        func drawnWord() throws -> Data {
+            settle()
+            let area = NSRect(x: 628, y: 335, width: 120, height: 45)
+            let bitmap = try XCTUnwrap(view.bitmapImageRepForCachingDisplay(in: area))
+            view.cacheDisplay(in: area, to: bitmap)
+            return try XCTUnwrap(bitmap.tiffRepresentation)
+        }
+        let wrong: Glyph = tutor.game?.wanted == "၊" ? "။" : "၊"
+        let hint = tutor.hint(for: wrong)
+        tutor.press(hint.code, hint.shifted)
+        XCTAssertNotNil(tutor.game?.wrong)
+        let slip = try drawnWord()
+        XCTAssertEqual(try drawnWord(), slip)
+        tutor.press("Backspace", false)
+        XCTAssertNil(tutor.game?.wrong)
+        XCTAssertNotEqual(try drawnWord(), slip)
+    }
+
+    @MainActor
+    func testGameScreensTakeKeysAndDraw() throws {
+        let tutor = Tutor(course: try Course.load(), progress: Progress(), persistent: false)
+        tutor.progress.settings.sounds = false
+        let window = open(tutor)
+        defer { window.close() }
+        func capture(_ name: String) throws {
+            settle()
+            let view = try XCTUnwrap(window.contentView)
+            view.layoutSubtreeIfNeeded()
+            let bitmap = try XCTUnwrap(view.bitmapImageRepForCachingDisplay(in: view.bounds))
+            view.cacheDisplay(in: view.bounds, to: bitmap)
+            let file = XCTAttachment(
+                data: try XCTUnwrap(bitmap.representation(using: .png, properties: [:])),
+                uniformTypeIdentifier: "public.png")
+            file.name = name
+            file.lifetime = .keepAlways
+            add(file)
+        }
+        for (language, look) in [("both", NSAppearance.Name.aqua), ("mnw", .darkAqua), ("en", .aqua)] {
+            tutor.progress.settings.language = language
+            window.appearance = NSAppearance(named: look)
+            window.setContentSize(
+                language == "en" ? NSSize(width: 1030, height: 655) : NSSize(width: 1280, height: 780))
+            tutor.navigate(.games)
+            try capture("Games-" + language)
+            for kind in GameKind.allCases {
+                tutor.openGame(kind)
+                try capture("\(kind)-ready-" + language)
+                let wanted = try XCTUnwrap(tutor.game?.wanted)
+                let hint = tutor.hint(for: wanted)
+                let code = try XCTUnwrap((UInt16(0)...0x33).first { MacKey.code($0) == hint.code })
+                try window.press(code, String(wanted), flags: hint.shifted ? .shift : [])
+                XCTAssertEqual(tutor.game?.phase, .playing)
+                XCTAssertEqual(tutor.game?.attempts, 1)
+                try capture("\(kind)-play-" + language)
+                XCTAssertGreaterThan(try XCTUnwrap(tutor.game?.time), 0)
+                try window.press(53, "\u{1b}")
+                XCTAssertEqual(tutor.game?.paused, true)
+                tutor.finishGame()
+                try capture("\(kind)-over-" + language)
+                try window.press(32, "u")
+                XCTAssertEqual(tutor.screen, .gameOver)
+            }
+            tutor.openLesson("alphabet-1", fresh: true)
+            while tutor.screen == .practice {
+                let hint = KeyHint(glyph: tutor.state.wanted, map: tutor.layout, course: tutor.course)
+                tutor.press(hint.code, hint.shifted)
+            }
+            try capture("Finished-" + language)
+            tutor.openRound()
+            try capture("Round-" + language)
+        }
+    }
+
     @MainActor
     func testPracticeEventsAndNavigation() throws {
         let tutor = Tutor(course: try Course.load(), progress: Progress(), persistent: false)

@@ -57,7 +57,7 @@ The website is hosted on Hostinger, which publishes the `main` branch from GitHu
 
 ### Goals, weak keys and timed tests
 
-The website and the Mac app follow the same rules, kept in three shared files. `goals.js` holds the speed and accuracy goal for each stage. `key-stats.js` counts right and wrong keys, finds the weak ones and builds a drill for them. `timed-test.js` holds the lengths and texts of the timed test. On the website, `practice.html#keys` opens My keys and `practice.html#test` opens the timed test.
+The website and the Mac app follow the same rules, kept in three shared files. `goals.js` holds the speed and accuracy goal for each stage. `key-stats.js` counts right and wrong keys, finds the weak ones and builds a drill for them. `timed-test.js` holds the lengths and texts of the timed test. The Mac app also takes its game words, letters rounds and stone shapes from `games.js` and `word-parts.js` when it is built. On the website, `practice.html#keys` opens My keys and `practice.html#test` opens the timed test.
 
 ### Games
 

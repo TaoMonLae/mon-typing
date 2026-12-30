@@ -11,8 +11,8 @@ settings:
     CODE_SIGN_IDENTITY: "-"
     ENABLE_USER_SCRIPT_SANDBOXING: NO
     ENABLE_HARDENED_RUNTIME: YES
-    MARKETING_VERSION: "1.0.0"
-    CURRENT_PROJECT_VERSION: "1"
+    MARKETING_VERSION: "1.1.0"
+    CURRENT_PROJECT_VERSION: "2"
 targets:
   MonTyping:
     productName: Mon Typing
@@ -25,12 +25,47 @@ targets:
         buildPhase: resources
       - path: ../images/hongsa-rail.webp
         buildPhase: resources
+      - path: ../images/balloon-left-index.webp
+        buildPhase: resources
+      - path: ../images/balloon-little.webp
+        buildPhase: resources
+      - path: ../images/balloon-middle.webp
+        buildPhase: resources
+      - path: ../images/balloon-right-index.webp
+        buildPhase: resources
+      - path: ../images/balloon-ring.webp
+        buildPhase: resources
+      - path: ../images/game-cloth-dark.webp
+        buildPhase: resources
+      - path: ../images/game-cloth.webp
+        buildPhase: resources
+      - path: ../images/game-garden-dark.webp
+        buildPhase: resources
+      - path: ../images/game-garden.webp
+        buildPhase: resources
+      - path: ../images/game-sky-dark.webp
+        buildPhase: resources
+      - path: ../images/game-sky.webp
+        buildPhase: resources
+      - path: ../images/game-stone.webp
+        buildPhase: resources
+      - path: ../images/hongsa-flying.webp
+        buildPhase: resources
+      - path: ../images/hongsa-left.webp
+        buildPhase: resources
+      - path: ../images/hongsa-pair.webp
+        buildPhase: resources
+      - path: ../images/hongsa-right.webp
+        buildPhase: resources
+      - path: ../images/hongsa-young.webp
+        buildPhase: resources
       - path: ../fonts/MyanSans-Regular.woff2
         buildPhase: resources
       - path: ../fonts/NotoSansMyanmar.woff2
         buildPhase: resources
       - path: ../fonts/notosansmyanmar.txt
       - path: ../LICENSE-Anonta.txt
+      - path: ../LICENSE-MonDictDB.txt
       - path: ../LICENSE
         buildPhase: resources
       - path: ../corpus/SOURCES.md
@@ -57,6 +92,9 @@ targets:
         INFOPLIST_KEY_CFBundleDisplayName: Mon Typing
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.education
         INFOPLIST_KEY_NSHumanReadableCopyright: "Tao Mon Lae"
+      configs:
+        Release:
+          CODE_SIGN_ENTITLEMENTS: MonTyping/MonTyping.entitlements
   MonTypingTests:
     type: bundle.unit-test
     platform: macOS

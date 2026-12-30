@@ -916,3 +916,7 @@ html:has(#introDialog[open]) {
     font-size: 15px;
   }
 }
+
+code {
+  overflow-wrap: anywhere;
+}

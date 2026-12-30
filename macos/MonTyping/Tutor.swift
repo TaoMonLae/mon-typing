@@ -6,14 +6,13 @@ enum Screen: Equatable {
     case practice, course
     case lessons(String)
     case keys, timed, result, settings
+    case games, game, gameOver
 }
 
 final class Tutor: ObservableObject {
-    private static let good = NSSound(named: "Tink")
-    private static let bad = NSSound(named: "Funk")
     let course: Course
     @Published var progress: Progress
-    @Published private(set) var screen: Screen = .practice
+    @Published var screen: Screen = .practice
     @Published var keyboardShown = true
     @Published var paused = false
     @Published var shift = false
@@ -24,27 +23,33 @@ final class Tutor: ObservableObject {
     @Published var secondsLeft = 0
     @Published var testScore: Progress.Score?
     @Published var active = false
+    @Published var play: GamePlay?
+    @Published var popped: Int?
 
     private(set) var lessonID = ""
     private(set) var lines = [String]()
     private(set) var order = [Int]()
     private(set) var engine: TypingEngine!
     private(set) var goalReached = false
+    private var cheer: Cheer?
     private var testStart: TimeInterval?
     private var lastAction: TimeInterval?
     private var saveRequest: DispatchWorkItem?
     private let persistent: Bool
     private var practiceLines: [String] = []
     private var settingsOrigin = Screen.course
+    private var drillOrigin = Screen.keys
     private let uptime: () -> TimeInterval
-    private var now: TimeInterval { uptime() }
+    var now: TimeInterval { uptime() }
     var state: EngineState { engine.state }
     var lesson: Course.Lesson? { course.lessons[lessonID] }
     var settings: Progress.Settings { progress.settings }
     var layout: KeyLayout { course.layouts[settings.layout]! }
     var isMon: Bool { settings.language == "mnw" }
     var bilingual: Bool { settings.language == "both" }
-    var canType: Bool { screen == .practice || (screen == .timed && testScore == nil) }
+    var canType: Bool {
+        screen == .practice || screen == .game || (screen == .timed && testScore == nil)
+    }
     var current: String {
         if let saved = progress.lastLesson, course.lessons[saved] != nil { return saved }
         return course.ids.first(where: { progress.best[$0] == nil }) ?? course.ids[0]
@@ -77,12 +82,24 @@ final class Tutor: ObservableObject {
     }
 
     func t(_ name: String, _ values: Any...) -> String {
-        var label = course.labels[settings.language]?[name] ?? course.labels["en"]?[name] ?? name
+        fill(course.labels[settings.language]?[name], name, values)
+    }
+
+    private func fill(_ label: String?, _ name: String, _ values: [Any]) -> String {
+        var label = label ?? course.labels["en"]?[name] ?? name
         for (index, value) in values.enumerated() {
-            label = label.replacingOccurrences(of: "{\(index)}", with: digits(String(describing: value)))
+            let text = value is Int ? digits("\(value)") : "\(value)"
+            label = label.replacingOccurrences(of: "{\(index)}", with: text)
         }
         return label
     }
+
+    func both(_ name: String, _ values: Any...) -> String {
+        let label = fill(course.labels[bilingual ? "en" : settings.language]?[name], name, values)
+        guard bilingual, let mon = course.labels["mnw"]?[name] else { return label }
+        return fill(mon, name, values) + "\n" + label
+    }
+
     func control(_ key: String, stacked: Bool = false) -> String {
         let label = t(key)
         guard bilingual, let mon = course.labels["mnw"]?[key], mon != label else { return label }
@@ -105,9 +122,33 @@ final class Tutor: ObservableObject {
         return stageName(item.stage) + "  ·  " + digits(item.title)
     }
 
+    func sound(_ tone: Tone) {
+        if settings.sounds { tone.play() }
+    }
+
+    private var origin: Screen {
+        switch screen {
+        case .game: return game?.isRound == true ? .result : .games
+        case .gameOver: return .games
+        default: return screen
+        }
+    }
+
+    func takeCheer() -> Cheer? {
+        defer { cheer = nil }
+        return cheer
+    }
+
+    func finishRound(popping count: Int) {
+        popped = max(count, popped ?? 0)
+        cheer = .dance
+        screen = .result
+    }
+
     func navigate(_ target: Screen) {
         if target == screen && (target == .practice || testStart != nil) { return }
-        if target == .settings && screen != .settings { settingsOrigin = screen }
+        if target == .settings && screen != .settings { settingsOrigin = origin }
+        if screen == .game { closeGame() }
         if screen == .practice { pause() }
         if screen == .timed {
             testStart = nil
@@ -154,7 +195,8 @@ final class Tutor: ObservableObject {
         saveSoon()
     }
 
-    func practice(_ words: [String]) {
+    func practice(_ words: [String], from origin: Screen = .keys) {
+        drillOrigin = origin
         var used = Set<String>()
         let available = Set(layout.values.flatMap { $0 })
         let unique = words.filter { word in
@@ -187,7 +229,7 @@ final class Tutor: ObservableObject {
         releaseShift()
     }
 
-    private func releaseShift() {
+    func releaseShift() {
         shift = false
         shiftLatched = false
     }
@@ -200,6 +242,10 @@ final class Tutor: ObservableObject {
         }
         objectWillChange.send()
         if shiftLatched { shiftLatched = false }
+        if screen == .game {
+            pressInGame(code, shifted)
+            return
+        }
         if code == "Backspace" || code == "Delete" {
             engine.erase()
             if !active { checkpoint() } else { saveSoon() }
@@ -212,11 +258,7 @@ final class Tutor: ObservableObject {
         if screen == .timed && testStart == nil { testStart = now }
         if !active { active = true }
         if paused { paused = false }
-        if settings.sounds {
-            let sound = correct ? Self.good : Self.bad
-            sound?.stop()
-            sound?.play()
-        }
+        sound(correct ? .right : .wrong)
         progress.recordKey(
             layout: settings.layout, wanted: wanted,
             typed: correct ? wanted : (layout[code]?[shifted ? 1 : 0] ?? ""))
@@ -256,6 +298,8 @@ final class Tutor: ObservableObject {
             if testStart != nil { endTest() } else if testScore != nil { newTest() } else { navigate(.course) }
         } else if screen == .practice {
             if active { pause() } else if paused { paused = false } else { back() }
+        } else if screen == .game, let game, game.isPlaying {
+            if game.paused { resumeGame() } else { pauseGame() }
         } else if screen != .course {
             back()
         }
@@ -263,7 +307,9 @@ final class Tutor: ObservableObject {
 
     func back() {
         if screen == .practice || screen == .result {
-            if let lesson { navigate(.lessons(lesson.stage)) } else { navigate(.keys) }
+            if let lesson { navigate(.lessons(lesson.stage)) } else { navigate(drillOrigin) }
+        } else if screen == .game || screen == .gameOver {
+            navigate(origin)
         } else if screen == .settings {
             if settingsOrigin == .practice && lesson == nil {
                 openLesson(lessonID)
@@ -292,6 +338,7 @@ final class Tutor: ObservableObject {
 
     func resign() {
         if screen == .timed && testStart != nil { endTest() } else if screen == .practice { pause() }
+        if screen == .game { pauseGame() }
         releaseShift()
         save()
     }
@@ -319,6 +366,8 @@ final class Tutor: ObservableObject {
         engine.pause()
         active = false
         goalReached = false
+        popped = nil
+        cheer = .arrive
         if let item = lesson, let goal = course.goals[item.stage] {
             goalReached = state.wpm >= goal.wpm && state.accuracy >= goal.accuracy
             progress.setSession(lessonID, snapshot: nil)
@@ -377,8 +426,9 @@ final class Tutor: ObservableObject {
             comparison.outputFormatting = [.sortedKeys]
             let previous = try comparison.encode(progress)
             try progress.importData(
-                data, lessonSizes: course.lessons.mapValues(\.lines.count), layouts: course.layouts)
-            message = try previous == comparison.encode(progress) ? t("fileNothingNew") : t("fileScores")
+                data, lessonSizes: course.lessons.mapValues(\.lines.count), layouts: course.layouts,
+                gameLevels: course.games.levels)
+            message = try previous == comparison.encode(progress) ? t("fileNothingNew") : t("game.fileScores")
             save()
         } catch { message = t("fileWrong") }
     }

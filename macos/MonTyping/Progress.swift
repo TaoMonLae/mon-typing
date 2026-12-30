@@ -12,6 +12,8 @@ struct Progress: Codable {
         var shuffle = false
         var textSize = "medium"
         var appearance = "system"
+        var gameLevels = [String: String]()
+        var gameKeyboard = true
 
         init() {}
 
@@ -33,6 +35,8 @@ struct Progress: Codable {
             shiftLetters = (try? values.decode(Bool.self, forKey: .shiftLetters)) ?? shiftLetters
             sounds = (try? values.decode(Bool.self, forKey: .sounds)) ?? sounds
             shuffle = (try? values.decode(Bool.self, forKey: .shuffle)) ?? shuffle
+            gameLevels = (try? values.decode([String: String].self, forKey: .gameLevels)) ?? gameLevels
+            gameKeyboard = (try? values.decode(Bool.self, forKey: .gameKeyboard)) ?? gameKeyboard
         }
     }
 
@@ -110,6 +114,7 @@ struct Progress: Codable {
     var history: [Result] = []
     var keys: [String: [String: KeyStat]] = [:]
     var tests: [String: Score] = [:]
+    var games = GameScores()
     private var sessions: [String: Session] = [:]
     private static let historyLimit = 200
 
@@ -124,6 +129,7 @@ struct Progress: Codable {
         history = try values.decodeIfPresent([Result].self, forKey: .history) ?? []
         keys = try values.decodeIfPresent([String: [String: KeyStat]].self, forKey: .keys) ?? [:]
         tests = try values.decodeIfPresent([String: Score].self, forKey: .tests) ?? [:]
+        games = (try? values.decode(GameScores.self, forKey: .games)) ?? games
         sessions = try values.decodeIfPresent([String: Session].self, forKey: .sessions) ?? [:]
         for session in sessions.values where !session.fits(session.order?.count ?? 0) {
             throw CocoaError(.fileReadCorruptFile)
@@ -252,6 +258,7 @@ extension Progress {
         let appSessions: [String: Session]
         let keys: [String: [String: KeyStat]]
         let tests: [String: Score]
+        let games: GameScores
 
         struct Preferences: Encodable {
             let layout: String
@@ -272,7 +279,7 @@ extension Progress {
         return try JSONEncoder().encode(
             Export(
                 lesson: lastLesson, settings: shared, finished: best, results: history,
-                appSessions: sessions, keys: keys, tests: tests))
+                appSessions: sessions, keys: keys, tests: tests, games: games))
     }
 
     private struct Backup: Decodable {
@@ -290,6 +297,7 @@ extension Progress {
         let appSessions: [String: Entry<Session>]?
         let keys: [String: Entry<[String: Entry<KeyStat>]>]?
         let tests: [String: Entry<Score>]?
+        let games: Entry<[String: Entry<[String: Entry<Int>]>]>?
 
         struct Preferences: Decodable {
             var layout: Entry<String>?
@@ -303,7 +311,8 @@ extension Progress {
     }
 
     mutating func importData(
-        _ data: Data, lessonSizes: [String: Int], layouts: [String: [String: [String]]] = [:]
+        _ data: Data, lessonSizes: [String: Int], layouts: [String: [String: [String]]] = [:],
+        gameLevels: [String: [String]] = [:]
     ) throws {
         let file = try JSONDecoder().decode(Backup.self, from: data)
         guard file.app == Self.appID, file.version == 1 else { throw CocoaError(.fileReadCorruptFile) }
@@ -366,6 +375,12 @@ extension Progress {
                 (0...100).contains(score.accuracy), Self.saneCount(score.wpm)
             else { continue }
             tests[minutes] = score
+        }
+        for kind in GameKind.allCases {
+            for (level, score) in file.games?.value?[kind.rawValue]?.value ?? [:]
+            where gameLevels[kind.rawValue]?.contains(level) == true {
+                if let score = score.value { games.record(score, kind, level) }
+            }
         }
     }
 }

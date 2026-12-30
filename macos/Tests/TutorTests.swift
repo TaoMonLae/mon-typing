@@ -281,6 +281,100 @@ final class TutorTests: XCTestCase {
         }
     }
 
+    func testKeyNamesStayAsPrintedInMon() throws {
+        let tutor = try makeTutor()
+        tutor.progress.settings.language = "mnw"
+        let hint = try XCTUnwrap(
+            tutor.layout["Digit7"]?.first.map { KeyHint(glyph: $0, map: tutor.layout, course: tutor.course) })
+        XCTAssertEqual(hint.name, "7")
+        XCTAssertTrue(tutor.fingerHint(hint).contains("7"))
+        XCTAssertFalse(tutor.fingerHint(hint).contains("၇"))
+    }
+
+    private func type(_ glyph: Glyph, inGameOf tutor: Tutor) {
+        let hint = tutor.hint(for: glyph)
+        tutor.press(hint.code, hint.shifted)
+    }
+
+    func testGamesSaveBestScoresAndLeaveHistoryAlone() throws {
+        let tutor = try makeTutor()
+        tutor.navigate(.games)
+        tutor.openGame(.stack)
+        tutor.chooseLevel("long", for: .stack)
+        XCTAssertEqual(tutor.screen, .game)
+        XCTAssertEqual(tutor.game?.level, "long")
+        let game = try XCTUnwrap(tutor.game)
+        for glyph in game.glyphs { type(glyph, inGameOf: tutor) }
+        XCTAssertEqual(game.score, 1)
+        tutor.escape()
+        XCTAssertTrue(game.paused)
+        XCTAssertEqual(tutor.play?.isRunning, false)
+        tutor.escape()
+        XCTAssertFalse(game.paused)
+        tutor.finishGame()
+        XCTAssertEqual(tutor.screen, .gameOver)
+        XCTAssertFalse(game.full)
+        XCTAssertEqual(tutor.bestScore(.stack, "long"), 1)
+        XCTAssertTrue(tutor.progress.history.isEmpty)
+        XCTAssertFalse(tutor.progress.keys["anonta"]?.isEmpty ?? true)
+        tutor.escape()
+        XCTAssertEqual(tutor.screen, .games)
+        tutor.openGame(.stack)
+        XCTAssertEqual(tutor.game?.level, "long")
+        XCTAssertEqual(tutor.play?.previousBest, 1)
+    }
+
+    func testLeavingAGameKeepsItsScore() throws {
+        let tutor = try makeTutor()
+        tutor.openGame(.balloons)
+        let glyph = try XCTUnwrap(tutor.game?.wanted)
+        type(glyph, inGameOf: tutor)
+        tutor.navigate(.settings)
+        XCTAssertEqual(tutor.bestScore(.balloons, "alphabet"), 1)
+        tutor.back()
+        XCTAssertEqual(tutor.screen, .games)
+        tutor.openGame(.build)
+        let wrong: Glyph = tutor.game?.wanted == "က" ? "ခ" : "က"
+        type(wrong, inGameOf: tutor)
+        XCTAssertEqual(tutor.progress.keys["anonta"]?[String(glyph)]?.misses, 0)
+        XCTAssertTrue(tutor.guidance(for: try XCTUnwrap(tutor.game)).contains(String(wrong)))
+        for glyph in try XCTUnwrap(tutor.game).glyphs { type(glyph, inGameOf: tutor) }
+        tutor.finishGame()
+        tutor.practice(try XCTUnwrap(tutor.game).itemsToPractise, from: .games)
+        XCTAssertEqual(tutor.screen, .practice)
+        tutor.back()
+        XCTAssertEqual(tutor.screen, .games)
+    }
+
+    func testLettersRoundReturnsToTheFinishedLesson() throws {
+        var time = 100.0
+        let tutor = Tutor(course: try Course.load(), progress: Progress(), persistent: false, uptime: { time })
+        tutor.progress.settings.sounds = false
+        type(tutor.lines.joined(), in: tutor)
+        XCTAssertEqual(tutor.screen, .result)
+        XCTAssertEqual(tutor.heldLetters, ["က", "ခ", "ဂ", "ဃ", "ၚ"])
+        XCTAssertEqual(tutor.stars.map(\.earned), [true, true, true])
+        XCTAssertEqual(tutor.takeCheer(), .arrive)
+        XCTAssertNil(tutor.takeCheer())
+        tutor.openRound()
+        XCTAssertTrue(tutor.isInRound)
+        for _ in 0..<3 { type(try XCTUnwrap(tutor.game?.wanted), inGameOf: tutor) }
+        for _ in 0..<400 where tutor.screen == .game {
+            time += 0.1
+            tutor.playFrame()
+        }
+        XCTAssertEqual(tutor.screen, .result)
+        XCTAssertEqual(tutor.popped, 3)
+        XCTAssertTrue(tutor.progress.games.best.isEmpty)
+        XCTAssertEqual(tutor.progress.history.count, 1)
+        tutor.openRound()
+        tutor.back()
+        XCTAssertEqual(tutor.screen, .result)
+        tutor.openLesson(tutor.lessonID, fresh: true)
+        type(tutor.lines.joined(), in: tutor)
+        XCTAssertNil(tutor.popped)
+    }
+
     func testMostMissedOrderIsStable() throws {
         let tutor = try makeTutor()
         tutor.practice(["က", "ခ", "မ"])

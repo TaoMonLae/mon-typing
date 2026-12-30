@@ -2,8 +2,21 @@ import AppKit
 import Combine
 import SwiftUI
 
+final class AppDelegate: NSObject, NSApplicationDelegate {
+    func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { true }
+}
+
+enum Website {
+    static let help = URL(string: "https://montypingtutor.com/tutorials.html")!
+    static let privacy = URL(string: "https://montypingtutor.com/privacy.html#privacy-mac")!
+    static let contact = URL(string: "https://montypingtutor.com/about.html#about-6")!
+    static let anonta = URL(string: "https://keyman.com/en/keyboards/mon_anonta")!
+    static let licence = URL(string: "https://creativecommons.org/licenses/by-sa/4.0/")!
+}
+
 @main
 struct MonTypingApp: App {
+    @NSApplicationDelegateAdaptor(AppDelegate.self) private var delegate
     @StateObject private var tutor: Tutor
     @State private var launchPending = true
 
@@ -42,7 +55,10 @@ struct MonTypingApp: App {
                 Button(tutor.control("settings") + "…") { tutor.navigate(.settings) }.keyboardShortcut(",")
             }
             CommandGroup(replacing: .help) {
-                Link("Mon Typing Help", destination: URL(string: "https://montypingtutor.com/tutorials.html")!)
+                Link("Mon Typing Help", destination: Website.help)
+                Link("Report a Mistake", destination: Website.contact)
+                Divider()
+                Link("Privacy Policy", destination: Website.privacy)
             }
             CommandMenu(tutor.control("go")) {
                 ForEach(Array(sections.enumerated()), id: \.offset) { index, section in
@@ -75,16 +91,25 @@ let sections = [
     SectionLink(key: "course", symbol: "books.vertical", screen: .course),
     SectionLink(key: "timedTest", symbol: "timer", screen: .timed),
     SectionLink(key: "myKeys", symbol: "chart.bar", screen: .keys),
+    SectionLink(key: "game.games", symbol: "gamecontroller", screen: .games),
 ]
 
 extension Color {
     static let amber = Color(red: 0.96, green: 0.66, blue: 0.11)
+    static let gold = Color(red: 1, green: 0.76, blue: 0.29)
+    static let parchment = Color(red: 0.89, green: 0.855, blue: 0.784)
     static let ink = Color(red: 0.118, green: 0.102, blue: 0.086)
     static let accentInk = Color(
         NSColor(name: nil) { appearance in
             appearance.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua
                 ? NSColor(red: 1, green: 0.76, blue: 0.29, alpha: 1)
                 : NSColor(red: 0.49, green: 0.29, blue: 0, alpha: 1)
+        })
+    static let slipText = Color(
+        NSColor(name: nil) { appearance in
+            appearance.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua
+                ? NSColor(red: 1, green: 0.61, blue: 0.56, alpha: 1)
+                : NSColor(red: 0.655, green: 0.2, blue: 0.212, alpha: 1)
         })
     static let paper = Color(
         NSColor(name: nil) { appearance in
@@ -136,7 +161,7 @@ struct TutorWindow: View {
                     }
                     .accessibilityLabel("Sidebar").keyboardShortcut("s", modifiers: [.command, .control])
                     Divider().frame(height: 18)
-                    if case .lessons = tutor.screen {
+                    if tutor.hasBackButton {
                         Button(action: tutor.back) { Image(systemName: "chevron.left") }.help(
                             tutor.control("back"))
                     }
@@ -157,6 +182,11 @@ struct TutorWindow: View {
                         Text(title).font(MonFont.label(title, size: 17)).lineLimit(1)
                     }
                     Spacer()
+                    if tutor.screen == .game, let game = tutor.game, game.phase != .ready {
+                        Text(tutor.gameStats(game))
+                            .font(tutor.numberFont(tutor.isMon ? 16 : 14, weight: .medium))
+                            .foregroundColor(.secondary)
+                    }
                     if tutor.canType {
                         Button {
                             tutor.progress.settings.sounds.toggle()
@@ -170,14 +200,10 @@ struct TutorWindow: View {
                         } label: {
                             Image(systemName: tutor.settings.hands ? "hand.raised.fill" : "hand.raised")
                         }.help(tutor.control("toggleHands")).accessibilityLabel(tutor.control("toggleHands"))
-                        Button {
-                            tutor.keyboardShown.toggle()
-                        } label: {
-                            Image(
-                                systemName: tutor.keyboardShown ? "keyboard.chevron.compact.down" : "keyboard")
-                        }.help(tutor.control(tutor.keyboardShown ? "hideKeyboard" : "showKeyboard"))
-                            .accessibilityLabel(
-                                tutor.control(tutor.keyboardShown ? "hideKeyboard" : "showKeyboard"))
+                        let label = tutor.control(tutor.hasKeyboard ? "hideKeyboard" : "showKeyboard")
+                        Button(action: tutor.toggleKeyboard) {
+                            Image(systemName: tutor.hasKeyboard ? "keyboard.chevron.compact.down" : "keyboard")
+                        }.help(label).accessibilityLabel(label)
                         if tutor.screen == .practice {
                             Button {
                                 if tutor.paused { tutor.paused = false } else { tutor.pause() }
@@ -207,7 +233,8 @@ struct TutorWindow: View {
         .background(
             KeyCapture(
                 enabled: tutor.screen != .course && tutor.message == nil && !menuPresented,
-                typing: tutor.canType, onPress: tutor.press,
+                typing: tutor.canType, quiet: tutor.screen == .result || tutor.screen == .gameOver,
+                onPress: tutor.press,
                 onShift: { tutor.shift = $0 }, onEscape: tutor.escape,
                 interceptKeyDown: { code in
                     guard showingOpening else { return false }
@@ -251,6 +278,10 @@ struct TutorWindow: View {
         case .timed: return tutor.control("timedTest")
         case .lessons(let id): return tutor.stageName(id)
         case .settings: return tutor.control("settings")
+        case .games: return tutor.control("game.games")
+        case .game, .gameOver:
+            guard let game = tutor.game, !game.isRound else { return tutor.lessonName(tutor.lessonID) }
+            return tutor.control("game." + game.kind.rawValue)
         }
     }
     @ViewBuilder private var content: some View {
@@ -262,6 +293,9 @@ struct TutorWindow: View {
         case .keys: KeysView(tutor: tutor)
         case .settings: SettingsView(tutor: tutor)
         case .result: ResultView(tutor: tutor)
+        case .games: GamesView(tutor: tutor)
+        case .game: if let play = tutor.play { GameView(tutor: tutor, play: play).id(ObjectIdentifier(play)) }
+        case .gameOver: if let play = tutor.play { GameOverView(tutor: tutor, play: play) }
         }
     }
 }
@@ -309,7 +343,8 @@ struct Sidebar: View {
         let selected =
             tutor.screen == item.screen
             || (item.screen == .course && tutor.course.stages.contains { tutor.screen == .lessons($0.id) })
-            || (item.screen == .practice && tutor.screen == .result)
+            || (item.screen == .practice && (tutor.screen == .result || tutor.isInRound))
+            || (item.screen == .games && [.game, .gameOver].contains(tutor.screen) && !tutor.isInRound)
         return Button {
             if !selected || tutor.screen != item.screen { tutor.navigate(item.screen) }
         } label: {

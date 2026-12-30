@@ -16,9 +16,10 @@ notarize() {
     fi
 }
 
+entitlements="MonTyping/MonTyping.entitlements"
 xcodebuild -project MonTyping.xcodeproj -scheme MonTyping -configuration Release \
   -destination 'generic/platform=macOS' -derivedDataPath build/Derived \
-  'ARCHS=arm64 x86_64' ONLY_ACTIVE_ARCH=NO build
+  'ARCHS=arm64 x86_64' ONLY_ACTIVE_ARCH=NO CODE_SIGN_ENTITLEMENTS= build
 app="build/Derived/Build/Products/Release/Mon Typing.app"
 binary="$app/Contents/MacOS/Mon Typing"
 architectures="$(xcrun lipo -archs "$binary")"
@@ -30,7 +31,7 @@ trap 'rm -rf -- "$stage"' EXIT
 disk="$stage/disk"
 mkdir "$disk"
 if [[ -n "$identity" ]]; then
-    codesign --force --options runtime --timestamp --sign "$identity" "$app"
+    codesign --force --options runtime --timestamp --entitlements "$entitlements" --sign "$identity" "$app"
 fi
 codesign --verify --deep --strict "$app"
 if [[ -n "$profile" ]]; then

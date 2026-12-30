@@ -21,21 +21,21 @@ struct SettingsView: View {
                     options(
                         "keyboard", selection: $tutor.progress.settings.layout, values: ["anonta", "a1"],
                         names: ["Mon Anonta", "Mon A1"])
-                    Text(tutor.t(tutor.settings.layout == "a1" ? "a1Note" : "anontaNote")).foregroundColor(
-                        .secondary)
+                    Text(whole: tutor.t(tutor.settings.layout == "a1" ? "a1Note" : "anontaNote"))
+                        .foregroundColor(.secondary)
                     options(
                         "wrongKeyRule", selection: $tutor.progress.settings.wrongKey,
                         values: ["wait", "backspace"])
-                    Text(tutor.t("wrongKeyNote")).foregroundColor(.secondary)
+                    Text(whole: tutor.t("wrongKeyNote")).foregroundColor(.secondary)
                     Divider()
                     Toggle(tutor.control("hands"), isOn: $tutor.progress.settings.hands)
                     Toggle(tutor.control("shiftLetters"), isOn: $tutor.progress.settings.shiftLetters)
                     Toggle(tutor.control("sounds"), isOn: $tutor.progress.settings.sounds)
                     Toggle(tutor.control("shuffle"), isOn: $tutor.progress.settings.shuffle)
-                    Text(tutor.t("shuffleNote")).foregroundColor(.secondary)
+                    Text(whole: tutor.t("shuffleNote")).foregroundColor(.secondary)
                 }
                 section("progressFile") {
-                    Text(tutor.t("progressFileNote")).foregroundColor(.secondary)
+                    Text(whole: tutor.t("progressFileNote")).foregroundColor(.secondary)
                     HStack(spacing: 10) {
                         Button(tutor.control("openFile"), action: tutor.importFile)
                         Button(tutor.control("saveToFile"), action: tutor.exportFile)
@@ -48,17 +48,21 @@ struct SettingsView: View {
                             "creditMondict", "creditKeyboard",
                         ], id: \.self
                     ) { key in
-                        Text(tutor.t(key)).fixedSize(horizontal: false, vertical: true)
+                        Text(whole: tutor.t(key)).fixedSize(horizontal: false, vertical: true)
                     }
-                    Link(
-                        "Mon Anonta · Keyman",
-                        destination: URL(string: "https://keyman.com/en/keyboards/mon_anonta")!)
-                    Link(
-                        "Creative Commons BY-SA 4.0",
-                        destination: URL(string: "https://creativecommons.org/licenses/by-sa/4.0/")!)
+                    link("Mon Anonta · Keyman", Website.anonta)
+                    link("Creative Commons BY-SA 4.0", Website.licence)
+                }
+                section("privacy") {
+                    Text(whole: tutor.t("privacyNote")).fixedSize(horizontal: false, vertical: true)
+                    link(tutor.control("privacyPolicy"), Website.privacy)
                 }
             }.padding(30).frame(maxWidth: 780).frame(maxWidth: .infinity)
         }.onChange(of: tutor.settings) { _ in tutor.saveSoon() }
+    }
+
+    func link(_ title: String, _ destination: URL) -> some View {
+        Link(title + " ↗", destination: destination).foregroundColor(.accentInk)
     }
 
     func options(_ title: String, selection: Binding<String>, values: [String], names: [String]? = nil)

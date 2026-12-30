@@ -64,6 +64,7 @@ struct Course: Decodable {
     let minutes: [Int]
     let sources: [String]
     let minimumKeys: Int
+    let games: GameData
 
     var ids: [String] { stages.flatMap(\.ids) }
     func next(after id: String) -> String {
@@ -79,7 +80,8 @@ struct Course: Decodable {
         let course = try JSONDecoder().decode(Course.self, from: Data(contentsOf: url))
         guard !course.ids.isEmpty,
             course.ids.allSatisfy({ course.lessons[$0]?.lines.isEmpty == false }),
-            course.layouts["anonta"] != nil, course.layouts["a1"] != nil
+            course.layouts["anonta"] != nil, course.layouts["a1"] != nil,
+            GameKind.allCases.allSatisfy({ !course.games.levels($0).isEmpty })
         else {
             throw CocoaError(.fileReadCorruptFile)
         }

@@ -26,6 +26,7 @@ enum MacKey {
 struct KeyCapture: NSViewRepresentable {
     let enabled: Bool
     var typing = true
+    var quiet = false
     let onPress: (String, Bool) -> Void
     let onShift: (Bool) -> Void
     let onEscape: () -> Void
@@ -88,8 +89,9 @@ struct KeyCapture: NSViewRepresentable {
             }
             if capture.interceptKeyDown(event.keyCode) { return true }
             guard flags.isDisjoint(with: [.command, .control, .option, .function]),
-                let key = MacKey.code(event.keyCode), capture.typing || key == "Escape"
+                let key = MacKey.code(event.keyCode)
             else { return false }
+            guard capture.typing || key == "Escape" else { return capture.quiet && key != "Space" }
             if event.isARepeat && key != "Backspace" { return true }
             if key == "Escape" {
                 capture.onEscape()
@@ -114,6 +116,7 @@ struct KeyPalette {
     var ink: Color { tint(0x1e1a16, 0xfaf5ea) }
     var tray: Color { tint(0xf1ebde, 0x28221c) }
     var outline: Color { tint(0xa39784, 0x93846f) }
+    var muted: Color { tint(0x5b5145, 0xbdb09d) }
     var quiet: Color { tint(0xfaf7f0, 0x443a32) }
     var blank: Color { tint(0xffffff, 0x40372e) }
     var cue: Color { tint(0x1e1a16, 0xf5a81c) }
@@ -184,6 +187,7 @@ private struct KeyCap: View {
     let active: Bool
     let wrong: Bool
     let upper: Bool
+    let dimmed: Bool
     let showShift: Bool
     let spaceLabel: String
     let colors: KeyPalette
@@ -201,8 +205,9 @@ private struct KeyCap: View {
     }
 
     var body: some View {
-        let surface = wrong ? colors.wrong : active ? colors.cue : colors.face(finger)
-        let foreground = wrong ? colors.onWrong : active ? colors.onCue : colors.ink
+        let rested = dimmed ? colors.quiet : colors.face(finger)
+        let surface = wrong ? colors.wrong : active ? colors.cue : rested
+        let foreground = wrong ? colors.onWrong : active ? colors.onCue : dimmed ? colors.muted : colors.ink
         let glyph = (upper ? pair.last : pair.first) ?? ""
         let radius = min(size.height * 0.21, 10)
         let keyShape = RoundedRectangle(cornerRadius: radius, style: .continuous)
@@ -283,6 +288,7 @@ struct KeyboardView: View {
     let showShift: Bool
     let hands: Bool
     let spaceLabel: String
+    var choices: [KeyHint]?
     let onPress: (String, Bool) -> Void
 
     @Environment(\.colorScheme) private var colorScheme
@@ -320,10 +326,17 @@ struct KeyboardView: View {
                                 let active =
                                     currentKey
                                     || (isShift && (needsShift ? code == shiftKey : (shiftDown || latched)))
+                                let dimmed =
+                                    code != "Backspace"
+                                    && choices?.contains {
+                                        $0.code == code || (isShift && $0.shifted)
+                                    } == false
+                                let usesShift = isShift && choices?.contains(where: \.shifted) == true
                                 let upper = shiftDown || latched || (currentKey && needsShift)
                                 let face = KeyCap(
-                                    code: code, pair: layout[code] ?? [], finger: fingers[code] ?? "",
-                                    active: active, wrong: errorCode == code, upper: upper,
+                                    code: code, pair: layout[code] ?? [],
+                                    finger: usesShift ? "LP" : fingers[code] ?? "",
+                                    active: active, wrong: errorCode == code, upper: upper, dimmed: dimmed,
                                     showShift: showShift, spaceLabel: spaceLabel, colors: colors,
                                     size: CGSize(
                                         width: max(1, unit * (KeyboardPlan.weights[code] ?? 1) - gap),

@@ -147,4 +147,35 @@ final class ProgressTests: XCTestCase {
         XCTAssertTrue(preserved.lastPathComponent.hasPrefix("progress-damaged-"))
         XCTAssertEqual(try Data(contentsOf: preserved), damaged)
     }
+
+    func testGameScoresTravelInTheFileAndOnlyRealOnesAreKept() throws {
+        let levels = ["balloons": ["alphabet"], "stack": ["short", "long"], "build": ["vowels", "words"]]
+        var saved = Progress()
+        saved.games.record(20, .stack, "short")
+        saved.games.record(3, .balloons, "alphabet")
+        let added = Data(
+            """
+            {"app":"mon-typing-progress","version":1,"games":{
+              "stack":{"short":12,"long":9,"huge":4},"balloons":{"alphabet":"9"},
+              "build":{"words":11,"vowels":10},"other":{"short":1}}}
+            """.utf8)
+        try saved.importData(added, lessonSizes: sizes, gameLevels: levels)
+        XCTAssertEqual(
+            saved.games.best,
+            ["stack": ["short": 20, "long": 9], "balloons": ["alphabet": 3], "build": ["vowels": 10]])
+        var other = Progress()
+        try other.importData(saved.exportData(), lessonSizes: sizes, gameLevels: levels)
+        XCTAssertEqual(other.games, saved.games)
+        let copy = try JSONDecoder().decode(Progress.self, from: JSONEncoder().encode(saved))
+        XCTAssertEqual(copy.games, saved.games)
+    }
+
+    func testProgressFromTheFirstReleaseStillOpens() throws {
+        let old = Data(#"{"settings":{"layout":"a1","sounds":false},"best":{"words-1":{"wpm":9,"accuracy":90}}}"#.utf8)
+        let progress = try JSONDecoder().decode(Progress.self, from: old)
+        XCTAssertEqual(progress.settings.layout, "a1")
+        XCTAssertTrue(progress.settings.gameKeyboard)
+        XCTAssertEqual(progress.best["words-1"]?.wpm, 9)
+        XCTAssertEqual(progress.games, GameScores())
+    }
 }

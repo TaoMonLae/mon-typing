@@ -1,7 +1,7 @@
 const MAC_RELEASE = {
   file: "https://github.com/TaoMonLae/mon-typing/releases/download/v1.1.0/Mon-Typing-1.1.0-Universal.dmg",
   version: "1.1.0",
-  size: "7.6 MB",
+  size: "7.7 MB",
 };
 
 const WINDOWS_RELEASE = {

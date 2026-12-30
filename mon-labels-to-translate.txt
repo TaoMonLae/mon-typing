@@ -828,7 +828,7 @@ Mon: ထ္ၜးကဵုအဲ
 
 196. buildNote
 English: Put the parts of a Mon word in order. Teaches which key comes first.
-Mon:
+Mon: ဗ္ဂပ်စုတ်မလိက်အတိုၚ်လၟေၚ်ညိ။ မ လဵုကၠုၚ်ကၠာဂှ်ပိုဲဂွံတီ။
 
 197. buildHow
 English: Each key puts one part of the word in its place. Find the right order.

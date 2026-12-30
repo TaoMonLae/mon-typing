@@ -338,7 +338,7 @@ final class Tutor: ObservableObject {
 
     func resign() {
         if screen == .timed && testStart != nil { endTest() } else if screen == .practice { pause() }
-        if screen == .game { pauseGame() }
+        if screen == .game { leaveGame() }
         releaseShift()
         save()
     }

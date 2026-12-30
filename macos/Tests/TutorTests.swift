@@ -346,6 +346,25 @@ final class TutorTests: XCTestCase {
         XCTAssertEqual(tutor.screen, .games)
     }
 
+    func testQuittingDuringAGameKeepsItsScore() throws {
+        for alreadyPaused in [false, true] {
+            let tutor = try makeTutor()
+            tutor.openGame(.stack)
+            let game = try XCTUnwrap(tutor.game)
+            for glyph in game.glyphs { type(glyph, inGameOf: tutor) }
+            if alreadyPaused { tutor.pauseGame() }
+            XCTAssertEqual(tutor.bestScore(.stack, game.level), 0)
+            tutor.resign()
+            XCTAssertEqual(tutor.bestScore(.stack, game.level), 1)
+            XCTAssertTrue(game.paused)
+            tutor.resumeGame()
+            for glyph in game.glyphs { type(glyph, inGameOf: tutor) }
+            tutor.finishGame()
+            XCTAssertEqual(tutor.bestScore(.stack, game.level), 2)
+            XCTAssertEqual(tutor.play?.previousBest, 0)
+        }
+    }
+
     func testLettersRoundReturnsToTheFinishedLesson() throws {
         var time = 100.0
         let tutor = Tutor(course: try Course.load(), progress: Progress(), persistent: false, uptime: { time })
@@ -359,6 +378,9 @@ final class TutorTests: XCTestCase {
         tutor.openRound()
         XCTAssertTrue(tutor.isInRound)
         for _ in 0..<3 { type(try XCTUnwrap(tutor.game?.wanted), inGameOf: tutor) }
+        tutor.resign()
+        XCTAssertTrue(tutor.progress.games.best.isEmpty)
+        tutor.resumeGame()
         for _ in 0..<400 where tutor.screen == .game {
             time += 0.1
             tutor.playFrame()

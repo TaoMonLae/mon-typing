@@ -221,12 +221,16 @@ extension Tutor {
         play.stop()
         guard play.game.isPlaying else { return }
         play.game.end()
-        if !play.game.isRound { recordGame() }
+        recordGame()
         save()
     }
 
+    func leaveGame() {
+        pauseGame()
+        recordGame()
+    }
     private func recordGame() {
-        guard let game else { return }
+        guard let game, !game.isRound else { return }
         progress.games.record(game.score, game.kind, game.level)
     }
 }

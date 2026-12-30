@@ -337,7 +337,17 @@ const TEXT = {
       "တက်စုတ်မလိက်သၟဝ်တအ်ဂှ်မ္ဂး ဗွဝ်မလိက်ဂှ်ကၠေံရ။ မလိက်တၟိတၟိတအ်ဂှ်ဆက်တုဲ မံက်တိုန်သိုက်က်တုဲ မြက်တိုန်ရ။",
     stacked: "မလိက်ထပ်ဂမၠိုၚ်",
     showMe: "ထ္ၜးကဵုအဲ",
+    buildHow:
+      "ဇၟာပ်ဍဵုဏာမွဲမမ္ဂး ဍေံစုတ်ဏာမလိက်ပ္ဍဲဒၞါဲဍေံမွဲမရ။ တက်အတိုၚ်လၟေၚ်ဒးဒးညိ။",
     wordPosition: (word, count) => `${word} / ${count}`,
+    rightFirstTime: "ဒးကၠာအိုတ်",
+    whichFirst: "မလိက်လဵုကၠုၚ်ကၠာရော။",
+    whatNext: "လက်ကရဴမုကၠုၚ်ရော။",
+    goesUnder: "လၟုဟ်မလိက်ကွက်။",
+    wrongOrder: ({ typed, wanted, name, shifted }) =>
+      `${wanted} ကၠုၚ်ကၠာနူ ${typed}။ ဍဵု ${shiftName(name, shifted)}။`,
+    buildFull: "လိက်ဂှ်တုဲဒှ်အာယျ။",
+    orderMissed: "လၟေၚ်တက်လိက်ကၠာအိုတ်ဟွံဒးဏီ",
     play: "ဝေၚ်",
     playAgain: "ဝေၚ်မွဲအလန်ပၠန်",
     level: "က္ဆံၚ်",

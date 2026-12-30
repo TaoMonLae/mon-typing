@@ -832,32 +832,32 @@ Mon: ဗ္ဂပ်စုတ်မလိက်အတိုၚ်လၟေၚ်
 
 197. buildHow
 English: Each key puts one part of the word in its place. Find the right order.
-Mon:
+Mon: ဇၟာပ်ဍဵုဏာမွဲမမ္ဂး ဍေံစုတ်ဏာမလိက်ပ္ဍဲဒၞါဲဍေံမွဲမရ။ တက်အတိုၚ်လၟေၚ်ဒးဒးညိ။
 
 198. rightFirstTime
 English: right first time
-Mon:
+Mon: ဒးကၠာအိုတ်
 
 199. whichFirst
 English: Which part comes first?
-Mon:
+Mon: မလိက်လဵုကၠုၚ်ကၠာရော။
 
 200. whatNext
 English: What comes next?
-Mon:
+Mon: လက်ကရဴမုကၠုၚ်ရော။
 
 201. goesUnder
 English: Now the letter that goes under.
-Mon:
+Mon: လၟုဟ်မလိက်ကွက်။
 
 202. wrongOrder
 English: {wanted} comes before {typed}. Press {key}.
-Mon:
+Mon: {wanted} ကၠုၚ်ကၠာနူ {typed}။ ဍဵု {key}။
 
 203. buildFull
 English: The stone is finished
-Mon:
+Mon: လိက်ဂှ်တုဲဒှ်အာယျ။
 
 204. orderMissed
 English: Not right the first time, and the order to type them
-Mon:
+Mon: လၟေၚ်တက်လိက်ကၠာအိုတ်ဟွံဒးဏီ

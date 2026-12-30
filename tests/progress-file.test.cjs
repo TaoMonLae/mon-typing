@@ -4,7 +4,7 @@ const { readFileSync } = require("node:fs");
 const { join } = require("node:path");
 const { runInNewContext } = require("node:vm");
 
-const FILES = ["store.js", "keymaps.js", "lessons.js", "text.js", "progress-file.js", "goals.js", "key-stats.js", "timed-test.js", "games.js", "mon-text.js", "own-lessons.js", "course.js", "backup.js"];
+const FILES = ["store.js", "keymaps.js", "lessons.js", "text.js", "progress-file.js", "goals.js", "key-stats.js", "timed-test.js", "word-parts.js", "games.js", "mon-text.js", "own-lessons.js", "course.js", "backup.js"];
 const scripts = FILES.map((name) =>
   readFileSync(join(__dirname, "..", name), "utf8"),
 );

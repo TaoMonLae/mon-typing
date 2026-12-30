@@ -1,4 +1,4 @@
-MON WORDING FOR MON TYPING: 192 LABELS
+MON WORDING FOR MON TYPING: 204 LABELS
 
 Type the Mon after "Mon:" and save this file.
 Keep the words in { } as they are. The app puts a number or name there.
@@ -810,3 +810,54 @@ Mon: ဒေါံ
 192. howItWent
 English: How it went
 Mon: သရောပ်ဗွဲခ္ဍန်
+
+
+=== Build the word ===
+
+193. build
+English: Build the word
+Mon: ဗ္ဂပ်မလိက်
+
+194. stacked
+English: Stacked letters
+Mon: မလိက်ထပ်ဂမၠိုၚ်
+
+195. showMe
+English: Show me
+Mon: ထ္ၜးကဵုအဲ
+
+196. buildNote
+English: Put the parts of a Mon word in order. Teaches which key comes first.
+Mon: ဗ္ဂပ်စုတ်မလိက်အတိုၚ်လၟေၚ်ညိ။ မ လဵုကၠုၚ်ကၠာဂှ်ပိုဲဂွံတီ။
+
+197. buildHow
+English: Each key puts one part of the word in its place. Find the right order.
+Mon: ဇၟာပ်ဍဵုဏာမွဲမမ္ဂး ဍေံစုတ်ဏာမလိက်ပ္ဍဲဒၞါဲဍေံမွဲမရ။ တက်အတိုၚ်လၟေၚ်ဒးဒးညိ။
+
+198. rightFirstTime
+English: right first time
+Mon: ဒးကၠာအိုတ်
+
+199. whichFirst
+English: Which part comes first?
+Mon: မလိက်လဵုကၠုၚ်ကၠာရော။
+
+200. whatNext
+English: What comes next?
+Mon: လက်ကရဴမုကၠုၚ်ရော။
+
+201. goesUnder
+English: Now the letter that goes under.
+Mon: လၟုဟ်မလိက်ကွက်။
+
+202. wrongOrder
+English: {wanted} comes before {typed}. Press {key}.
+Mon: {wanted} ကၠုၚ်ကၠာနူ {typed}။ ဍဵု {key}။
+
+203. buildFull
+English: The stone is finished
+Mon: လိက်ဂှ်တုဲဒှ်အာယျ။
+
+204. orderMissed
+English: Not right the first time, and the order to type them
+Mon: လၟေၚ်တက်လိက်ကၠာအိုတ်ဟွံဒးဏီ

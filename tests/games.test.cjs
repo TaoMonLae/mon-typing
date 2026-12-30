@@ -4,11 +4,11 @@ const { readFileSync } = require("node:fs");
 const { join } = require("node:path");
 const { runInNewContext } = require("node:vm");
 
-const FILES = ["keymaps.js", "lessons.js", "games.js"];
+const FILES = ["keymaps.js", "lessons.js", "word-parts.js", "games.js"];
 const rules = runInNewContext(
   [
     ...FILES.map((name) => readFileSync(join(__dirname, "..", name), "utf8")),
-    "({ GAMES, lessons, roundItems, secondsLeft, gameItems, dealer, newGame, passTime, typeInGame, eraseInGame, endGame, targetBalloon, balloonOf, gameSpeed, roomLeft, mergeGames, gameAccuracy, itemsToPractise, layouts, findKey, keySteps, clusters })",
+    "({ GAMES, lessons, roundItems, secondsLeft, gameItems, dealer, partsOfWord, partAt, showPart, isUnderNext, targetText, newGame, passTime, typeInGame, eraseInGame, endGame, targetBalloon, balloonOf, gameSpeed, roomLeft, mergeGames, gameAccuracy, itemsToPractise, layouts, findKey, keySteps, clusters })",
   ].join("\n"),
   { window: {} },
 );
@@ -123,7 +123,7 @@ test("a wrong letter names a balloon only while none carries it", () => {
 test("a finished game takes no more keys and no more time", () => {
   for (const [kind, level] of levels) {
     const game = rules.newGame(kind, level, rules.dealer(rules.gameItems(kind, level)));
-    type(game, kind === "stack" ? game.words[0][0] : game.flying[0].text[0]);
+    type(game, rules.targetText(game)[0]);
     rules.endGame(game);
     const before = plain({ ...game, deal: null });
     type(game, "က");
@@ -260,4 +260,88 @@ test("a round ends after thirty seconds, however many fly away", () => {
   wait(game, 200);
   assert.equal(game.phase, "over");
   assert.equal(game.away.length, 0);
+});
+
+const buildGame = (level = "vowels") =>
+  rules.newGame("build", level, rules.dealer(rules.gameItems("build", level)));
+const buildWord = (game) => {
+  type(game, rules.targetText(game));
+  rules.passTime(game, 1300);
+};
+
+test("Build the word uses lesson words, and every key moves one part", () => {
+  const known = new Set(
+    Object.values(plain(rules.lessons))
+      .filter(({ stage }) => stage === "words")
+      .flatMap(({ lines }) => lines.join(" ").split(" ")),
+  );
+  for (const level of rules.GAMES.build)
+    for (const word of rules.gameItems("build", level)) {
+      const { parts } = rules.partsOfWord.get(word);
+      assert.ok(known.has(word), word);
+      assert.ok(parts.length >= 3 && parts.length <= 8, word);
+      assert.equal(parts.reduce((sum, [, keys]) => sum + keys, 0), word.length, word);
+      let start = 0;
+      for (const [, keys] of parts) {
+        assert.equal(keys, word[start] === "\u1039" ? 2 : 1, word);
+        start += keys;
+      }
+    }
+});
+
+test("a round is ten different words, each with its parts mixed up", () => {
+  const game = buildGame("words");
+  assert.equal(new Set(game.words).size, 10);
+  for (let i = 0; i < 10; i++) {
+    const order = plain(game.order);
+    assert.equal(game.at, i);
+    assert.equal(order.length, rules.partsOfWord.get(rules.targetText(game)).parts.length);
+    assert.notDeepEqual(order, [...order].sort((a, b) => a - b));
+    buildWord(game);
+  }
+  assert.equal(game.phase, "over");
+  assert.equal(game.full, true);
+  assert.equal(game.score, 10);
+  assert.deepEqual(plain(rules.itemsToPractise(game)), []);
+});
+
+test("a wrong key or a shown part means the word was not right the first time", () => {
+  const game = buildGame();
+  const [slipped, shown] = game.words;
+  assert.equal(type(game, "၊").correct, false);
+  buildWord(game);
+  rules.showPart(game);
+  assert.equal(game.shown, true);
+  buildWord(game);
+  buildWord(game);
+  assert.equal(game.score, 1);
+  assert.deepEqual(plain(rules.itemsToPractise(game)), [slipped, shown]);
+});
+
+test("a key pressed between two words only brings the next word", () => {
+  const game = buildGame();
+  type(game, rules.targetText(game));
+  assert.equal(game.resting, true);
+  const { attempts } = game;
+  type(game, "၊");
+  assert.equal(game.at, 1);
+  assert.equal(game.attempts, attempts);
+  assert.equal(game.slipped, false);
+});
+
+test("a stacked letter takes two keys", () => {
+  const game = rules.newGame("build", "stacked", (isTaken) =>
+    ["ပ္ဍဲ", ...rules.gameItems("build", "stacked")].find((item) => !isTaken(item)),
+  );
+  type(game, "ပ္");
+  assert.equal(rules.partAt("ပ္ဍဲ", game.pos), 1);
+  assert.equal(rules.isUnderNext(game), true);
+  type(game, "ဍ");
+  assert.equal(rules.partAt("ပ္ဍဲ", game.pos), 2);
+});
+
+test("a best score in Build the word is never above ten", () => {
+  assert.deepEqual(plain(rules.mergeGames({ build: { words: 11, vowels: 10 } }, {})), {
+    build: { vowels: 10 },
+  });
 });

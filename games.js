@@ -1,6 +1,7 @@
 const GAMES = {
   balloons: ["alphabet", "vowels", "words"],
   stack: ["short", "medium", "long"],
+  build: ["vowels", "stacked", "words"],
 };
 const STACK_KEYS = { short: [2, 4], medium: [5, 6], long: [7, 11] };
 const BALLOON_KEYS = { alphabet: [1, 1], vowels: [2, 3], words: [2, 4] };
@@ -14,7 +15,8 @@ const FEWEST_ROUND_ITEMS = 3;
 const ROUND_TIME = 30000;
 const FASTER = 0.93;
 const SCORE_PER_STEP = 10;
-const MOST_SCORE = 9999;
+const BUILD_ROUND = 10;
+const MOST_SCORE = { balloons: 9999, stack: 9999, build: BUILD_ROUND };
 const WEAK_SHARE = 1 / 3;
 
 const WORDS_AT_START = 4;
@@ -40,6 +42,14 @@ const FIRST_SEATS = [
   { x: 21, height: 0.24 },
 ];
 
+const REST = 1300;
+const STACKER = "\u1039";
+const partsOfWord = new Map(
+  Object.values(BUILD_WORDS)
+    .flat()
+    .map(([word, parts, box]) => [word, { parts, box }]),
+);
+
 const isInRange = (item, [fewest, most]) =>
   item.length >= fewest && item.length <= most;
 const itemsIn = (ids) => [
@@ -48,6 +58,7 @@ const itemsIn = (ids) => [
 const quickerAt = (score) => FASTER ** Math.floor(score / SCORE_PER_STEP);
 
 function gameItems(kind, level) {
+  if (kind === "build") return BUILD_WORDS[level].map(([word]) => word);
   const stageId = kind === "stack" ? "words" : level;
   const range = kind === "stack" ? STACK_KEYS[level] : BALLOON_KEYS[level];
   const ids = stages
@@ -120,12 +131,74 @@ function newGame(kind, level, deal, { wpm = 0, narrow = false, limit = 0 } = {})
   if (kind === "stack") {
     game.words = [];
     while (game.words.length < WORDS_AT_START) addWord(game);
+  } else if (kind === "build") {
+    game.words = [];
+    while (game.words.length < BUILD_ROUND)
+      game.words.push(game.deal((item) => game.words.includes(item)));
+    game.at = 0;
+    layWord(game);
   } else {
     Object.assign(game, { flying: [], away: [], locked: null, launched: 0 });
     for (const seat of FIRST_SEATS) launch(game, seat);
   }
   return game;
 }
+
+function layWord(game) {
+  const { parts } = partsOfWord.get(game.words[game.at]);
+  Object.assign(game, {
+    order: scatter(parts.length),
+    pos: 0,
+    wait: 0,
+    wrong: null,
+    slipped: false,
+    shown: false,
+    resting: false,
+  });
+}
+
+function scatter(count, random = Math.random) {
+  const inOrder = Array.from({ length: count }, (_, i) => i);
+  let order = inOrder;
+  while (order.every((spot, i) => spot === i))
+    order = inOrder
+      .map((spot) => ({ spot, by: random() }))
+      .sort((a, b) => a.by - b.by)
+      .map(({ spot }) => spot);
+  return order;
+}
+
+function partAt(word, pos) {
+  let end = 0;
+  return partsOfWord
+    .get(word)
+    .parts.findIndex(([, keys]) => (end += keys) > pos);
+}
+
+function nextWord(game) {
+  if (game.at + 1 === BUILD_ROUND) {
+    endGame(game, true);
+    return;
+  }
+  game.at++;
+  layWord(game);
+}
+
+function restAfterWord(game, ms) {
+  if (!game.resting) return false;
+  game.wait += ms;
+  if (game.wait < REST) return false;
+  nextWord(game);
+  return true;
+}
+
+function showPart(game) {
+  if (game.phase === "over" || game.resting) return;
+  game.shown = game.slipped = true;
+  game.wrong = null;
+}
+
+const isUnderNext = ({ words, at, pos }) => words[at][pos - 1] === STACKER;
 
 const RECENT_WORDS = 20;
 function addWord(game) {
@@ -214,6 +287,12 @@ function liftBalloons(game, ms) {
   return launching || escaped.length > 0 || game.flying.length !== before;
 }
 
+const PASS_TIME = {
+  balloons: liftBalloons,
+  stack: growStack,
+  build: restAfterWord,
+};
+
 function passTime(game, elapsed) {
   if (game.phase === "over") return false;
   const ms = Math.max(0, elapsed);
@@ -222,7 +301,7 @@ function passTime(game, elapsed) {
     endGame(game, true);
     return true;
   }
-  return game.kind === "stack" ? growStack(game, ms) : liftBalloons(game, ms);
+  return PASS_TIME[game.kind](game, ms);
 }
 
 function letGo(game) {
@@ -246,8 +325,10 @@ const targetBalloon = (game) =>
 const balloonOf = (game, glyph) =>
   reachable(game).find(({ text }) => text.startsWith(glyph));
 
-const targetText = (game) =>
-  game.kind === "stack" ? game.words[0] : targetBalloon(game)?.text;
+function targetText(game) {
+  if (game.kind === "balloons") return targetBalloon(game)?.text;
+  return game.words[game.at ?? 0];
+}
 
 function balloonFor(game, glyph) {
   if (game.locked !== null) {
@@ -268,6 +349,7 @@ function markMistake(game, glyph) {
     const target = targetBalloon(game);
     if (target) target.missed = true;
   }
+  if (game.kind === "build") game.slipped = true;
 }
 
 function finishItem(game, text, missed) {
@@ -307,17 +389,37 @@ function typeInBalloons(game, glyph) {
   return { correct: true, finished: balloon.text, popped: balloon };
 }
 
+function typeInBuild(game, glyph) {
+  const word = targetText(game);
+  if (!word.startsWith(glyph, game.pos)) return { correct: false };
+  game.pos += glyph.length;
+  game.shown = false;
+  if (game.pos < word.length) return { correct: true };
+  game.typed.push({ text: word, missed: game.slipped });
+  if (!game.slipped) game.score++;
+  game.resting = true;
+  return { correct: true, finished: word };
+}
+
+const TYPE_IN = {
+  balloons: typeInBalloons,
+  stack: typeInStack,
+  build: typeInBuild,
+};
+
 function typeInGame(game, glyph) {
   if (game.phase === "over") return { correct: false };
+  if (game.resting) {
+    game.paused = false;
+    nextWord(game);
+    return { correct: true };
+  }
   game.phase = "playing";
   game.paused = false;
   game.attempts++;
   const text = targetText(game) ?? "";
   const wanted = text[game.pos];
-  const result = (game.kind === "stack" ? typeInStack : typeInBalloons)(
-    game,
-    glyph,
-  );
+  const result = TYPE_IN[game.kind](game, glyph);
   if (result.correct) {
     game.keys += glyph.length;
     game.wrong = null;
@@ -329,7 +431,7 @@ function eraseInGame(game) {
   if (game.phase === "over") return;
   if (game.wrong) game.wrong = null;
   else if (game.kind === "balloons") letGo(game);
-  else if (game.pos) {
+  else if (game.kind === "stack" && game.pos) {
     game.pos--;
     game.keys--;
   }
@@ -368,7 +470,7 @@ function mergeGames(here, added) {
     for (const level of levels) {
       const scores = [here?.[kind]?.[level], added?.[kind]?.[level]].filter(
         (score) =>
-          Number.isInteger(score) && score > 0 && score <= MOST_SCORE,
+          Number.isInteger(score) && score > 0 && score <= MOST_SCORE[kind],
       );
       if (scores.length) bests[level] = Math.max(...scores);
     }

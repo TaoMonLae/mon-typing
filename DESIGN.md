@@ -103,11 +103,11 @@ Follow the device until the visitor presses the switch, then remember the choice
 
 ### Games
 
-Each game has its own stage. Stack is crimson, with a red check longyi cloth behind the pile. Balloons is a morning sky over a Mon landscape, and night in dark mode. Balloons use stronger finger colours than the keys, the same in both themes. Text to type always sits on a plain key or balloon, never straight on artwork. The gold and rose ဟံသာ belong to the games and to a finished lesson, and the black engraving to the rest of the site.
+Each game has its own stage. Stack is crimson, with a red check longyi cloth behind the pile. Balloons is a morning sky over a Mon landscape, and night in dark mode. Build the word is a carved stone in a monastery garden, also with a night picture. Balloons use stronger finger colours than the keys, the same in both themes. Text to type always sits on a plain key or balloon, never straight on artwork. The word on the stone sits on its plain dark middle. The gold and rose ဟံသာ belong to the games and to a finished lesson, and the black engraving to the rest of the site.
 
 ## Motion
 
-**Games move, because the movement is the game.** Balloons rise and sway, the ဟံသာ flies to each popped balloon, and new words land on the pile. Nothing moves until the first key. With reduced motion, balloons climb in small steps and nothing sways, bursts or bounces.
+**Games move, because the movement is the game.** Balloons rise and sway, the ဟံသာ flies to each popped balloon, new words land on the pile, and the parts of a word move from the row into their real places on the stone. Nothing moves until the first key. With reduced motion, balloons climb in small steps and nothing sways, bursts or bounces.
 
 **Scrolling types.** On the landing page, the Mon lines type themselves as the visitor scrolls, with the same highlight the tutor uses. "The consonant comes first" stays in place while its five keys go down one by one, so ေ is seen moving to the front. Everything follows the scroll position both ways, and nothing runs by itself.
 

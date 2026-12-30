@@ -41,6 +41,7 @@
     <script defer src="goals.js"></script>
     <script defer src="key-stats.js"></script>
     <script defer src="timed-test.js"></script>
+    <script defer src="word-parts.js"></script>
     <script defer src="games.js"></script>
     <script defer src="mon-text.js"></script>
     <script defer src="own-lessons.js"></script>
@@ -49,6 +50,7 @@
     <script defer src="backup.js"></script>
     <script defer src="keys-page.js"></script>
     <script defer src="own-page.js"></script>
+    <script defer src="stone.js"></script>
     <script defer src="games-page.js"></script>
     <script defer src="celebration.js"></script>
     <script defer src="app.js"></script>
@@ -205,6 +207,19 @@
             </div>
           </div>
         </section>
+        <section class="game-band garden">
+          <div class="band-text">
+            <h2 data-text="build"></h2>
+            <p data-text="buildNote"></p>
+            <div class="band-play">
+              <button class="button primary" type="button" value="build" data-text="play"></button>
+              <span id="buildBest"></span>
+            </div>
+          </div>
+          <div class="band-art band-stone" aria-hidden="true">
+            <svg id="bandStone" class="stone" viewBox="0 0 760 446"></svg>
+          </div>
+        </section>
       </main>
 
       <main id="game" class="game" hidden>
@@ -226,6 +241,9 @@
               <div id="pileWord" class="pile-word" lang="mnw"></div>
             </div>
           </div>
+          <div id="buildField" class="build-field">
+            <svg id="stone" class="stone" viewBox="0 0 760 436" role="img" lang="mnw"></svg>
+          </div>
           <div id="gameIntro" class="game-intro">
             <p id="gameHow"></p>
             <div id="gameLevels" class="segmented" role="group" data-label="level"></div>
@@ -235,6 +253,11 @@
             <b id="score"></b>
             <span id="scoreUnit"></span>
             <small id="scoreBest"></small>
+            <div id="buildProgress" class="build-progress">
+              <div id="buildMarks" class="build-marks" aria-hidden="true"></div>
+              <p id="buildCount"></p>
+              <ol id="builtWords" class="built-words" lang="mnw"></ol>
+            </div>
           </div>
           <div id="awayCount" class="away-count"></div>
           <div id="roundTime" class="round-time"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="14" /><circle cx="18" cy="18" r="14" pathLength="1" /></svg><b></b></div>
@@ -255,6 +278,7 @@
             </div>
             <div class="tray-actions">
               <button id="toggleGameKeyboard" type="button"></button>
+              <button id="showNext" type="button" data-text="showMe"></button>
               <button id="endGame" type="button"></button>
               <button id="pauseGame" type="button"></button>
             </div>
@@ -276,7 +300,8 @@
         </div>
         <div class="over-side">
           <img src="images/hongsa-pair.webp" width="900" height="692" alt="" />
-          <section class="over-sheet" aria-labelledby="overHeading">
+          <ol id="overStone" class="over-stone built-words" lang="mnw"></ol>
+          <section id="overSheet" class="over-sheet" aria-labelledby="overHeading">
             <div id="overAway">
               <h2 id="awayHeading"></h2>
               <ul id="awayList" class="away-list"></ul>

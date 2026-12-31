@@ -37,6 +37,17 @@ const BOARD_ROWS = [
 ];
 const boardKeys = [];
 
+function followTouch(node, onTouch) {
+  const lift = () => node.classList.remove("pressed");
+  node.ontouchstart = (event) => {
+    event.preventDefault();
+    node.classList.add("pressed");
+    onTouch();
+  };
+  node.ontouchend = lift;
+  node.ontouchcancel = lift;
+}
+
 function buildKey({ code, units, side }, onPress) {
   const typable = !["Tab", "CapsLock", "Enter"].includes(code);
   const finger = fingerOf(code);
@@ -49,6 +60,7 @@ function buildKey({ code, units, side }, onPress) {
     style: `--units: ${units}`,
     onclick: typable ? () => onPress(code) : null,
   });
+  if (typable) followTouch(node, () => onPress(code));
   boardKeys.push({ node, code, side });
   return node;
 }

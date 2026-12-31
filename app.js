@@ -8,7 +8,10 @@ const PROMPT_SIZES = [
 const PASSAGE_LINES = 7;
 const PASSAGE_LINES_WITH_KEYBOARD = 3;
 const PASSAGE_LINES_ON_SMALL_PHONE = 2;
-const phone = window.matchMedia("(max-width: 760px)");
+const VIEW_MARGIN = 8;
+const phone = window.matchMedia(
+  "(max-width: 900px), (max-height: 500px)",
+);
 const shortWindow = window.matchMedia("(max-height: 700px)");
 const DRILL_WORDS = 8;
 const DRILL_REPEATS = 5;
@@ -219,6 +222,7 @@ function show(name, focusHeading = !["practice", "game"].includes(name)) {
   $("settings").hidden = true;
   drawAll();
   window.scrollTo(0, 0);
+  keepLineInView();
   const heading = $(name).querySelector("h1");
   if (focusHeading) heading.focus({ preventScroll: true });
   else document.activeElement?.blur();
@@ -567,6 +571,17 @@ function fitPrompt() {
   }
 }
 
+function keepLineInView() {
+  if (view !== "practice" || !phone.matches) return;
+  const tray = $("practiceTray").getBoundingClientRect().top - VIEW_MARGIN;
+  const mark = $("prompt").querySelector("mark").getBoundingClientRect();
+  const guide = $("sequence").parentElement.getBoundingClientRect();
+  const aboveMark = mark.top - VIEW_MARGIN;
+  const hidden = Math.max(mark.bottom, guide.bottom) - tray;
+  if (aboveMark < 0) window.scrollBy(0, aboveMark);
+  else if (hidden > 0) window.scrollBy(0, Math.min(hidden, aboveMark));
+}
+
 function drawPractice() {
   $("practiceTitle").textContent = lessonName(session.level);
   drawStrip();
@@ -578,6 +593,7 @@ function drawPractice() {
   drawTray();
   drawStats();
   if (view === "practice") fitPrompt();
+  keepLineInView();
 }
 
 function lessonsAtGoal() {
@@ -1040,10 +1056,14 @@ function drawAll() {
 }
 
 let audioContext;
+function wakeSound() {
+  if (audioContext && audioContext.state !== "running") audioContext.resume();
+}
+
 function sound(from, to = from, delay = 0) {
   if (!prefs.audio || !window.AudioContext) return;
   audioContext ??= new AudioContext();
-  if (audioContext.state !== "running") audioContext.resume();
+  wakeSound();
   const now = audioContext.currentTime + delay;
   const note = audioContext.createOscillator();
   const gain = audioContext.createGain();
@@ -1134,6 +1154,11 @@ function press(code, shifted) {
   session.pos += glyph.length;
   if (session.pos === text.length) finishLine();
   else drawPractice();
+}
+
+function pressBoardKey(code) {
+  if (settingsOpen()) closeSettings();
+  else press(code, upperCase());
 }
 
 function pause() {
@@ -1282,6 +1307,11 @@ document.addEventListener("click", (event) => {
   if (settingsOpen() && !inSettings) closeSettings();
   if (event.detail && isTyping()) document.activeElement?.blur();
 });
+document.addEventListener("touchend", wakeSound);
+for (const query of [phone, shortWindow])
+  query.addEventListener("change", () => {
+    if (view === "practice") drawPractice();
+  });
 window.addEventListener("blur", () => {
   shift = false;
   if (view === "game") pauseGame();
@@ -1379,5 +1409,5 @@ $("resultTitle").onkeydown = (event) => {
 document
   .querySelectorAll("[data-icon]")
   .forEach((node) => node.append(icon(node.dataset.icon)));
-buildBoard((code) => press(code, upperCase()));
+buildBoard(pressBoardKey);
 if (!openHash()) openLesson(prefs.lesson);

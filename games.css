@@ -1042,7 +1042,7 @@
     max-width: none;
   }
 }
-@media (max-width: 1160px) and (min-width: 761px) {
+@media (max-width: 1160px) and (min-width: 901px) and (min-height: 501px) {
   .garden .game-intro,
   .garden .game-score {
     width: 220px;
@@ -1051,12 +1051,7 @@
     inset: 56px 20px 14px 264px;
   }
 }
-@media (max-width: 960px) {
-  .game .hand {
-    display: none;
-  }
-}
-@media (max-height: 800px) and (min-width: 761px) {
+@media (max-height: 800px) and (min-width: 901px) and (min-height: 501px) {
   .rail-stages button {
     min-height: 41px;
   }
@@ -1065,9 +1060,6 @@
   }
 }
 @media (max-width: 760px) {
-  .narrow {
-    display: revert;
-  }
   .games {
     grid-auto-rows: auto;
   }
@@ -1108,6 +1100,17 @@
     left: 4%;
     width: 92%;
     height: calc(100% - 10px);
+  }
+  .band-text p {
+    max-width: 330px;
+  }
+  .band-pile .hongsa {
+    height: min(92%, 330px);
+  }
+}
+@media (max-width: 900px), (max-height: 500px) {
+  .narrow {
+    display: revert;
   }
   .stage.garden {
     flex-basis: 260px;
@@ -1164,12 +1167,6 @@
     --slab: clamp(15px, calc(var(--room) * 0.067), 50px);
     --cloth-width: 244px;
     --side: 100cqw;
-  }
-  .band-text p {
-    max-width: 330px;
-  }
-  .band-pile .hongsa {
-    height: min(92%, 330px);
   }
   .pile-limit {
     font-size: 14px;
@@ -1250,5 +1247,44 @@
     left: 12px;
     width: auto;
     margin-left: 0;
+  }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  [data-game] .rail {
+    display: none;
+  }
+  .game {
+    --stage-width: clamp(264px, 36%, 340px);
+    display: grid;
+    grid-template-columns: var(--stage-width) minmax(0, 1fr);
+    min-height: 100dvh;
+  }
+  .game.without-keyboard {
+    grid-template: minmax(0, 1fr) auto / minmax(0, 1fr);
+  }
+  .game:not(.without-keyboard) .tray {
+    align-content: center;
+  }
+  body:has(.game:not([hidden], .without-keyboard)) .strip {
+    right: auto;
+    width: clamp(264px, 36%, 340px);
+  }
+  body:has(.game:not([hidden])) #openHistory {
+    display: none;
+  }
+  .game-crumb {
+    min-width: 0;
+  }
+  #gameName {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .garden .game-intro {
+    padding-inline: 6px;
+  }
+  .garden .segmented button {
+    padding-inline: 5px;
+    font-size: 13px;
   }
 }

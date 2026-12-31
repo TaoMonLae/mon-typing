@@ -883,3 +883,65 @@ Mon:
 209. danceAgain (read aloud by VoiceOver)
 English: Make the ဟံသာ dance
 Mon: 
+
+=== Added for the New Year card, 31 December 2026 ===
+
+210. newYearCard
+English: New Year card
+Mon: 
+
+211. newYearLead
+English: Type the greeting key by key. Then add your name and send the card.
+Mon: 
+
+212. newYearGreeting
+English: Happy New Year!
+Mon: 
+
+213. newYearName
+English: Now type your name in Mon.
+Mon: 
+
+214. newYearNameNote
+English: It is not saved or sent. The card is made on your device.
+Mon: 
+
+215. newYearFinish
+English: Finish the card
+Mon: 
+
+216. newYearNoName
+English: Leave out my name
+Mon: 
+
+217. newYearReady
+English: Your card is ready
+Mon: 
+
+218. newYearSend
+English: Send it to your family and friends.
+Mon: 
+
+219. newYearSave
+English: Save picture
+Mon: 
+
+220. newYearShare
+English: Share
+Mon: 
+
+221. newYearChange
+English: Change the name
+Mon: 
+
+222. newYearAgain
+English: Type it again
+Mon: 
+
+223. newYearSaved
+English: Saved. Look in your downloads.
+Mon: 
+
+224. newYearTrouble
+English: The pictures did not load. Check your internet, then reload the page.
+Mon: 

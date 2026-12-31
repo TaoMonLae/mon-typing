@@ -119,17 +119,6 @@ function unpackProgress(contents, here) {
   };
 }
 
-function download(file) {
-  const link = el("a", {
-    href: URL.createObjectURL(file),
-    download: file.name,
-  });
-  link.click();
-  setTimeout(() => URL.revokeObjectURL(link.href), 60000);
-}
-
-const onTouch = () => window.matchMedia("(pointer: coarse)").matches;
-
 async function handOver(contents) {
   const file = new File([contents], progressFileName(), {
     type: "application/json",

@@ -183,6 +183,9 @@ test("the offline copy is up to date", () => {
   );
 });
 
+const shareImageOf = (page) =>
+  page === "new-year.html" ? "images/share-new-year.jpg" : "images/share.jpg";
+
 test("every page works offline and has a link preview", () => {
   for (const page of PAGES)
     for (const part of [
@@ -190,13 +193,13 @@ test("every page works offline and has a link preview", () => {
       'href="app.webmanifest"',
       'property="og:title"',
       'property="og:description"',
-      `property="og:image" content="${SITE}images/share.jpg"`,
+      `property="og:image" content="${SITE}${shareImageOf(page)}"`,
       `property="og:url" content="${addressOf(page)}"`,
       `rel="canonical" href="${addressOf(page)}"`,
     ])
       assert.ok(source(page).includes(part), `${page} has no ${part}`);
   const { icons, start_url } = JSON.parse(source("app.webmanifest"));
-  for (const file of [start_url, "images/share.jpg", ...icons.map(({ src }) => src)])
+  for (const file of [start_url, ...PAGES.map(shareImageOf), ...icons.map(({ src }) => src)])
     assert.ok(existsSync(join(ROOT, file)), file);
 });
 
@@ -317,3 +320,13 @@ for (const layout of Object.keys(layouts)) {
     }
   });
 }
+
+test("the New Year greeting can be typed on both keyboards", () => {
+  const [, greeting] = source("new-year.js").match(/const GREETING = "([^"]+)"/);
+  assert.equal(greeting, "မ္ၚဵုသၞာံတၟိရအဴ");
+  for (const layout of Object.keys(layouts))
+    for (const { glyph } of keySteps(greeting)) {
+      assert.ok(findKey(layout, glyph), glyph);
+      assert.ok(phone.findPhoneKey(layout, glyph), glyph);
+    }
+});

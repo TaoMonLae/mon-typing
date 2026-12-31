@@ -175,3 +175,6 @@ document.addEventListener("keydown", (event) => {
 });
 
 drawDemo();
+
+for (const link of document.querySelectorAll("[data-until]"))
+  link.hidden = Date.now() >= Date.parse(link.dataset.until);

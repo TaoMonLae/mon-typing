@@ -180,7 +180,7 @@ function pressInGame(code, shifted) {
     drawGame();
     return;
   }
-  const glyph = layouts[prefs.layout][code]?.[Number(shifted)];
+  const glyph = glyphOn(code, shifted);
   if (!glyph) return;
   latched = false;
   const { correct, wanted, popped, finished } = typeInGame(game, glyph);
@@ -421,7 +421,7 @@ const builtWord = ({ text, missed }) =>
 
 const nextGameKey = () => {
   const text = targetText(game);
-  return { text, ...findKey(prefs.layout, text[game.pos]) };
+  return { text, ...keyFor(text[game.pos]) };
 };
 
 function drawGameKeys() {
@@ -433,29 +433,28 @@ function drawGameKeys() {
     drawKeySequence($("gameSequence"), targetText(game), game.pos);
     drawGameHint();
   }
+  setUpBoard();
   drawBoard({
     ...boardState(
       isKeyShown() ? nextGameKey() : NO_KEY,
-      game.wrong && { ...findKey(prefs.layout, game.wrong), glyph: game.wrong },
+      game.wrong && { ...keyFor(game.wrong), glyph: game.wrong },
     ),
     choices: building && looseKeys(),
   });
 }
 
 const looseKeys = () =>
-  [...targetText(game).slice(game.pos)].map((glyph) =>
-    findKey(prefs.layout, glyph),
-  );
+  [...targetText(game).slice(game.pos)].map(keyFor);
 
 function drawBuildSequence() {
-  const { text, code, shifted } = nextGameKey();
+  const { text } = nextGameKey();
   const keys = game.resting
     ? [...text].map((glyph) => el("kbd", { class: "done" }, mon(glyph)))
     : [
         el(
           "kbd",
           { class: "now" },
-          shiftName(keyName(code), shifted),
+          keyLabel(text[game.pos]),
           mon(text[game.pos]),
         ),
       ];
@@ -473,7 +472,7 @@ function buildHintKey(text) {
 }
 
 function drawBuildHint() {
-  const { text, code, shifted } = nextGameKey();
+  const { text } = nextGameKey();
   const key = buildHintKey(text);
   const hint = $("gameHint");
   hint.classList.toggle("error", !!game.wrong && !game.paused);
@@ -483,29 +482,21 @@ function drawBuildHint() {
     say(
       hint,
       key,
-      t(key)({
-        typed: game.wrong,
-        wanted: text[game.pos],
-        name: keyName(code),
-        shifted,
-        finger: fingerOf(code),
-      }),
+      t(key)({ ...keyWords(text[game.pos]), typed: game.wrong }),
     );
 }
 
 function drawGameHint() {
   const { kind, locked, paused, pos, wrong: typed } = game;
-  const { text, code, shifted } = nextGameKey();
-  const name = keyName(code);
+  const words = keyWords(targetText(game)[pos]);
   const hint = $("gameHint");
   hint.classList.toggle("error", !!typed && !paused);
   if (paused) say(hint, "resume");
   else if (typed) {
     const seeking = kind === "balloons" && locked === null;
     const key = seeking && !balloonOf(game, typed) ? "noBalloon" : "wrong";
-    say(hint, key, t(key)({ typed, wanted: text[pos], name, shifted }));
-  } else
-    say(hint, "hint", t("hint")({ finger: fingerOf(code), name, shifted }));
+    say(hint, key, t(key)({ ...words, typed }));
+  } else say(hint, "hint", t("hint")(words));
 }
 
 function drawScore() {
@@ -679,7 +670,7 @@ function awayItem(text) {
     el(
       "small",
       {},
-      [...text].map((glyph) => pressName(prefs.layout, glyph)).join(", "),
+      [...text].map((glyph) => pressName(glyph)).join(", "),
     ),
   );
 }

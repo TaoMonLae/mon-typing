@@ -41,6 +41,8 @@ The native app opens in practice with Mon Anonta selected and guidance in Mon an
 
 On both, you type in Unicode order: the consonant first, then ေ. For တၟေၚ်, type တ ၟ ေ ၚ ်. The Mon Anonta keyboard for Keyman is different and needs ေ first.
 
+On phones, the tutor shows phone rows in place of the computer keyboard. The Mon Anonta rows come from the phone layout of Mon Anonta for Keyman by Anonta Mon (MIT). The Mon A1 rows are the ones Tao Mon Lae made for MBoard. Both are in `phone-keys.js`.
+
 ## Run the web version
 
 Open `index.html` in a browser. There is nothing to install. **Start typing** opens `practice.html`, the tutor.

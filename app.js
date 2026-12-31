@@ -12,6 +12,9 @@ const VIEW_MARGIN = 8;
 const phone = window.matchMedia(
   "(max-width: 900px), (max-height: 500px)",
 );
+const phoneScreen = window.matchMedia(
+  "(pointer: coarse) and (max-width: 599px), (pointer: coarse) and (max-height: 500px)",
+);
 const shortWindow = window.matchMedia("(max-height: 700px)");
 const DRILL_WORDS = 8;
 const DRILL_REPEATS = 5;
@@ -43,6 +46,7 @@ const prefs = {
   audio: read(STORAGE.oldSound, true),
   shuffle: false,
   upper: true,
+  phoneKeys: true,
   lineKeyboard: true,
   gameKeyboard: true,
   testMinutes: TEST_MINUTES[0],
@@ -76,6 +80,7 @@ let lastKey = 0;
 let paused = false;
 let shift = false;
 let latched = false;
+let layer = "letters";
 let wrong = null;
 let keysChanged = false;
 
@@ -130,6 +135,14 @@ const speed = () =>
     ((session.done + session.pos) * 12000) / Math.max(1000, elapsed()),
   );
 const upperCase = () => shift || latched;
+const usesPhoneKeys = () => prefs.phoneKeys && phoneScreen.matches;
+const phoneMap = () => phoneKeyboards[prefs.layout].map;
+const keyFor = (glyph) =>
+  usesPhoneKeys()
+    ? findPhoneKey(prefs.layout, glyph)
+    : findKey(prefs.layout, glyph);
+const glyphOn = (code, shifted) =>
+  (phoneMap()[code] ?? layouts[prefs.layout][code])?.[Number(shifted)];
 const isTest = () => session?.level === TEST;
 const isRunningTest = () => isTest() && started !== null;
 const timeLeft = () => Math.max(0, session.limit - elapsed());
@@ -169,6 +182,7 @@ function leaveSession() {
   saveSession();
   saveKeys();
   shift = latched = false;
+  layer = "letters";
 }
 
 function loadLine() {
@@ -476,21 +490,37 @@ function drawPrompt() {
   $("ahead").textContent = lineAt(session.index + 1) ?? "\u00a0";
 }
 
-function nextKey() {
-  return findKey(prefs.layout, steps[session.pos].glyph);
+const nextKey = () => keyFor(steps[session.pos].glyph);
+
+function keyLabel(glyph) {
+  const { code, shifted } = keyFor(glyph);
+  if (code === "Space") return t("space");
+  if (!usesPhoneKeys()) return shiftName(keyName(code), shifted);
+  if (shifted) return "Shift";
+  return layerOf(code) === "numbers" ? LAYER_LABELS.numbers : "";
+}
+
+function keyWords(glyph) {
+  const { code, shifted } = keyFor(glyph);
+  const spoken = code === "Space" ? t("space") : glyph;
+  if (!usesPhoneKeys()) {
+    const name = code === "Space" ? spoken : keyName(code);
+    return { finger: fingerOf(code), name, shifted, wanted: spoken };
+  }
+  const step = phoneStep({ code, shifted }, { layer, upper: upperCase() });
+  const first = { Layer: LAYER_LABELS[otherLayer(layer)], Shift: "Shift" }[step];
+  return { tap: true, first, name: spoken, wanted: spoken };
 }
 
 function drawKeySequence(node, line, pos) {
   const { from, to } = syllableAt(line, pos);
   node.replaceChildren(
     ...keySteps(line).slice(from, to).map(({ glyph }, i) => {
-      const { code, shifted } = findKey(prefs.layout, glyph);
       const at = from + i;
-      const name = code === "Space" ? t("space") : keyName(code);
       return el(
         "kbd",
         { class: at === pos ? "now" : at < pos ? "done" : null },
-        shiftName(name, shifted),
+        keyLabel(glyph),
         glyph === " " ? "" : mon(glyph),
       );
     }),
@@ -498,9 +528,7 @@ function drawKeySequence(node, line, pos) {
 }
 
 function drawHint() {
-  const { code, shifted } = nextKey();
-  const name = code === "Space" ? t("space") : keyName(code);
-  const wanted = code === "Space" ? t("space") : steps[session.pos].glyph;
+  const words = keyWords(steps[session.pos].glyph);
   const hint = $("hint");
   hint.classList.toggle("error", !!wrong && !paused);
   if (paused) say(hint, "resume");
@@ -509,13 +537,11 @@ function drawHint() {
       hint,
       "wrong",
       t("wrong")({
+        ...words,
         typed: wrong.glyph === " " ? t("space") : wrong.glyph,
-        wanted,
-        name,
-        shifted,
       }),
     );
-  else say(hint, "hint", t("hint")({ finger: fingerOf(code), name, shifted }));
+  else say(hint, "hint", t("hint")(words));
 }
 
 function drawCredit() {
@@ -533,15 +559,38 @@ function drawCredit() {
 const keyboardPreference = () =>
   isContinuous(session.level) ? "passageKeyboard" : "lineKeyboard";
 
-const boardState = (next, slip) => ({
-  layout: prefs.layout,
-  next,
-  wrongCode: slip?.code,
-  wrongGlyph: slip?.glyph,
-  upper: upperCase(),
-  showUpper: prefs.upper,
-  spaceLabel: t("space"),
-});
+function boardState(next, slip) {
+  const state = {
+    layout: prefs.layout,
+    next,
+    wrongCode: slip?.code,
+    wrongGlyph: slip?.glyph,
+    upper: upperCase(),
+    showUpper: prefs.upper,
+    spaceLabel: t("space"),
+  };
+  if (!usesPhoneKeys()) return state;
+  return {
+    ...state,
+    map: phoneMap(),
+    layer,
+    next: { code: phoneStep(next, { layer, upper: upperCase() }) },
+    wrongCode: slip && keyFor(slip.glyph)?.code,
+  };
+}
+
+function setUpBoard() {
+  const phoneKeys = usesPhoneKeys();
+  $("keyboard").classList.toggle("phone-keyboard", phoneKeys);
+  document.body.classList.toggle("phone-keys", phoneKeys);
+  if (phoneKeys)
+    layKeys(
+      `${prefs.layout} ${layer}`,
+      phoneKeyboards[prefs.layout].rows[layer],
+      pressBoardKey,
+    );
+  else layKeys("computer", BOARD_ROWS, pressBoardKey);
+}
 
 function drawTray() {
   const shown = prefs[keyboardPreference()];
@@ -552,10 +601,18 @@ function drawTray() {
   $("restart").hidden = isTest();
   $("pause").hidden = isTest() && !isRunningTest();
   say($("pause"), isTest() ? "stopTest" : paused ? "resume" : "pause");
+  setUpBoard();
   drawBoard(boardState(nextKey(), wrong));
 }
 
-const drawKeys = () => (view === "game" ? drawGameKeys() : drawTray());
+function drawKeys() {
+  if (view === "game") {
+    drawGameKeys();
+    return;
+  }
+  drawHint();
+  drawTray();
+}
 
 function fitPrompt() {
   const { classList } = $("prompt");
@@ -1113,20 +1170,26 @@ function erase() {
 
 function press(code, shifted) {
   if (!isTyping()) return;
+  if (code === "Layer") {
+    layer = otherLayer(layer);
+    latched = false;
+    drawKeys();
+    return;
+  }
   if (view === "game") {
     pressInGame(code, shifted);
     return;
   }
   if (code === "Shift") {
     latched = !latched;
-    drawTray();
+    drawKeys();
     return;
   }
   if (code === "Backspace") {
     erase();
     return;
   }
-  const glyph = layouts[prefs.layout][code]?.[Number(shifted)];
+  const glyph = glyphOn(code, shifted);
   if (!glyph) return;
   if (isRunningTest() && !timeLeft()) {
     finishTest();
@@ -1312,6 +1375,7 @@ for (const query of [phone, shortWindow])
   query.addEventListener("change", () => {
     if (view === "practice") drawPractice();
   });
+phoneScreen.addEventListener("change", drawAll);
 window.addEventListener("blur", () => {
   shift = false;
   if (view === "game") pauseGame();
@@ -1409,5 +1473,5 @@ $("resultTitle").onkeydown = (event) => {
 document
   .querySelectorAll("[data-icon]")
   .forEach((node) => node.append(icon(node.dataset.icon)));
-buildBoard(pressBoardKey);
+buildHands();
 if (!openHash()) openLesson(prefs.lesson);

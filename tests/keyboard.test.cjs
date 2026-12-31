@@ -243,6 +243,8 @@ test("Every finger that lands on a key types it once", () => {
   );
   const pressed = new Set();
   const node = {
+    dataset: {},
+    querySelector: () => null,
     classList: {
       add: (name) => pressed.add(name),
       remove: (name) => pressed.delete(name),
@@ -265,3 +267,53 @@ test("The phone layout starts at the same size in every file", () => {
   for (const name of ["practice.css", "games.css", "celebration.css"])
     assert.ok(source(name).includes(`@media ${query} {`), name);
 });
+
+const phone = runInNewContext(
+  [
+    source("keymaps.js"),
+    source("phone-keys.js"),
+    "({ phoneKeyboards, findPhoneKey, layerOf, phoneStep, otherLayer })",
+  ].join("\n"),
+  { window: {} },
+);
+
+for (const layout of Object.keys(layouts)) {
+  const { rows, map } = phone.phoneKeyboards[layout];
+
+  test(layout + " phone keys type every letter the computer keyboard has", () => {
+    for (const glyph of new Set(codes.flatMap((code) => layouts[layout][code]).join("")))
+      assert.ok(phone.findPhoneKey(layout, glyph), glyph);
+  });
+
+  test(layout + " phone keys never repeat a letter", () => {
+    const glyphs = Object.entries(map)
+      .filter(([code]) => code !== "Space")
+      .flatMap(([, pair]) => pair)
+      .filter(Boolean);
+    assert.equal(new Set(glyphs).size, glyphs.length);
+  });
+
+  test(layout + " phone keystrokes produce every line exactly", () => {
+    for (const line of Object.values(lessons).flatMap((lesson) => lesson.lines)) {
+      let layer = "letters";
+      let upper = false;
+      let typed = "";
+      for (const { glyph } of keySteps(line)) {
+        const key = phone.findPhoneKey(layout, glyph);
+        for (let taps = 0; taps < 3; taps++) {
+          const step = phone.phoneStep(key, { layer, upper });
+          if (step === "Layer") [layer, upper] = [phone.otherLayer(layer), false];
+          else if (step === "Shift") upper = !upper;
+          else {
+            const shown = rows[layer].flat().some(({ code }) => code === step);
+            assert.ok(shown, glyph);
+            typed += map[step][Number(upper)];
+            upper = false;
+            break;
+          }
+        }
+      }
+      assert.equal(typed, line);
+    }
+  });
+}

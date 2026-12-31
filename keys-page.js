@@ -1,7 +1,9 @@
 const BADGE_FROM = 5;
 
 function heatKey(layout, glyphs, { code, units }) {
-  const pair = layouts[layout][code];
+  const phoneKeys = usesPhoneKeys();
+  const map = phoneKeys ? phoneMap() : layouts[layout];
+  const pair = map[code];
   const letters = pair && code !== "Space";
   const percent = letters ? missRateOfKey(glyphs, pair) : null;
   const heat = letters ? `heat-${heatOf(percent).name}` : "plain";
@@ -14,23 +16,26 @@ function heatKey(layout, glyphs, { code, units }) {
     },
     letters
       ? [
-          el("span", { class: "key-name" }, keyName(code)),
+          phoneKeys ? "" : el("span", { class: "key-name" }, keyName(code)),
           mon(pair[0], { class: "key-glyph" }),
           percent >= BADGE_FROM
             ? el("span", { class: "key-rate" }, num(`${percent}%`))
-            : mon(pair[1], { class: "key-upper" }),
+            : mon(pair[1] ?? "", { class: "key-upper" }),
         ]
       : el(
           "span",
           { class: "key-name" },
-          KEY_LABELS[code] || t("space"),
+          phoneKeys && code !== "Space" ? "" : KEY_LABELS[code] || t("space"),
         ),
   );
 }
 
 function drawHeat(layout, glyphs) {
+  const phoneKeys = usesPhoneKeys();
+  const rows = phoneKeys ? phoneKeyboards[layout].rows.letters : BOARD_ROWS;
+  $("heat").classList.toggle("phone-keyboard", phoneKeys);
   $("heat").replaceChildren(
-    ...BOARD_ROWS.map((row) =>
+    ...rows.map((row) =>
       el(
         "div",
         { class: "key-row" },
@@ -50,9 +55,11 @@ function drawHeat(layout, glyphs) {
   );
 }
 
-function pressName(layout, glyph) {
-  const { code, shifted } = findKey(layout, glyph);
-  return code === "Space" ? t("space") : shiftName(keyName(code), shifted);
+function pressName(glyph) {
+  const { code, shifted } = keyFor(glyph);
+  if (code === "Space") return t("space");
+  if (usesPhoneKeys()) return `${keyLabel(glyph)} ${glyph}`.trim();
+  return shiftName(keyName(code), shifted);
 }
 
 function weakRow(layout, { glyph, percent, typed }) {
@@ -61,14 +68,14 @@ function weakRow(layout, { glyph, percent, typed }) {
       ? [
           typed === " " ? "" : mon(typed),
           " ",
-          el("small", {}, pressName(layout, typed)),
+          el("small", {}, pressName(typed)),
         ]
       : [];
   return el(
     "tr",
     {},
     el("th", { scope: "row" }, mon(glyph)),
-    el("td", {}, pressName(layout, glyph)),
+    el("td", {}, pressName(glyph)),
     el("td", {}, num(`${percent}%`)),
     el("td", {}, mistake),
   );

@@ -36,13 +36,19 @@ const BOARD_ROWS = [
   [{ code: "Space", units: 6.25 }],
 ];
 const boardKeys = [];
+let boardName = "";
 
 function followTouch(node, onTouch) {
-  const lift = () => node.classList.remove("pressed");
+  const lift = () => {
+    node.classList.remove("pressed");
+    node.querySelector(".key-pop")?.remove();
+  };
   node.ontouchstart = (event) => {
     event.preventDefault();
-    node.classList.add("pressed");
+    const glyph = node.dataset.glyph;
     onTouch();
+    node.classList.add("pressed");
+    if (glyph) node.append(mon(glyph, { class: "key-pop", "aria-hidden": "true" }));
   };
   node.ontouchend = lift;
   node.ontouchcancel = lift;
@@ -82,9 +88,12 @@ function drawHand(side) {
   );
 }
 
-function buildBoard(onPress) {
-  $("keyboard").append(
-    ...BOARD_ROWS.map((row) =>
+function layKeys(name, rows, onPress) {
+  if (name === boardName) return;
+  boardName = name;
+  boardKeys.length = 0;
+  $("keyboard").replaceChildren(
+    ...rows.map((row) =>
       el(
         "div",
         { class: "key-row" },
@@ -92,8 +101,50 @@ function buildBoard(onPress) {
       ),
     ),
   );
+}
+
+function buildHands() {
   $("leftHand").append(drawHand("L"));
   $("rightHand").append(drawHand("R"));
+}
+
+function drawPhoneKey({ node, code }, state) {
+  const { map, layer, next, wrongCode, wrongGlyph, upper, showUpper } = state;
+  const { choices, spaceLabel } = state;
+  const active = code === next.code;
+  const miss = code === wrongCode;
+  const wanted = choices || [];
+  const offered = wanted.some((key) =>
+    code === "Shift"
+      ? key.shifted !== upper
+      : key.code === code && key.shifted === upper,
+  );
+  const dimmed = choices && !offered && !active && !miss && code !== "Backspace";
+  node.classList.toggle("active", active);
+  node.classList.toggle("miss", miss);
+  node.classList.toggle("held", upper && code === "Shift" && !active);
+  node.classList.toggle("choice", offered);
+  node.classList.toggle("dimmed", !!dimmed);
+  const pair = map[code];
+  delete node.dataset.glyph;
+  if (!pair || code === "Space") {
+    const label = LAYER_LABELS[otherLayer(layer)];
+    const names = { Space: spaceLabel, Layer: mon(label) };
+    node.replaceChildren(
+      el("span", { class: "key-name" }, names[code] ?? icon(code)),
+    );
+    const spoken = { Space: spaceLabel, Layer: label, Backspace: "Delete" };
+    node.setAttribute("aria-label", spoken[code] ?? code);
+    return;
+  }
+  const glyph = miss ? wrongGlyph : pair[Number(upper)];
+  const second = !upper && !active && !miss && !dimmed && pair[1];
+  node.dataset.glyph = pair[Number(upper)] ?? "";
+  node.replaceChildren(
+    mon(glyph ?? "", { class: "key-glyph" }),
+    showUpper && second ? mon(second, { class: "key-upper" }) : "",
+  );
+  node.setAttribute("aria-label", glyph ?? "");
 }
 
 function drawKey({ node, code, side }, state) {
@@ -149,6 +200,7 @@ function drawHands(next) {
 }
 
 function drawBoard(state) {
-  boardKeys.forEach((key) => drawKey(key, state));
-  drawHands(state.next);
+  const draw = state.map ? drawPhoneKey : drawKey;
+  boardKeys.forEach((key) => draw(key, state));
+  if (!state.map) drawHands(state.next);
 }

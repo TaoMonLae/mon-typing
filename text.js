@@ -6,6 +6,13 @@ const FINGERS_MON = {
   I: "တဲစၞောန်",
 };
 const shiftName = (name, shifted) => (shifted ? `Shift ${name}` : name);
+const pressEnglish = ({ tap, first, name, shifted }) => {
+  if (tap) return first ? `Tap ${first}, then ${name}` : `Tap ${name}`;
+  return shifted ? `Hold Shift, then press ${name}` : `Press ${name}`;
+};
+const pressMon = ({ tap, first, name, shifted }) =>
+  tap && first ? `${first} ${name}` : shiftName(name, shifted);
+const purposeOf = ({ name, wanted }) => (wanted === name ? "" : ` for ${wanted}`);
 
 const TEXT = {
   en: {
@@ -24,6 +31,7 @@ const TEXT = {
     hideKeyboard: "Hide keyboard",
     hands: "Hands beside the keyboard",
     shiftLetters: "Shift letters on keys",
+    phoneKeyboard: "Phone keyboard",
     darkMode: "Dark mode",
     sounds: "Key sounds",
     shuffle: "Shuffle lines",
@@ -119,10 +127,8 @@ const TEXT = {
     whichFirst: "Which part comes first?",
     whatNext: "What comes next?",
     goesUnder: "Now the letter that goes under.",
-    wrongOrder: ({ typed, wanted, name, shifted }) => {
-      const action = shifted ? "Hold Shift, then press" : "Press";
-      return `${wanted} comes before ${typed}. ${action} ${name}.`;
-    },
+    wrongOrder: ({ typed, ...key }) =>
+      `${key.wanted} comes before ${typed}. ${pressEnglish(key)}.`,
     buildFull: "The stone is finished",
     orderMissed: "Not right the first time, and the order to type them",
     play: "Play",
@@ -145,10 +151,8 @@ const TEXT = {
     pileNoRoom: "No room left",
     endGame: "End game",
     resumeGame: "Resume",
-    noBalloon: ({ typed, wanted, name, shifted }) => {
-      const action = shifted ? "Hold Shift, then press" : "Press";
-      return `No balloon has ${typed}. ${action} ${name} for ${wanted}.`;
-    },
+    noBalloon: ({ typed, ...key }) =>
+      `No balloon has ${typed}. ${pressEnglish(key)}${purposeOf(key)}.`,
     balloonsFull: "Five balloons got away",
     stackFull: "The pile is full",
     gameEnded: "You ended the game",
@@ -212,17 +216,16 @@ const TEXT = {
     finishedIn: (count, time) => `${count} lines in ${time}.`,
     newBest: (wpm) => `New best speed. It was ${wpm} WPM.`,
     previousBest: (wpm) => `Your best speed here is ${wpm} WPM.`,
-    hint: ({ finger, name, shifted }) => {
+    hint: ({ finger, ...key }) => {
+      if (key.tap) return pressEnglish(key);
+      const { name, shifted } = key;
       if (finger === "TH") return "Either thumb on Space";
       const side = isLeft(finger) ? "Left" : "Right";
       const other = shifted ? ", other hand holds Shift" : "";
       return `${side} ${FINGERS_EN[finger[1]]} finger on ${name}${other}`;
     },
-    wrong: ({ typed, wanted, name, shifted }) => {
-      const action = shifted ? "Hold Shift, then press" : "Press";
-      const purpose = wanted === name ? "" : ` for ${wanted}`;
-      return `That typed ${typed}. ${action} ${name}${purpose}.`;
-    },
+    wrong: ({ typed, ...key }) =>
+      `That typed ${typed}. ${pressEnglish(key)}${purposeOf(key)}.`,
     credits: {
       book: "From the book ဗီုဂလာန်မန်, compiled by ရာမညသဳရိန္ဓရ, collected by Mon Thit Sa",
       wiki: "From Mon Wikipedia, CC BY-SA 4.0",
@@ -344,8 +347,8 @@ const TEXT = {
     whichFirst: "မလိက်လဵုကၠုၚ်ကၠာရော။",
     whatNext: "လက်ကရဴမုကၠုၚ်ရော။",
     goesUnder: "လၟုဟ်မလိက်ကွက်။",
-    wrongOrder: ({ typed, wanted, name, shifted }) =>
-      `${wanted} ကၠုၚ်ကၠာနူ ${typed}။ ဍဵု ${shiftName(name, shifted)}။`,
+    wrongOrder: ({ typed, ...key }) =>
+      `${key.wanted} ကၠုၚ်ကၠာနူ ${typed}။ ဍဵု ${pressMon(key)}။`,
     buildFull: "လိက်ဂှ်တုဲဒှ်အာယျ။",
     orderMissed: "လၟေၚ်တက်လိက်ကၠာအိုတ်ဟွံဒးဏီ",
     play: "ဝေၚ်",
@@ -368,8 +371,10 @@ const TEXT = {
     pileNoRoom: "ဟွံမွဲရ",
     endGame: "ပဒေါံပေါဲပြိုၚ်",
     resumeGame: "ဆက်",
-    noBalloon: ({ typed, wanted, name, shifted }) =>
-      `ဗဝ်မွဲမဟွံဂွံတက်လဝ်ရ။ ${typed}။ ဍဵု ${shiftName(name, shifted)} သွက် ${wanted} ညိ။`,
+    noBalloon: ({ typed, ...key }) =>
+      key.tap
+        ? `ဗဝ်မွဲမဟွံဂွံတက်လဝ်ရ။ ${typed}။ ဍဵု ${pressMon(key)} ညိ။`
+        : `ဗဝ်မွဲမဟွံဂွံတက်လဝ်ရ။ ${typed}။ ဍဵု ${pressMon(key)} သွက် ${key.wanted} ညိ။`,
     balloonsFull: "ဗဝ်မသုန်မဗၠးတိတ်အာ",
     stackFull: "ဗွဝ်ပေၚ်အာယျ",
     gameEnded: "မၞးပဒေါံထောံပေါဲပြိုၚ်ယျ",
@@ -434,13 +439,14 @@ const TEXT = {
     finishedIn: (count, time) => `${count} ပၞောန် ပ္ဍဲ ${time} မိနေတ်`,
     newBest: (wpm) => `အသိၚ်တက်လိက်တၟိ။ ကၠာတေံဂှ် ${wpm} WPM`,
     previousBest: (wpm) => `အသိၚ်တက်လိက်ပရဟ်ဣဏအ်ဂှ် ${wpm} WPM ရ။`,
-    hint: ({ finger, name, shifted }) => {
+    hint: ({ finger, ...key }) => {
+      if (key.tap) return `ဍဵု ${pressMon(key)}`;
       if (finger === "TH") return "ၝောံတဲ · ခြာ";
       const side = isLeft(finger) ? "ပါဲ" : "ပုၚ်";
-      return `${side} · ${FINGERS_MON[finger[1]]} · ${shiftName(name, shifted)}`;
+      return `${side} · ${FINGERS_MON[finger[1]]} · ${pressMon(key)}`;
     },
-    wrong: ({ wanted, name, shifted }) =>
-      `တက်ပၠန် · ${shiftName(name, shifted)}${wanted === name ? "" : ` → ${wanted}`}`,
+    wrong: ({ wanted, name, ...key }) =>
+      `တက်ပၠန် · ${pressMon({ name, ...key })}${wanted === name ? "" : ` → ${wanted}`}`,
   },
 };
 

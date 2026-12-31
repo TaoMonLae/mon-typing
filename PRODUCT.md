@@ -4,7 +4,7 @@
 web
 
 ## Users
-Mon learners using a physical keyboard or tapping keys. The native Mac app pairs Mon and English for navigation and finger guidance, with single-language options in Settings. Learners start with the keyboard visible.
+Mon learners using a physical keyboard, or typing with their thumbs on a phone keyboard. The native Mac app pairs Mon and English for navigation and finger guidance, with single-language options in Settings. Learners start with the keyboard visible.
 
 ## Product Purpose
 Learn to type Mon step by step, review mistakes, play typing games and track progress locally. The course runs in order: alphabet, vowels, words, proverbs, sentences, paragraphs, articles.

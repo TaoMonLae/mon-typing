@@ -56,6 +56,10 @@
   --quiet-key: #fbf8f1;
   --quiet-edge: #d8cebb;
   --key-soft: #4e463b;
+  --phone-key: #fff;
+  --phone-key-edge: #d3c9b6;
+  --phone-tool: #ddd2bd;
+  --phone-tool-edge: #c3b69d;
   --space-key: #fff;
   --space-edge: #d3c9b6;
   --little: #fce0e2;
@@ -158,6 +162,10 @@
   --quiet-key: #302821;
   --quiet-edge: #1d1813;
   --key-soft: #e9dfcc;
+  --phone-key: #4a3f34;
+  --phone-key-edge: #1d1813;
+  --phone-tool: #332b23;
+  --phone-tool-edge: #1d1813;
   --space-key: #40372e;
   --space-edge: #28211a;
   --little: #7e3d4a;

@@ -235,8 +235,9 @@ function clusters(text) {
 
 const keySteps = (text) => [...text].map((glyph, at) => ({ glyph, at }));
 
-function findKey(layout, glyph) {
-  const map = layouts[layout];
+function findIn(map, glyph) {
   const code = Object.keys(map).find((id) => map[id].includes(glyph));
   return code && { code, shifted: map[code][0] !== glyph };
 }
+
+const findKey = (layout, glyph) => findIn(layouts[layout], glyph);

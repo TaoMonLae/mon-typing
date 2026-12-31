@@ -235,3 +235,33 @@ test("styles only use colours and sizes that are defined", () => {
   for (const [, name] of styles.matchAll(/var\((--[\w-]+)/g))
     assert.ok(defined.has(name), name);
 });
+
+test("Every finger that lands on a key types it once", () => {
+  const { followTouch } = runInNewContext(
+    `${source("board.js")}\n({ followTouch })`,
+    { window: { ROWS: [[], [], [], []] } },
+  );
+  const pressed = new Set();
+  const node = {
+    classList: {
+      add: (name) => pressed.add(name),
+      remove: (name) => pressed.delete(name),
+    },
+  };
+  let typed = 0;
+  let clickStopped = false;
+  followTouch(node, () => typed++);
+  node.ontouchstart({ preventDefault: () => (clickStopped = true) });
+  assert.equal(typed, 1);
+  assert.ok(clickStopped);
+  assert.ok(pressed.has("pressed"));
+  node.ontouchend();
+  assert.equal(typed, 1);
+  assert.equal(pressed.size, 0);
+});
+
+test("The phone layout starts at the same size in every file", () => {
+  const [, query] = source("app.js").match(/phone = window\.matchMedia\(\s*"([^"]+)"/);
+  for (const name of ["practice.css", "games.css", "celebration.css"])
+    assert.ok(source(name).includes(`@media ${query} {`), name);
+});

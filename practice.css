@@ -499,8 +499,10 @@ kbd.now {
   border-radius: 10px;
   font-size: 15px;
 }
-.tray-actions button:hover {
-  background: var(--stone-deep);
+@media (hover: hover) {
+  .tray-actions button:hover {
+    background: var(--stone-deep);
+  }
 }
 .board {
   display: flex;
@@ -541,6 +543,7 @@ kbd.now {
 }
 .keyboard {
   --gap: 6px;
+  touch-action: manipulation;
   display: flex;
   flex: 1 1 0;
   flex-direction: column;
@@ -561,13 +564,27 @@ kbd.now {
   padding: 0;
   border-radius: 9px;
 }
-.key-row .key:hover {
-  filter: brightness(0.96);
+.key-row .key::before {
+  position: absolute;
+  inset: calc(var(--gap) / -2);
+  content: "";
+}
+.key-row .key > * {
+  pointer-events: none;
+}
+@media (hover: hover) {
+  .key-row .key:hover {
+    filter: brightness(0.96);
+  }
 }
 .key-row .key.active,
 .key-row .key.miss,
+.key-row .key.pressed,
 .key-row .key:active {
   transform: translateY(2px);
+}
+.key-row .key.pressed {
+  filter: brightness(0.9);
 }
 .key-row .blank {
   color: var(--faint);
@@ -1259,7 +1276,13 @@ html:lang(mnw) .scores:not(:has(small:not([hidden]))) {
     text-align: center;
   }
 }
-@media (max-height: 800px) and (min-width: 761px) {
+@media (max-width: 1100px), (max-width: 1200px) and (pointer: coarse) {
+  .hand,
+  .settings [value="guide"] {
+    display: none;
+  }
+}
+@media (max-height: 800px) and (min-width: 901px) and (min-height: 501px) {
   .test-bar {
     row-gap: 0;
   }
@@ -1281,7 +1304,7 @@ html:lang(mnw) .scores:not(:has(small:not([hidden]))) {
     font-size: 18px;
   }
 }
-@media (max-width: 760px) {
+@media (max-width: 900px), (max-height: 500px) {
   body {
     flex-direction: column;
   }
@@ -1309,8 +1332,9 @@ html:lang(mnw) .scores:not(:has(small:not([hidden]))) {
   .rail-bird,
   .wide,
   .hand,
+  .settings [value="guide"],
   .key-row .blank,
-  .key-upper {
+  .key-row .key::after {
     display: none;
   }
   .strip {
@@ -1493,5 +1517,167 @@ html:lang(mnw) .scores:not(:has(small:not([hidden]))) {
   .chip-stages [aria-current="true"] {
     background: var(--amber);
     color: var(--on-amber);
+  }
+}
+@media (max-width: 599px), (max-height: 500px) {
+  .key-upper,
+  .settings [value="upper"] {
+    display: none;
+  }
+}
+@media (min-width: 600px) and (max-width: 900px) and (min-height: 700px) {
+  .exercise {
+    justify-content: center;
+  }
+  .tray {
+    padding: 8px 12px 16px;
+  }
+  .tray-tools .segmented button,
+  .tray-actions button {
+    padding: 4px 12px 0;
+    font-size: 15px;
+  }
+  .keyboard {
+    --gap: 5px;
+  }
+  .key-row .key {
+    height: 58px;
+    border-radius: 8px;
+  }
+  .key-name {
+    right: auto;
+    left: 6px;
+    font-size: 12px;
+  }
+  .key-row :is([data-code="Backspace"], [data-code="Shift"], [data-code="Space"]) .key-name {
+    right: 0;
+    left: 0;
+    font-size: 14px;
+  }
+  .key-upper {
+    right: 5px;
+  }
+  .key-glyph {
+    bottom: 5px;
+    font-size: 23px;
+  }
+}
+@media (max-width: 360px) {
+  .lesson-button:has(#lessonTitle:not(:empty)) #stageName {
+    display: none;
+  }
+  .rail .theme-switch {
+    display: none;
+  }
+  .tray-tools {
+    gap: 0;
+  }
+  .tray-tools .segmented button,
+  .tray-actions button {
+    padding-inline: 5px;
+  }
+  .key-row :is([data-code="Backspace"], [data-code="Shift"]) .key-name {
+    font-size: 10px;
+  }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  body:has(#practice:not([hidden])) .rail {
+    display: none;
+  }
+  .strip {
+    flex-wrap: nowrap;
+    column-gap: 10px;
+    min-height: 46px;
+    padding-block: 0;
+  }
+  .lesson-button {
+    flex: 0 1 auto;
+  }
+  .line-progress {
+    flex: 1 1 120px;
+    order: 0;
+  }
+  .settings {
+    max-height: calc(100dvh - 60px);
+    overflow-y: auto;
+  }
+  .exercise {
+    padding: 0 16px 6px;
+  }
+  .ahead {
+    display: none;
+  }
+  .guide {
+    min-height: 38px;
+    margin-top: 2px;
+  }
+  .guide kbd {
+    height: 36px;
+  }
+  .credit {
+    margin-top: 4px;
+  }
+  .test-bar {
+    min-height: 38px;
+  }
+  .clock {
+    font-size: 26px;
+  }
+  .key-row .key {
+    height: clamp(29px, 9.4dvh, 40px);
+  }
+  .key-name {
+    top: 1px;
+    right: auto;
+    left: 5px;
+    line-height: 13px;
+  }
+  .key-row :is([data-code="Backspace"], [data-code="Shift"], [data-code="Space"]) .key-name {
+    top: 0;
+    right: 0;
+    left: 0;
+    line-height: calc(clamp(29px, 9.4dvh, 40px) - 4px);
+  }
+  .key-glyph {
+    bottom: 3px;
+    line-height: 1.4;
+  }
+  .board {
+    container-type: inline-size;
+  }
+  @container (max-width: 560px) {
+    .key-name {
+      left: 3px;
+      font-size: 9px;
+      line-height: 11px;
+    }
+    .key-glyph {
+      left: 5px;
+      bottom: 2px;
+      font-size: 16px;
+    }
+  }
+  #practiceTray:has(#board:not([hidden])) {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 8px;
+    padding: 6px 8px;
+  }
+  #practiceTray .board {
+    margin: 0;
+    max-width: none;
+  }
+  #practiceTray .keyboard {
+    max-width: none;
+  }
+  #practiceTray:has(#board:not([hidden])) :is(.tray-tools, .layouts, .tray-actions) {
+    flex-flow: column nowrap;
+    align-items: stretch;
+  }
+  #practiceTray:has(#board:not([hidden])) :is(.layouts, .tray-actions) button {
+    min-height: 31px;
+  }
+  #practiceTray #toggleKeyboard[aria-expanded="true"] {
+    width: 100%;
   }
 }

@@ -336,6 +336,9 @@ button {
   color: var(--ink);
   box-shadow: inset 0 -4px 0 var(--edge);
   touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
 }
 .finger-LP,
 .finger-RP,

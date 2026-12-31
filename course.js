@@ -163,16 +163,6 @@ const vocabulary = () => [
 const savedKeys = () => mergeKeys({}, read(STORAGE.keys, {}));
 const savedTests = () => mergeTests({}, read(STORAGE.tests, {}));
 
-function syllableAt(text, pos) {
-  let from = 0;
-  for (const cluster of clusters(text)) {
-    if (from + cluster.length > pos)
-      return { from, to: from + cluster.length, cluster };
-    from += cluster.length;
-  }
-  return { from: 0, to: 0, cluster: "" };
-}
-
 function wordAt(text, at) {
   if (text[at] === " ") return "";
   return text.slice(0, at).split(" ").pop() + text.slice(at).split(" ")[0];

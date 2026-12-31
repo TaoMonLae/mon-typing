@@ -38,3 +38,14 @@ const icon = (name) =>
   );
 
 const mon = (text, props = {}) => el("span", { lang: "mnw", ...props }, text);
+
+function download(file) {
+  const link = el("a", {
+    href: URL.createObjectURL(file),
+    download: file.name,
+  });
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 60000);
+}
+
+const onTouch = () => window.matchMedia("(pointer: coarse)").matches;

@@ -105,6 +105,10 @@ Follow the device until the visitor presses the switch, then remember the choice
 
 Each game has its own stage. Stack is crimson, with a red check longyi cloth behind the pile. Balloons is a morning sky over a Mon landscape, and night in dark mode. Build the word is a carved stone in a monastery garden, also with a night picture. Balloons use stronger finger colours than the keys, the same in both themes. Text to type always sits on a plain key or balloon, never straight on artwork. The word on the stone sits on its plain dark middle. The gold and rose ဟံသာ belong to the games and to a finished lesson, and the black engraving to the rest of the site.
 
+### New Year card
+
+`new-year.html` is one Mon river valley in the games' gold and rose artwork. The greeting drives the time of day: each right key lowers the ၂၀၂၆ sun and sends up lanterns, and the last key brings the ၂၀၂၇ sunrise. The scene is drawn on a canvas, and the picture people save is the same drawing at 1080 x 1350. The sun has no rays. The landing page links to it until 15 January 2027.
+
 ## Motion
 
 **Games move, because the movement is the game.** Balloons rise and sway, the ဟံသာ flies to each popped balloon, new words land on the pile, and the parts of a word move from the row into their real places on the stone. Nothing moves until the first key. With reduced motion, balloons climb in small steps and nothing sways, bursts or bounces.

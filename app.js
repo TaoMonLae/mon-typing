@@ -12,9 +12,6 @@ const VIEW_MARGIN = 8;
 const phone = window.matchMedia(
   "(max-width: 900px), (max-height: 500px)",
 );
-const phoneScreen = window.matchMedia(
-  "(pointer: coarse) and (max-width: 599px), (pointer: coarse) and (max-height: 500px)",
-);
 const shortWindow = window.matchMedia("(max-height: 700px)");
 const DRILL_WORDS = 8;
 const DRILL_REPEATS = 5;
@@ -84,27 +81,6 @@ let layer = "letters";
 let wrong = null;
 let keysChanged = false;
 
-const t = (key) => TEXT[prefs.language][key] ?? TEXT.en[key];
-const languageOf = (key) => (TEXT[prefs.language][key] ? prefs.language : "en");
-const num = (value) =>
-  prefs.language === "mnw"
-    ? String(value).replace(/\d/g, (digit) => "၀၁၂၃၄၅၆၇၈၉"[digit])
-    : String(value);
-
-const wholeWords = (content) =>
-  content
-    .split(/( )/)
-    .map((word) => (word === " " ? word : el("span", { class: "word" }, word)));
-
-function say(node, key, content = t(key)) {
-  const language = languageOf(key);
-  if (node.lang === language && node.textContent === content) return;
-  node.lang = language;
-  if (node.lang === "mnw" && node.matches("h1, h2, p"))
-    node.replaceChildren(...wholeWords(content));
-  else node.textContent = content;
-}
-
 const stageName = (stage) =>
   prefs.language === "mnw" ? stage.mon : stage.name;
 const lessonTitle = (id) =>
@@ -134,15 +110,6 @@ const speed = () =>
   Math.round(
     ((session.done + session.pos) * 12000) / Math.max(1000, elapsed()),
   );
-const upperCase = () => shift || latched;
-const usesPhoneKeys = () => prefs.phoneKeys && phoneScreen.matches;
-const phoneMap = () => phoneKeyboards[prefs.layout].map;
-const keyFor = (glyph) =>
-  usesPhoneKeys()
-    ? findPhoneKey(prefs.layout, glyph)
-    : findKey(prefs.layout, glyph);
-const glyphOn = (code, shifted) =>
-  (phoneMap()[code] ?? layouts[prefs.layout][code])?.[Number(shifted)];
 const isTest = () => session?.level === TEST;
 const isRunningTest = () => isTest() && started !== null;
 const timeLeft = () => Math.max(0, session.limit - elapsed());
@@ -492,41 +459,6 @@ function drawPrompt() {
 
 const nextKey = () => keyFor(steps[session.pos].glyph);
 
-function keyLabel(glyph) {
-  const { code, shifted } = keyFor(glyph);
-  if (code === "Space") return t("space");
-  if (!usesPhoneKeys()) return shiftName(keyName(code), shifted);
-  if (shifted) return "Shift";
-  return layerOf(code) === "numbers" ? LAYER_LABELS.numbers : "";
-}
-
-function keyWords(glyph) {
-  const { code, shifted } = keyFor(glyph);
-  const spoken = code === "Space" ? t("space") : glyph;
-  if (!usesPhoneKeys()) {
-    const name = code === "Space" ? spoken : keyName(code);
-    return { finger: fingerOf(code), name, shifted, wanted: spoken };
-  }
-  const step = phoneStep({ code, shifted }, { layer, upper: upperCase() });
-  const first = { Layer: LAYER_LABELS[otherLayer(layer)], Shift: "Shift" }[step];
-  return { tap: true, first, name: spoken, wanted: spoken };
-}
-
-function drawKeySequence(node, line, pos) {
-  const { from, to } = syllableAt(line, pos);
-  node.replaceChildren(
-    ...keySteps(line).slice(from, to).map(({ glyph }, i) => {
-      const at = from + i;
-      return el(
-        "kbd",
-        { class: at === pos ? "now" : at < pos ? "done" : null },
-        keyLabel(glyph),
-        glyph === " " ? "" : mon(glyph),
-      );
-    }),
-  );
-}
-
 function drawHint() {
   const words = keyWords(steps[session.pos].glyph);
   const hint = $("hint");
@@ -558,39 +490,6 @@ function drawCredit() {
 
 const keyboardPreference = () =>
   isContinuous(session.level) ? "passageKeyboard" : "lineKeyboard";
-
-function boardState(next, slip) {
-  const state = {
-    layout: prefs.layout,
-    next,
-    wrongCode: slip?.code,
-    wrongGlyph: slip?.glyph,
-    upper: upperCase(),
-    showUpper: prefs.upper,
-    spaceLabel: t("space"),
-  };
-  if (!usesPhoneKeys()) return state;
-  return {
-    ...state,
-    map: phoneMap(),
-    layer,
-    next: { code: phoneStep(next, { layer, upper: upperCase() }) },
-    wrongCode: slip && keyFor(slip.glyph)?.code,
-  };
-}
-
-function setUpBoard() {
-  const phoneKeys = usesPhoneKeys();
-  $("keyboard").classList.toggle("phone-keyboard", phoneKeys);
-  document.body.classList.toggle("phone-keys", phoneKeys);
-  if (phoneKeys)
-    layKeys(
-      `${prefs.layout} ${layer}`,
-      phoneKeyboards[prefs.layout].rows[layer],
-      pressBoardKey,
-    );
-  else layKeys("computer", BOARD_ROWS, pressBoardKey);
-}
 
 function drawTray() {
   const shown = prefs[keyboardPreference()];
@@ -1111,30 +1010,6 @@ function drawAll() {
   if (view === "game") drawGame();
   if (view === "gameOver") drawGameOver();
 }
-
-let audioContext;
-function wakeSound() {
-  if (audioContext && audioContext.state !== "running") audioContext.resume();
-}
-
-function sound(from, to = from, delay = 0) {
-  if (!prefs.audio || !window.AudioContext) return;
-  audioContext ??= new AudioContext();
-  wakeSound();
-  const now = audioContext.currentTime + delay;
-  const note = audioContext.createOscillator();
-  const gain = audioContext.createGain();
-  note.frequency.setValueAtTime(from, now);
-  note.frequency.exponentialRampToValueAtTime(to, now + 0.09);
-  gain.gain.setValueAtTime(0.055, now);
-  gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.12);
-  note.connect(gain).connect(audioContext.destination);
-  note.start();
-  note.stop(now + 0.12);
-}
-
-const tick = (correct) => sound(correct ? 670 : 190);
-const popSound = () => sound(760, 130);
 
 function finishLine() {
   session.done += session.pos;

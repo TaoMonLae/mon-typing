@@ -264,6 +264,7 @@ const TEXT = {
     hideKeyboard: "ကၠေံကဳဗုက်",
     hands: "နဲထ္ၜးတဲ",
     shiftLetters: "ထ္ၜးအက္ခရ် Shift",
+    phoneKeyboard: "ကောန်ဍေၚ်မန်",
     darkMode: "ဂၠု",
     sounds: "ရမျာၚ်ကောန်ဍေၚ်",
     shuffle: "နှဴ",

@@ -994,7 +994,7 @@ Mon:
 
 236. typeName
 English: Type your name
-Mon: 
+Mon: တက်စုတ်ယၟုမၞးညိ
 
 237. typeNameNote
 English: It is not saved or sent. The certificate is made on your device.
@@ -1006,7 +1006,7 @@ Mon:
 
 239. print
 English: Print
-Mon: 
+Mon: ပ္တိတ်
 
 240. colour
 English: Colour

@@ -490,6 +490,8 @@ const TEXT = {
     finishedLessons: (count) => `ဝွံတက်လိက်တုဲအာ ခန်လ္ၚတ် ${count} ခန်လ္ၚတ် ပ္ဍဲကဵု`,
     teacher: "အ္စာ",
     certificates: "လိက်တၞးစၟတ်သမ္တီ",
+    typeName: "တက်စုတ်ယၟုမၞးညိ",
+    print: "ပ္တိတ်",
   },
 };
 

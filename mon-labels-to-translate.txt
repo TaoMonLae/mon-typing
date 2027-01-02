@@ -950,11 +950,11 @@ Mon:
 
 225. certificatesNote
 English: Your ဟံသာ grows with every stage you finish.
-Mon: 
+Mon: ဇၟာပ်မၞးတုဲအာမွဲအခန်မ္ဂး ကောန်ၜိုပ် ဂှ်ဇၞော်တိုန်ရ။
 
 226. goalStarNote
 English: Reach the goal in every lesson of a stage, and its certificate gets a gold star.
-Mon: 
+Mon: ဂ္စါန်ညံၚ်ဂွံစိုပ်တိုၚ်ပ္ကဴပ္ဍဲဇၟာပ်က္ဆံၚ် တုဲ ကေတ်သၞံၚ်ထဝ်ညိ။
 
 227. allLessonsDone
 English: All {count} lessons are done.

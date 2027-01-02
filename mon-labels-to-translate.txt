@@ -924,7 +924,7 @@ Mon:
 
 219. savePicture
 English: Save picture
-Mon: 
+Mon: ဂိုၚ်စွံဗီုရုပ်
 
 220. newYearShare
 English: Share
@@ -940,7 +940,7 @@ Mon:
 
 223. pictureSaved
 English: Saved. Look in your downloads.
-Mon: 
+Mon: ဂိုၚ်စွံတုဲယျ။ ဗဵုပ္ဍဲဒၞါဲဂြဲဖျေံလဝ်တေံညိ။
 
 224. newYearTrouble
 English: The pictures did not load. Check your internet, then reload the page.
@@ -958,7 +958,7 @@ Mon:
 
 227. allLessonsDone
 English: All {count} lessons are done.
-Mon: 
+Mon: ခန်လ္ၚတ်သီုဖအိုတ် {count} ခန်လ္ၚတ်ဂှ်တုဲအာယျ
 
 228. hongsaHatched
 English: Your ဟံသာ has hatched.
@@ -990,7 +990,7 @@ Mon:
 
 235. nameOnCertificate
 English: Put your name on the certificate
-Mon: 
+Mon: စုတ်ယၟုမၞးလ္တူ လိက်တၞးစၟတ်သမ္တီညိ
 
 236. typeName
 English: Type your name
@@ -998,11 +998,11 @@ Mon: တက်စုတ်ယၟုမၞးညိ
 
 237. typeNameNote
 English: It is not saved or sent. The certificate is made on your device.
-Mon: 
+Mon: ဍေံဟွံဂိုၚ်စွံကေုာံ ပၠံၚ်ဗ္စိုပ်တၞဟ်ဟ်ရ။ လိက်တၞးဂှ်ကၠောန်လဝ်ပ္ဍဲစက်မၞးရ။
 
 238. yourName
 English: Your name
-Mon: 
+Mon: ယၟုမၞး
 
 239. print
 English: Print
@@ -1010,15 +1010,15 @@ Mon: ပ္တိတ်
 
 240. colour
 English: Colour
-Mon: 
+Mon: အရံၚ်
 
 241. blackAndWhite
 English: Black and white
-Mon: 
+Mon: ဗု ကေုာံ ဗ္စံက်
 
 242. teacherLine
 English: Line for a teacher to sign
-Mon: 
+Mon: သွက်အ္စာဂွံချူစၟတ်တဲ
 
 243. pictureTrouble
 English: The picture could not be made. Print the certificate instead.

@@ -962,31 +962,31 @@ Mon: ခန်လ္ၚတ်သီုဖအိုတ် {count} ခန်လ္
 
 228. hongsaHatched
 English: Your ဟံသာ has hatched.
-Mon: 
+Mon: ကောန်ၜိုပ်မၞးဂှ် စဍတ်ယျ။
 
 229. hongsaStands
 English: Your ဟံသာ can stand.
-Mon: 
+Mon: ကောန်ၜိုပ်မၞး စဟတူယျ
 
 230. hongsaWalks
 English: Your ဟံသာ can walk.
-Mon: 
+Mon: ကောန်ၜိုပ်မၞး ကွာ်ဂွံယျ
 
 231. hongsaFeathers
 English: Your ဟံသာ has its first long feathers.
-Mon: 
+Mon: ကောန်ၜိုပ်မၞး သော်သၞေၚ်ဂၠိၚ်တိုန်ကၠာယျ
 
 232. hongsaFlies
 English: Your ဟံသာ can fly.
-Mon: 
+Mon: ကောန်ၜိုပ်မၞးပဝ်ဂွံယျ
 
 233. hongsaGrown
 English: Your ဟံသာ has grown up.
-Mon: 
+Mon: ကောန်ၜိုပ်မၞး စိုပ်အဝဲယျ
 
 234. hongsaRoyal
 English: Your ဟံသာ now wears gold.
-Mon: 
+Mon: ကောန်ၜိုပ်မၞး ဒှ် သာ်ထဝ်ယျ
 
 235. nameOnCertificate
 English: Put your name on the certificate

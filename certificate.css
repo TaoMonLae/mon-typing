@@ -270,6 +270,9 @@
     float-in 1.6s cubic-bezier(0.2, 0.8, 0.3, 1),
     hang 5s 1.6s ease-in-out infinite alternate;
 }
+.stage-finished .result-actions {
+  position: relative;
+}
 .stage-finished .result-actions .button {
   flex-basis: 100%;
 }

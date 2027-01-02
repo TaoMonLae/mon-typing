@@ -134,7 +134,10 @@ function celebrate() {
   $("party").classList.remove("hop", "hop-again");
   $("results").classList.add("arriving");
   const first = lessMotion.matches ? 0 : FIRST_STAR;
-  earnedStars(session).forEach(({ earned }, i) => {
+  const stars = session.finishedStage
+    ? STAR_NOTES.map(() => ({ earned: true }))
+    : earnedStars(session);
+  stars.forEach(({ earned }, i) => {
     if (earned) sound(STAR_NOTES[i], STAR_NOTES[i], first + i * STAR_GAP);
   });
 }

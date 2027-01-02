@@ -1,6 +1,7 @@
 const phoneScreen = window.matchMedia(
   "(pointer: coarse) and (max-width: 599px), (pointer: coarse) and (max-height: 500px)",
 );
+const NO_KEY = { code: "", shifted: false };
 const upperCase = () => shift || latched;
 const usesPhoneKeys = () => prefs.phoneKeys && phoneScreen.matches;
 const phoneMap = () => phoneKeyboards[prefs.layout].map;

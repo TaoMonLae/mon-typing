@@ -28,7 +28,10 @@ const VIEWS = [
   "games",
   "game",
   "gameOver",
+  "certificates",
+  "certificate",
 ];
+const TRAYS = { game: "gameTray", certificate: "certificateTray" };
 const BADGES = {
   first_complete: "firstLesson",
   acc_100: "perfect",
@@ -118,7 +121,7 @@ const weakGlyphs = () =>
   weakestKeys(layoutTallies()).map(({ glyph }) => glyph);
 const settingsOpen = () => !$("settings").hidden;
 const isTyping = () =>
-  ["practice", "game"].includes(view) && !settingsOpen();
+  (["practice", "game"].includes(view) || isNaming()) && !settingsOpen();
 const lineAt = (index) => lessons[session.level].lines[session.order[index]];
 
 function saveSettings() {
@@ -198,9 +201,10 @@ function show(name, focusHeading = !["practice", "game"].includes(name)) {
   if (view === "game" && name !== "game") closeGame();
   view = name;
   $("results").classList.remove("arriving");
-  $(name === "game" ? "gameTray" : "practiceTray").append($("board"));
+  $(TRAYS[name] ?? "practiceTray").append($("board"));
   for (const id of VIEWS) $(id).hidden = id !== name;
   $("settings").hidden = true;
+  $("sheetPaper").media = "not all";
   drawAll();
   window.scrollTo(0, 0);
   keepLineInView();
@@ -238,11 +242,15 @@ function countDone(stage) {
   return lessonIds(stage).filter((id) => progress[id]).length;
 }
 
+const isCertificateView = () =>
+  ["certificates", "certificate"].includes(view);
+
 function activePlace() {
   if (view === "keys" || view === OWN) return view;
   if (isRound()) return lessons[session.level].stage;
   if (isGameView()) return "games";
   if (view === "lessons") return shelfId;
+  if (isCertificateView()) return "certificates";
   return isTest() && view !== "history" ? TEST : lessons[prefs.lesson].stage;
 }
 
@@ -263,6 +271,7 @@ function drawTools(container) {
     tool("keys", "myKeys", () => openView("keys")),
     tool(TEST, "timedTest", openTest),
     tool("games", "games", () => openView("games")),
+    tool("certificates", "certificates", () => openView("certificates")),
   );
 }
 
@@ -509,6 +518,10 @@ function drawKeys() {
     drawGameKeys();
     return;
   }
+  if (view === "certificate") {
+    drawNameKeys();
+    return;
+  }
   drawHint();
   drawTray();
 }
@@ -644,6 +657,8 @@ function recordResult() {
   );
   const goal = goalOf(level);
   const met = !!goal && reachesGoal(goal, { wpm, accuracy: acc });
+  const stage = stageOf(level);
+  const wasDone = !stage || isStageDone(stage, progress);
   if (level !== PRACTICE) {
     progress[level] = {
       wpm: Math.max(wpm, progress[level]?.wpm || 0),
@@ -664,6 +679,7 @@ function recordResult() {
   if (historyRows.length >= 5) badges.five_done = true;
   write(STORAGE.badges, badges);
   session.result = { wpm, acc, previous, met };
+  if (!wasDone && isStageDone(stage, progress)) session.finishedStage = stage.id;
 }
 
 function finishTest() {
@@ -731,7 +747,8 @@ function drawResults() {
   $("stars").hidden = $("popLetters").hidden = true;
   if (isTest()) drawTestResult(result);
   else drawLessonResult(result);
-  if (celebrated) drawCelebration();
+  drawFinishedStage(session.finishedStage);
+  if (celebrated && !session.finishedStage) drawCelebration();
   $("drill").hidden = !missedWords(session).length;
   say($("transcriptTitle"), errors.length ? "missed" : "noMistakes");
   const reached = session.pos ? index + 1 : index;
@@ -924,16 +941,6 @@ function chart(key, values, limit) {
   );
 }
 
-function shortDate(value) {
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return "";
-  if (prefs.language === "mnw") return `${date.getDate()} · ${date.getMonth() + 1}`;
-  return new Intl.DateTimeFormat("en-GB", {
-    day: "numeric",
-    month: "short",
-  }).format(date);
-}
-
 function historyTable(rows) {
   const heading = (key) =>
     el("th", { scope: "col", lang: languageOf(key) }, t(key));
@@ -955,7 +962,7 @@ function historyTable(rows) {
           el("th", { scope: "row" }, lessonName(row.lesson)),
           el("td", {}, num(row.wpm)),
           el("td", {}, num(row.acc)),
-          el("td", {}, num(shortDate(row.dt))),
+          el("td", {}, num(shortDate(row.dt, prefs.language))),
         ),
       ),
     ),
@@ -1009,6 +1016,8 @@ function drawAll() {
   if (view === "games") drawGamesPage();
   if (view === "game") drawGame();
   if (view === "gameOver") drawGameOver();
+  if (view === "certificates") drawCertificateShelf();
+  if (view === "certificate") drawCertificatePage();
 }
 
 function finishLine() {
@@ -1058,6 +1067,10 @@ function press(code, shifted) {
   if (code === "Shift") {
     latched = !latched;
     drawKeys();
+    return;
+  }
+  if (view === "certificate") {
+    pressForName(code, shifted);
     return;
   }
   if (code === "Backspace") {
@@ -1137,7 +1150,9 @@ function onEscape() {
     closeSettings();
     $("openSettings").focus();
   } else if (isGameView()) onGameEscape();
-  else if (["lessons", "history", "keys", OWN].includes(view)) backToLesson();
+  else if (view === "certificate") openView("certificates");
+  else if (["lessons", "history", "keys", "certificates", OWN].includes(view))
+    backToLesson();
   else if (view === "practice") (paused ? resume : pause)();
 }
 
@@ -1196,7 +1211,7 @@ function openHash() {
   } else if (Object.hasOwn(GAMES, id)) {
     if (!session) openLesson(prefs.lesson);
     openGame(id);
-  } else if (["history", "keys", "games", OWN].includes(id)) {
+  } else if (["history", "keys", "games", "certificates", OWN].includes(id)) {
     if (!session) openLesson(prefs.lesson);
     openView(id);
   } else if (id === TEST) openTest();

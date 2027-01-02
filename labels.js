@@ -1,9 +1,7 @@
 const t = (key) => TEXT[prefs.language][key] ?? TEXT.en[key];
 const languageOf = (key) => (TEXT[prefs.language][key] ? prefs.language : "en");
 const num = (value) =>
-  prefs.language === "mnw"
-    ? String(value).replace(/\d/g, (digit) => "၀၁၂၃၄၅၆၇၈၉"[digit])
-    : String(value);
+  prefs.language === "mnw" ? monNumber(value) : String(value);
 const wholeWords = (content) =>
   content
     .split(/( )/)

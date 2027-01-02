@@ -922,9 +922,9 @@ Mon:
 English: Send it to your family and friends.
 Mon: 
 
-219. newYearSave
+219. savePicture
 English: Save picture
-Mon: 
+Mon: ဂိုၚ်စွံဗီုရုပ်
 
 220. newYearShare
 English: Share
@@ -938,10 +938,88 @@ Mon:
 English: Type it again
 Mon: 
 
-223. newYearSaved
+223. pictureSaved
 English: Saved. Look in your downloads.
-Mon: 
+Mon: ဂိုၚ်စွံတုဲယျ။ ဗဵုပ္ဍဲဒၞါဲဂြဲဖျေံလဝ်တေံညိ။
 
 224. newYearTrouble
 English: The pictures did not load. Check your internet, then reload the page.
+Mon: 
+
+=== Added for the certificates, 2 January 2027 ===
+
+225. certificatesNote
+English: Your ဟံသာ grows with every stage you finish.
+Mon: ဇၟာပ်မၞးတုဲအာမွဲအခန်မ္ဂး ကောန်ၜိုပ် ဂှ်ဇၞော်တိုန်ရ။
+
+226. goalStarNote
+English: Reach the goal in every lesson of a stage, and its certificate gets a gold star.
+Mon: ဂ္စါန်ညံၚ်ဂွံစိုပ်တိုၚ်ပ္ကဴပ္ဍဲဇၟာပ်က္ဆံၚ် တုဲ ကေတ်သၞံၚ်ထဝ်ညိ။
+
+227. allLessonsDone
+English: All {count} lessons are done.
+Mon: ခန်လ္ၚတ်သီုဖအိုတ် {count} ခန်လ္ၚတ်ဂှ်တုဲအာယျ
+
+228. hongsaHatched
+English: Your ဟံသာ has hatched.
+Mon: 
+
+229. hongsaStands
+English: Your ဟံသာ can stand.
+Mon: 
+
+230. hongsaWalks
+English: Your ဟံသာ can walk.
+Mon: 
+
+231. hongsaFeathers
+English: Your ဟံသာ has its first long feathers.
+Mon: 
+
+232. hongsaFlies
+English: Your ဟံသာ can fly.
+Mon: 
+
+233. hongsaGrown
+English: Your ဟံသာ has grown up.
+Mon: 
+
+234. hongsaRoyal
+English: Your ဟံသာ now wears gold.
+Mon: 
+
+235. nameOnCertificate
+English: Put your name on the certificate
+Mon: စုတ်ယၟုမၞးလ္တူ လိက်တၞးစၟတ်သမ္တီညိ
+
+236. typeName
+English: Type your name
+Mon: တက်စုတ်ယၟုမၞးညိ
+
+237. typeNameNote
+English: It is not saved or sent. The certificate is made on your device.
+Mon: ဍေံဟွံဂိုၚ်စွံကေုာံ ပၠံၚ်ဗ္စိုပ်တၞဟ်ဟ်ရ။ လိက်တၞးဂှ်ကၠောန်လဝ်ပ္ဍဲစက်မၞးရ။
+
+238. yourName
+English: Your name
+Mon: ယၟုမၞး
+
+239. print
+English: Print
+Mon: ပ္တိတ်
+
+240. colour
+English: Colour
+Mon: အရံၚ်
+
+241. blackAndWhite
+English: Black and white
+Mon: ဗု ကေုာံ ဗ္စံက်
+
+242. teacherLine
+English: Line for a teacher to sign
+Mon: သွက်အ္စာဂွံချူစၟတ်တဲ
+
+243. pictureTrouble
+English: The picture could not be made. Print the certificate instead.
 Mon: 

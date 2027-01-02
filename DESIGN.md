@@ -109,6 +109,14 @@ Each game has its own stage. Stack is crimson, with a red check longyi cloth beh
 
 `new-year.html` is one Mon river valley in the games' gold and rose artwork. The greeting drives the time of day: each right key lowers the ၂၀၂၆ sun and sends up lanterns, and the last key brings the ၂၀၂၇ sunrise. The scene is drawn on a canvas, and the picture people save is the same drawing at 1080 x 1350. The sun has no rays. The landing page links to it until 15 January 2027.
 
+### Certificates
+
+Each stage has one A4 certificate, drawn on a canvas by `certificate-sheet.js`. The screen, the printed page and the saved picture are the same drawing. Its frame is made of what the stage teaches, taken from the lessons. The ဟံသာ grows from stage to stage, from hatching to wearing gold. Amber frames are for beginner stages, crimson for intermediate and ink for advanced. The black and white version has no filled band and uses line drawings, so it copies well.
+
+Mon comes first and the English is small beside or under it, in both interface languages.
+
+Finishing every lesson earns the certificate, at any speed. Meeting the goal in every lesson adds a gold star. Nothing on the certificate says that a goal was missed.
+
 ## Motion
 
 **Games move, because the movement is the game.** Balloons rise and sway, the ဟံသာ flies to each popped balloon, new words land on the pile, and the parts of a word move from the row into their real places on the stone. Nothing moves until the first key. With reduced motion, balloons climb in small steps and nothing sways, bursts or bounces.

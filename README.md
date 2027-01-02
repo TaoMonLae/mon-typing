@@ -73,6 +73,12 @@ The website and the Mac app follow the same rules, kept in three shared files. `
 
 `word-parts.js` holds the words of Build the word and the shape of each part, taken from the lessons and from Myan Sans. After a change to the Words lessons or the font, run `pip install uharfbuzz fonttools brotli` once, then `python3 tools/build-word-parts.py`. `stone.js` draws the word on its stone.
 
+### Certificates
+
+`practice.html#certificates` opens the Certificates page. Finishing the last lesson of a stage offers its certificate, which people can print or save as a picture. The name they type is kept only until they leave the page. It is not saved or sent.
+
+`certificates.js` holds the frame text and the rules, `certificate-sheet.js` draws the sheet, and `certificate-page.js` and `certificate.css` hold the screens. The date is the day the last lesson was finished, if it is still in the history. `dates.js` holds the Mon month names.
+
 ### Lessons from pasted text
 
 On the website, `practice.html#own` opens My lessons, where people paste Mon text and type it as a lesson. `mon-text.js` cleans the text with the same rules the course is built with, and `own-lessons.js` saves lessons and makes the links that share them. The text travels inside the link, after the `#`, so it is never sent to the host. The Mac app does not have this yet.

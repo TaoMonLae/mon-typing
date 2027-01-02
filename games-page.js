@@ -8,7 +8,6 @@ const BALLOON_COLOURS = {
 };
 const STAGE_LOOKS = { balloons: "sky", stack: "crimson", build: "garden" };
 const BAND_STONE = { word: "ကေုာံ", order: [3, 0, 4, 1, 2], pos: 2 };
-const NO_KEY = { code: "", shifted: false };
 const LONGEST_FRAME = 100;
 const LENGTHY_WORD = 6;
 const WIDE_SIGNS = /[ါာေး]/gu;

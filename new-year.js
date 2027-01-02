@@ -12,7 +12,6 @@ const SUNRISE_WAIT = 1.7;
 const SUNRISE_LENGTH = 3.4;
 const SHARPEST = 2;
 const HEADER_HEIGHT = 36;
-const NO_KEY = { code: "", shifted: false };
 const FIREWORKS = [
   { wait: 0, x: 0.5, y: 0.42, size: 0.36 },
   { wait: 0.35, x: 0.16, y: 0.24, size: 0.3 },
@@ -194,7 +193,7 @@ async function shareCard() {
 
 function saveCard() {
   download(cardFile);
-  say($("cardStatus"), "newYearSaved");
+  say($("cardStatus"), "pictureSaved");
 }
 
 function startOver() {
